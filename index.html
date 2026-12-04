@@ -1,2425 +1,779 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="PT Altrak 1978 - Your Total Partner for Power Generation, Construction, Mining, Agriculture, Marine and Industrial Solutions."
-  />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PT Altrak 1978 — Your Total Partner for power generation, construction, mining, agriculture, marine and industrial equipment, parts, service and rental solutions.">
+  <meta name="theme-color" content="#073b70">
   <title>PT Altrak 1978 | Your Total Partner</title>
   <link rel="preload" as="image" href="assets/Konstruksi - Kategori.png" fetchpriority="high">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* 01 — DESIGN SYSTEM */
     :root {
       --blue: #073b70;
       --blue-dark: #042c53;
       --blue-light: #0c5a9f;
       --yellow: #f6c400;
-      --green: #20c878;
-      --white: #ffffff;
+      --green: #087b42;
+      --white: #fff;
       --light: #f3f8fc;
       --text: #102f52;
-      --muted: #62758c;
+      --muted: #53677e;
       --border: #dbe5ef;
-      --shadow: 0 15px 45px rgba(7, 59, 112, 0.12);
+      --radius: 12px;
+      --shadow: 0 14px 36px rgba(7, 59, 112, .12);
+      --header-height: 76px;
+      --section-space: clamp(52px, 7vw, 88px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 14px); }
+    body { margin: 0; color: var(--text); background: var(--white); font: 400 16px/1.6 "Inter", Arial, sans-serif; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--blue-light); outline-offset: 4px; }
+    .hero :focus-visible, .network :focus-visible, .contact :focus-visible, footer :focus-visible { outline-color: var(--yellow); }
+    .container { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+    .section { padding-block: var(--section-space); }
+    .section-label { color: var(--blue-light); font-size: 12px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-size: clamp(28px, 3.25vw, 42px); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
+    .section-description { color: var(--muted); font-size: 15px; line-height: 1.75; }
+    .section-title + .section-description { margin-top: 16px; }
+    .section-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: end; margin-bottom: 32px; }
+    .center-heading { text-align: center; max-width: 680px; margin: 0 auto 32px; }
+    .icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 20px; border: 1px solid transparent; border-radius: 8px; font-size: 14px; line-height: 1.4; font-weight: 700; transition: background .2s, color .2s, border-color .2s; }
+    .button .icon { width: 19px; height: 19px; }
+    .button-primary { background: var(--blue); color: white; }
+    .button-primary:hover { background: var(--blue-light); }
+    .button-accent { background: var(--yellow); color: var(--blue-dark); }
+    .button-accent:hover { background: #ffdc39; }
+    .button-outline { border-color: rgba(255,255,255,.8); color: white; background: rgba(4,44,83,.15); }
+    .button-outline:hover { background: white; color: var(--blue-dark); }
+    .button-white { background: white; color: var(--blue-dark); }
+    .button-white:hover { background: #e4eef8; }
+    .button-whatsapp { color: white; background: var(--green); }
+    .button-whatsapp:hover { background: #065f34; }
+    .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--blue-light); margin-top: 12px; }
+    .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link { position: fixed; left: 12px; top: 8px; z-index: 100; padding: 12px 18px; border-radius: 6px; background: var(--yellow); color: var(--blue-dark); transform: translateY(-150%); }
+    .skip-link:focus { transform: none; }
+
+    /* 02 — HEADER */
+    .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); }
+    .site-header.scrolled { box-shadow: 0 5px 22px rgba(7,59,112,.09); }
+    .navbar { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand-home { flex: none; display: inline-flex; align-items: center; min-height: 44px; }
+    .logo { width: 166px; height: auto; max-height: 54px; object-fit: contain; }
+    .nav-menu { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+    .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 3px; border-radius: 2px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+    .nav-link:hover, .nav-link[aria-current="location"] { color: var(--blue-light); }
+    .nav-link:hover::after, .nav-link[aria-current="location"]::after { transform: scaleX(1); }
+    .mobile-contact, .menu-toggle { display: none; }
+    .menu-toggle { align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 8px; background: white; color: var(--blue); }
+    .menu-toggle .icon { width: 25px; height: 25px; }
+
+    /* 03 — HERO */
+    .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(590px, 48vw, 700px); color: white; background: var(--blue-dark); }
+    .hero-bg { position: absolute; inset: 0; z-index: -3; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity .55s ease; }
+    .hero-bg:first-child { background-image: url("assets/Konstruksi - Kategori.png"); }
+    .hero-bg.is-visible { opacity: 1; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3,30,57,.96) 0%, rgba(3,37,70,.86) 38%, rgba(3,37,70,.48) 73%, rgba(3,37,70,.26) 100%); }
+    .hero-inner { padding-block: 64px 36px; display: grid; gap: 42px; }
+    .hero-copy { max-width: 760px; }
+    .hero-label { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .24em; font-weight: 800; margin-bottom: 20px; }
+    .hero-label::before { content: ""; width: 34px; height: 3px; background: var(--yellow); }
+    .hero h1 { max-width: 740px; font-size: clamp(42px, 5vw, 66px); line-height: 1.08; font-weight: 800; letter-spacing: -.045em; text-wrap: balance; }
+    .hero-description { max-width: 590px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.65; color: #eef5fc; margin-top: 20px; margin-bottom: 26px; }
+    .hero-bottom { border-top: 1px solid rgba(255,255,255,.25); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .hero-features { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); max-width: 790px; flex: 1; gap: 16px; }
+    .hero-feature { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .hero-feature .icon { width: 29px; height: 29px; color: var(--yellow); }
+    .hero-feature span { font-size: 13px; font-weight: 600; line-height: 1.45; }
+    .slider-controls { display: flex; align-items: center; gap: 8px; flex: none; }
+    .slider-counter { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 4px; }
+    .slider-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.68); border-radius: 50%; color: white; background: rgba(3,30,57,.35); }
+    .slider-button:hover { background: white; color: var(--blue-dark); }
+    .slider-button .icon { width: 21px; height: 21px; }
+
+    /* 04 — SOLUTIONS */
+    .solutions { background: var(--light); }
+    .solutions-wrapper { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: 48px; }
+    .solutions-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; }
+    .stat { padding: 18px 12px; text-align: center; border-left: 1px solid #d1deea; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .stat .icon { color: var(--blue-light); width: 30px; height: 30px; margin-bottom: 4px; }
+    .stat strong { font-size: clamp(27px,3vw,36px); color: var(--blue); font-weight: 800; line-height: 1.2; }
+    .stat span { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+    /* 05 — PRODUCTS */
+    .product-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 16px; }
+    .product-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; transition: box-shadow .25s, border-color .25s, transform .25s; }
+    .product-image { aspect-ratio: 4/3; overflow: hidden; background: #e2ebf3; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .product-content { display: flex; flex: 1; flex-direction: column; padding: 16px 14px; }
+    .product-content h3 { font-size: 15px; line-height: 1.4; color: var(--blue); margin-bottom: 8px; overflow-wrap: anywhere; }
+    .product-content p { color: var(--muted); font-size: 13px; line-height: 1.55; margin-bottom: 18px; }
+    .card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; color: var(--blue-light); font-size: 12px; font-weight: 800; }
+    .product-card:hover, .product-card:focus-visible { border-color: #8fb6d7; box-shadow: var(--shadow); }
+    @media (hover: hover) { .product-card:hover { transform: translateY(-4px); } .product-card:hover img { transform: scale(1.045); } }
+
+    /* 06 — BRANDS */
+    .brands { background: var(--light); border-block: 1px solid #e6eef5; }
+    .brand-grid { --columns: 6; --gap: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+    .brand-item { flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns)); min-width: 0; height: 98px; display: flex; align-items: center; justify-content: center; padding: 16px; background: white; border: 1px solid var(--border); border-radius: 10px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+    .brand-item img { width: 100%; height: 100%; max-width: 160px; max-height: 64px; object-fit: contain; color: var(--blue); text-align: center; font-size: 13px; }
+    .brand-item:hover, .brand-item:focus-visible { border-color: var(--blue-light); box-shadow: 0 8px 20px rgba(7,59,112,.08); }
+    @media (hover: hover) { .brand-item:hover { transform: translateY(-3px); } }
+
+    /* 07 — NETWORK */
+    .network { color: white; background: var(--blue-dark); }
+    .network-wrapper { display: grid; grid-template-columns: .9fr 1.2fr; align-items: center; gap: 44px; }
+    .network .section-label, .contact .section-label { color: #bfd8ef; }
+    .network .section-description { color: #dce8f5; max-width: 460px; }
+    .network-stat { display: flex; align-items: center; gap: 15px; margin-block: 22px 26px; }
+    .network-stat strong { color: var(--yellow); font-size: 46px; line-height: 1; letter-spacing: -.04em; }
+    .network-stat span { font-size: 14px; line-height: 1.5; font-weight: 600; }
+    .network-visual { border-radius: var(--radius); background: rgba(255,255,255,.04); overflow: hidden; }
+    .network-visual img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; color: #dce8f5; }
+
+    /* 08 — SERVICES */
+    .services-layout { display: grid; grid-template-columns: .85fr 1.4fr; gap: 32px; align-items: stretch; }
+    .service-visual { border-radius: var(--radius); overflow: hidden; background: #e2ebf3; min-height: 300px; position: relative; }
+    .service-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+    .service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: white; }
+    .service-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; color: var(--blue-light); background: var(--light); }
+    .service-icon .icon { width: 27px; height: 27px; }
+    .service-card h3 { font-size: 17px; color: var(--blue); line-height: 1.3; }
+    .service-card p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .service-card .text-link { margin-top: auto; padding-top: 4px; font-size: 13px; }
+
+    /* 09 — CONTACT */
+    .contact { position: relative; isolation: isolate; color: white; background: var(--blue-dark); }
+    .contact::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--contact-image, none) center / cover no-repeat; }
+    .contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4,36,68,.98), rgba(4,36,68,.83) 60%, rgba(4,36,68,.72)); }
+    .contact-wrapper { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    .contact .section-title { max-width: 660px; }
+    .contact .section-description { color: #e5edf6; margin-bottom: 22px; }
+    .contact-context { font-size: 14px; color: #eef5fc; margin-bottom: 14px; }
+    .contact-features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; text-align: center; }
+    .contact-feature { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .contact-feature .icon { width: 32px; height: 32px; color: var(--yellow); }
+    .contact-feature span { font-size: 13px; font-weight: 600; line-height: 1.45; }
+    .floating-whatsapp { position: fixed; right: 20px; bottom: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 40; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--green); color: white; box-shadow: 0 6px 24px #0003; }
+    .floating-whatsapp .icon { width: 29px; height: 29px; }
+    .floating-whatsapp:hover { background: #065f34; }
+
+    /* 10 — FOOTER */
+    .site-footer { background: #063765; color: #dce8f5; padding: 48px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr .8fr 1fr 1.15fr; gap: 28px; }
+    .footer-logo { width: 158px; height: auto; max-height: 54px; object-fit: contain; filter: brightness(0) invert(1); margin-bottom: 15px; }
+    .footer-title { color: white; font-size: 15px; font-weight: 700; margin-bottom: 13px; }
+    .footer-about { font-size: 13px; line-height: 1.65; max-width: 250px; }
+    .footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; list-style: none; padding: 0; margin: 0; font-size: 13px; }
+    .footer-links a { overflow-wrap: anywhere; }
+    .footer-links a:hover, .footer-bottom a:hover { color: white; text-decoration: underline; text-underline-offset: 3px; }
+    .footer-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12px; }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 13px; }
+
+    /* 11 — RESPONSIVE */
+    @media (max-width: 1150px) {
+      .product-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .brand-grid { --columns: 4; }
+    }
+    @media (max-width: 1020px) {
+      .navbar { gap: 14px; }
+      .desktop-contact { display: none; }
+      .nav-menu { gap: 20px; }
+      .mobile-contact { display: inline-flex; }
+      .hero-bottom { align-items: flex-start; flex-direction: column; }
+      .hero-features { width: 100%; max-width: none; }
+      .solutions-wrapper { gap: 26px; }
+      .contact-wrapper { gap: 30px; }
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Inter", sans-serif;
-      color: var(--text);
-      background: #fff;
-      overflow-x: hidden;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-    .container {
-      width: min(1180px, calc(100% - 80px));
-      margin: auto;
-    }
-
-    /* =========================
-       HEADER
-    ========================= */
-
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 78px;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(15px);
-      z-index: 1000;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    }
-
-    .navbar {
-      height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      width: 170px;
-      height: auto;
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 38px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .nav-menu a {
-      position: relative;
-      transition: 0.25s;
-    }
-
-    .nav-menu a:hover {
-      color: var(--blue-light);
-    }
-
-    .nav-menu a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -8px;
-      width: 0;
-      height: 2px;
-      background: var(--yellow);
-      transition: 0.25s;
-    }
-
-    .nav-menu a:hover::after {
-      width: 100%;
-    }
-
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--blue);
-      color: #fff;
-      padding: 13px 21px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: 0.3s;
-    }
-
-    .contact-btn:hover {
-      background: var(--blue-light);
-      transform: translateY(-2px);
-    }
-
-    .whatsapp-icon {
-      font-size: 17px;
-    }
-
-    .hamburger {
-      display: none;
-      border: none;
-      background: none;
-      font-size: 26px;
-      color: var(--blue);
-      cursor: pointer;
-    }
-
-    /* =========================
-       HERO
-    ========================= */
-
-    .hero {
-      min-height: 650px;
-      padding-top: 78px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      color: #fff;
-    }
-
-    /* =========================
-       HERO BACKGROUND CROSSFADE
-    ========================= */
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      will-change: opacity;
-    }
-
-    .hero-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(3, 30, 57, 0.96) 0%,
-          rgba(3, 37, 70, 0.86) 35%,
-          rgba(3, 37, 70, 0.42) 68%,
-          rgba(3, 37, 70, 0.20) 100%
-        );
-    }
-
-    .hero-bg-current {
-      opacity: 1;
-      background-image: url("assets/Konstruksi - Kategori.png");
-    }
-
-    .hero-bg-next {
-      display: none;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      height: 100px;
-      background: linear-gradient(transparent, rgba(3, 30, 57, 0.7));
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: min(1180px, calc(100% - 80px));
-      margin: auto;
-    }
-
-    .hero-label {
-      font-size: 12px;
-      letter-spacing: 7px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(42px, 5vw, 67px);
-      line-height: 1.05;
-      max-width: 700px;
-      font-weight: 800;
-      letter-spacing: -2px;
-      margin-bottom: 20px;
-    }
-
-    .hero-description {
-      font-size: 20px;
-      max-width: 650px;
-      line-height: 1.5;
-      margin-bottom: 65px;
-    }
-
-    /* TRANSISI TEXT HERO */
-    .hero h1,
-    .hero-description {
-      transition:
-      opacity 0.45s ease,
-      transform 0.45s ease;
-    }
-
-    .hero-text-changing {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-
-    .handwriting {
-      position: absolute;
-      right: 40px;
-      top: 190px;
-      font-family: "Kalam", cursive;
-      font-size: 28px;
-      line-height: 1.05;
-      transform: rotate(-5deg);
-      text-align: center;
-      z-index: 2;
-    }
-
-    .hero-bottom {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      max-width: 720px;
-    }
-
-    .hero-feature {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 0 28px;
-      min-height: 65px;
-      border-right: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .hero-feature svg {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-    .hero-feature:first-child {
-      padding-left: 0;
-    }
-
-    .hero-feature:last-child {
-      border-right: none;
-    }
-
-    .feature-icon {
-      font-size: 27px;
-      width: 34px;
-      text-align: center;
-    }
-
-    .hero-feature span {
-      font-size: 12px;
-      line-height: 1.45;
-      font-weight: 500;
-    }
-
-    .hero-slider {
-      position: absolute;
-      right: 55px;
-      bottom: 52px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      z-index: 3;
-    }
-
-    .slider-line {
-      width: 35px;
-      height: 3px;
-      background: var(--yellow);
-    }
-
-    .slider-text {
-      font-size: 11px;
-      width: 100px;
-      line-height: 1.4;
-    }
-
-    .slider-button {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      background: rgba(0, 0, 0, 0.1);
-      color: #fff;
-      cursor: pointer;
-      font-size: 18px;
-    }
-
-    /* =========================
-       SECTION GLOBAL
-    ========================= */
-
-    section {
-      padding: 75px 0;
-    }
-
-    .section-label {
-      color: var(--blue-light);
-      font-size: 10px;
-      letter-spacing: 6px;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: 36px;
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .section-description {
-      color: var(--muted);
-      line-height: 1.65;
-      font-size: 14px;
-    }
-
-    /* =========================
-       SOLUTIONS
-    ========================= */
-
-    .solutions {
-      background: var(--light);
-    }
-
-    .solutions-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .solutions-copy {
-      padding-right: 20px;
-    }
-
-    .solutions-copy .section-title {
-      max-width: 420px;
-      margin-bottom: 18px;
-    }
-
-    .solutions-stats {
-      border-left: 1px solid #aebed0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .stat {
-      min-height: 130px;
-      padding: 15px 35px;
-      border-right: 1px solid #d6e0ea;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .stat:last-child {
-      border-right: none;
-    }
-
-    .stat-icon {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-
-    .stat strong {
-      font-size: 27px;
-      color: var(--blue);
-      font-weight: 800;
-    }
-
-    .stat span {
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--text);
-    }
-
-    /* =========================
-       PRODUCTS
-    ========================= */
-
-    .products-header {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: end;
-      margin-bottom: 28px;
-    }
-
-    .products-header .section-description {
-      max-width: 520px;
-      margin-bottom: 7px;
-    }
-
-    .view-all {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--blue-light);
-      font-size: 12px;
-      font-weight: 800;
-      margin-top: 12px;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-    }
-
-    .product-card {
-      min-height: 295px;
-      background: linear-gradient(180deg, #edf5fa, #f8fbfd);
-      border-radius: 5px;
-      overflow: hidden;
-      position: relative;
-      transition: 0.3s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-7px);
-      box-shadow: var(--shadow);
-    }
-
-    .product-image {
-      height: 155px;
-      overflow: hidden;
-      background: #dce8f1;
-    }
-
-    .product-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: 0.4s;
-    }
-
-    .product-card:hover .product-image img {
-      transform: scale(1.07);
-    }
-
-    .product-content {
-      padding: 15px 14px;
-    }
-
-    .product-content h3 {
-      font-size: 13px;
-      margin-bottom: 6px;
-      color: var(--blue);
-    }
-
-    .product-content p {
-      font-size: 10px;
-      line-height: 1.45;
-      color: var(--muted);
-      min-height: 31px;
-    }
-
-    .product-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--blue-light);
-      font-size: 10px;
-      font-weight: 800;
-      margin-top: 12px;
-    }
-
-    /* =========================
-       BRAND LOGOS
-    ========================= */
-
-    /* =========================
-   BRAND LOGO MARQUEE
-========================= */
-
-/* =========================
-   BRAND LOGOS GRID
-========================= */
-
-.brand-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-}
-
-.brand-item {
-  height: 95px;
-  padding: 18px 20px;
-
-  background: #fff;
-  border: 1px solid #e5edf4;
-  border-radius: 8px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  text-decoration: none;
-  cursor: pointer;
-
-  transition: all 0.25s ease;
-}
-
-.brand-item img {
-  width: auto;
-  height: auto;
-  max-width: 145px;
-  max-height: 48px;
-
-  object-fit: contain;
-  display: block;
-}
-
-.brand-item:hover {
-  transform: translateY(-3px);
-  border-color: #0b4f8a;
-  box-shadow: 0 8px 20px rgba(11, 53, 93, 0.10);
-}
-
-.brand-item:nth-last-child(4) {
-  grid-column: 2;
-}
-
-.brand-item:nth-last-child(3) {
-  grid-column: 3;
-}
-
-.brand-item:nth-last-child(2) {
-  grid-column: 4;
-}
-
-.brand-item:nth-last-child(1) {
-  grid-column: 5;
-}
-
-
-/* LOGO YANG BENTUKNYA LEBIH TINGGI */
-
-.brand-item img[src*="Cummins"] {
-  max-width: 100px;
-  max-height: 55px;
-}
-
-.brand-item img[src*="Fleetguard"] {
-  max-width: 115px;
-  max-height: 55px;
-}
-
-.brand-item img[src*="Valvoline"] {
-  max-width: 115px;
-  max-height: 55px;
-}
-
-.brand-item img[src*="MIZZOU"] {
-  max-width: 115px;
-  max-height: 55px;
-}
-
-.brand-item img[src*="ALTEQ"] {
-  max-width: 190px;
-  max-height: 75px;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-
-/* =========================
-   RESPONSIVE BRAND GRID
-========================= */
-
-@media (max-width: 1100px) {
-  .brand-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (max-width: 700px) {
-  .brand-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .brand-item {
-    height: 85px;
-    padding: 14px;
-  }
-
-  .brand-item img {
-    max-width: 120px;
-    max-height: 42px;
-  }
-}
-
-@media (max-width: 500px) {
-  .brand-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .brand-item {
-    height: 80px;
-  }
-
-  .brand-item img {
-    max-width: 115px;
-    max-height: 40px;
-  }
-}
-
-    /* =========================
-       NETWORK
-    ========================= */
-
-    .network {
-  position: relative;
-  color: #fff;
-  padding: 80px 0;
-  overflow: hidden;
-
-  background-image: none;
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-}
-    .network-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 50px;
-      align-items: center;
-    }
-
-    .network .section-label {
-      color: #bcd7ef;
-    }
-
-    .network .section-title {
-      color: #fff;
-      max-width: 430px;
-      margin-bottom: 20px;
-    }
-
-    .network-description {
-      color: #d8e5f1;
-      max-width: 480px;
-      font-size: 14px;
-      line-height: 1.65;
-      margin-bottom: 25px;
-    }
-
-    .outline-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 20px;
-      border: 1px solid rgba(255,255,255,0.8);
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      transition: 0.3s;
-    }
-
-    .outline-btn:hover {
-      background: #fff;
-      color: var(--blue);
-    }
-
-    .map-area {
-      position: relative;
-      width: 100%;
-      height: 400px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .network-image {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .map-svg {
-      width: 100%;
-      max-width: 650px;
-      opacity: 0.9;
-    }
-
-    .map-pin {
-      position: absolute;
-      width: 25px;
-      height: 25px;
-      background: var(--blue-light);
-      border: 3px solid #fff;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      box-shadow: 0 5px 15px rgba(0,0,0,.3);
-    }
-
-    .map-pin::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background: #fff;
-      border-radius: 50%;
-      position: absolute;
-      top: 6px;
-      left: 6px;
-    }
-
-    .pin-1 { left: 24%; top: 37%; }
-    .pin-2 { left: 31%; top: 48%; }
-    .pin-3 { left: 37%; top: 58%; }
-    .pin-4 { left: 48%; top: 52%; }
-    .pin-5 { left: 55%; top: 67%; }
-    .pin-6 { left: 67%; top: 54%; }
-    .pin-7 { left: 79%; top: 39%; }
-
-    .network-note {
-      position: absolute;
-      bottom: 10px;
-      right: 15%;
-      font-family: "Kalam", cursive;
-      font-size: 22px;
-      transform: rotate(-5deg);
-    }
-
-    .network-note::after {
-      content: "";
-      display: block;
-      width: 115px;
-      height: 4px;
-      background: var(--yellow);
-      transform: rotate(-5deg);
-      margin-left: 10px;
-    }
-
-    .network-list {
-      position: absolute;
-      right: -20px;
-      top: 10px;
-      width: 150px;
-      border: 1px solid rgba(255,255,255,.4);
-      border-radius: 10px;
-      padding: 18px;
-      background: rgba(0,30,60,.2);
-      backdrop-filter: blur(5px);
-    }
-
-    .network-list div {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 10px;
-      margin-bottom: 16px;
-    }
-
-    .network-list div:last-child {
-      margin-bottom: 0;
-    }
-
-    /* =========================
-       SERVICES
-    ========================= */
-
-    .services {
-      position: relative;
-      overflow: hidden;
-
-      background-image: none;
-      background-position: center center;
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-
-      color: #0b355d;
-    }
-
-    .services::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.60) 0%,
-    rgba(255, 255, 255, 0.48) 20%,
-    rgba(255, 255, 255, 0.28) 38%,
-    rgba(255, 255, 255, 0.10) 55%,
-    rgba(255, 255, 255, 0) 72%
-);
-
-  z-index: 1;
-  pointer-events: none;
-}
-
-    .services-wrapper {
-  position: relative;
-  z-index: 2;
-
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 60px;
-  align-items: center;
-}
-
-    .services .section-title {
-  text-shadow: none;
-}
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-      align-items: center;
-    }
-
-    .service-card {
-      background: rgba(255,255,255,.93);
-      min-height: 155px;
-      padding: 22px 15px;
-      border: 1px solid #e0e7ee;
-      border-radius: 7px;
-      text-align: center;
-      box-shadow: 0 7px 25px rgba(7,59,112,.05);
-      transition: .3s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-    }
-
-    .service-icon {
-      font-size: 32px;
-      margin-bottom: 13px;
-      color: var(--blue);
-    }
-
-    .service-card h3 {
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .service-card p {
-      font-size: 10px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    /* =========================
-       CTA
-    ========================= */
-
-    .cta {
-      padding: 70px 0;
-      color: #fff;
-      position: relative;
-      background: linear-gradient(90deg, rgba(4,36,68,.9), rgba(4,36,68,.4));
-    }
-
-    .cta-wrapper {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 50px;
-    }
-
-    .cta h2 {
-      font-size: 34px;
-      line-height: 1.15;
-      max-width: 500px;
-      margin-bottom: 12px;
-    }
-
-    .cta p {
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 12px;
-    }
-
-    .btn-whatsapp {
-      background: #16c76b;
-      color: #fff;
-      padding: 14px 23px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      transition: .3s;
-    }
-
-    .btn-whatsapp:hover {
-      transform: translateY(-2px);
-      background: #0eae5b;
-    }
-
-    .btn-email {
-      background: #fff;
-      color: var(--blue);
-      padding: 14px 23px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      transition: .3s;
-    }
-
-    .btn-email:hover {
-      transform: translateY(-2px);
-    }
-
-    .cta-features {
-      display: flex;
-      gap: 50px;
-      text-align: center;
-    }
-
-    .cta-feature {
-      width: 105px;
-    }
-
-    .cta-feature-icon {
-      font-size: 28px;
-      margin-bottom: 9px;
-    }
-
-    .cta-feature p {
-      font-size: 10px;
-      line-height: 1.4;
-      margin: 0;
-    }
-
-    /* =========================
-       FOOTER
-    ========================= */
-
-    footer {
-      background: #03477f;
-      color: #fff;
-      padding: 28px 0;
-    }
-
-    .footer-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-    }
-
-    .footer-logo {
-      width: 155px;
-      filter: brightness(0) invert(1);
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 17px;
-      color: #d5e5f4;
-      font-size: 10px;
-    }
-
-    .footer-links a:hover {
-      color: #fff;
-    }
-
-    .social {
-      display: flex;
-      gap: 15px;
-      font-size: 16px;
-    }
-
-    .social a {
-      transition: .2s;
-    }
-
-    .social a:hover {
-      transform: translateY(-2px);
-    }
-
-    /* =========================
-       SCROLL ANIMATION
-    ========================= */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(25px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* =========================
-       RESPONSIVE
-    ========================= */
-
-    @media (max-width: 1100px) {
-      .product-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .brand-row {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .hero-slider {
-        display: none;
-      }
-
-      .network-list {
-        right: 0;
-      }
-    }
-
     @media (max-width: 850px) {
-      .container,
-      .hero-content {
-        width: min(100% - 40px, 700px);
-      }
-
-      .nav-menu,
-      header .contact-btn {
-        display: none;
-      }
-
-      .hamburger {
-        display: block;
-      }
-
-      .hero {
-        min-height: 760px;
-      }
-
-      .hero h1 {
-        font-size: 45px;
-      }
-
-      .hero-description {
-        font-size: 17px;
-      }
-
-      .handwriting {
-        right: 20px;
-        top: 120px;
-        font-size: 22px;
-      }
-
-      .hero-bottom {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px 0;
-      }
-
-      .hero-feature:nth-child(2) {
-        border-right: none;
-      }
-
-      .solutions-wrapper,
-      .network-wrapper,
-      .services-wrapper {
-        grid-template-columns: 1fr;
-      }
-
-      .solutions-stats {
-        border-left: none;
-      }
-
-      .products-header {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .service-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .network-list {
-        position: relative;
-        top: auto;
-        right: auto;
-        margin-top: 25px;
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .network-list div {
-        margin-bottom: 0;
-      }
-
-      .cta-wrapper {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .cta-features {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .footer-wrapper {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .footer-links {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
+      :root { --header-height: 68px; }
+      .container { width: calc(100% - 40px); }
+      .navbar { flex-wrap: wrap; }
+      .logo { width: 150px; }
+      .site-header:not(.enhanced) { position: static; }
+      .site-header:not(.enhanced) .nav-menu { width: 100%; flex-wrap: wrap; padding-bottom: 12px; gap: 5px 20px; }
+      .site-header.enhanced .menu-toggle { display: inline-flex; }
+      .site-header.enhanced .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; padding: 14px 20px 22px; flex-direction: column; align-items: stretch; gap: 2px; border-bottom: 1px solid var(--border); box-shadow: 0 10px 24px #073b701a; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
+      .site-header.enhanced .nav-menu.is-open { display: flex; }
+      .nav-link { padding: 7px 8px; }
+      .nav-link::after { left: 8px; right: auto; width: 36px; }
+      .mobile-contact { align-self: flex-start; margin-top: 8px; }
+      .hero { min-height: auto; }
+      .hero-inner { padding-block: 64px 28px; gap: 34px; }
+      .hero::before { background: linear-gradient(90deg, rgba(3,30,57,.94), rgba(3,37,70,.72) 68%, rgba(3,37,70,.52)); }
+      .solutions-wrapper, .network-wrapper, .contact-wrapper { grid-template-columns: 1fr; gap: 30px; }
+      .solutions-stats .stat:first-child { border-left: 0; }
+      .section-heading { grid-template-columns: 1fr; gap: 12px; }
+      .network-visual { max-width: 680px; width: 100%; margin-inline: auto; }
+      .services-layout { grid-template-columns: 1fr; gap: 20px; }
+      .service-visual { min-height: 0; aspect-ratio: 16/8; }
+      .contact-features { max-width: 500px; }
+      .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
-
-    @media (max-width: 560px) {
-      section {
-        padding: 55px 0;
-      }
-
-      .container,
-      .hero-content {
-        width: calc(100% - 30px);
-      }
-
-      .logo {
-        width: 145px;
-      }
-
-      .hero {
-        min-height: 730px;
-      }
-
-      .hero h1 {
-        font-size: 38px;
-      }
-
-      .hero-description {
-        font-size: 15px;
-        margin-bottom: 40px;
-      }
-
-      .handwriting {
-        display: none;
-      }
-
-      .hero-bottom {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .hero-feature {
-        padding: 0 10px;
-      }
-
-      .hero-feature:first-child {
-        padding-left: 0;
-      }
-
-      .solutions-stats {
-        grid-template-columns: 1fr;
-      }
-
-      .stat {
-        border-right: none;
-        border-bottom: 1px solid #d6e0ea;
-      }
-
-      .stat:last-child {
-        border-bottom: none;
-      }
-
-      .product-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .brand-row {
-        padding: 0;
-      }
-
-      .brand-logo {
-        max-width: 90px;
-      }
-
-      .map-area {
-        min-height: 250px;
-      }
-
-      .network-note {
-        font-size: 18px;
-        right: 5%;
-      }
-
-      .service-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .cta h2 {
-        font-size: 28px;
-      }
-
-      .cta-buttons {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .btn-whatsapp,
-      .btn-email {
-        justify-content: center;
-      }
-
-      .cta-features {
-        gap: 10px;
-      }
+    @media (max-width: 700px) {
+      .brand-grid { --columns: 3; --gap: 12px; }
+      .hero-features { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 16px; }
+      .hero h1 { font-size: clamp(36px, 7vw, 48px); }
+      .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    }
+    @media (max-width: 500px) {
+      .container { width: calc(100% - 32px); }
+      .hero-inner { padding-block: 46px 26px; }
+      .hero-description { margin-top: 16px; margin-bottom: 22px; }
+      .hero-label { font-size: 11px; letter-spacing: .19em; }
+      .hero-feature .icon { width: 25px; height: 25px; }
+      .hero-feature span { font-size: 12px; }
+      .hero-feature { gap: 8px; }
+      .hero .button-row .button, .contact .button-row .button { flex: 1 1 100%; }
+      .stat { padding-inline: 5px; }
+      .stat strong { font-size: 25px; }
+      .stat span { font-size: 12px; }
+      .brand-grid { --columns: 2; }
+      .brand-item { height: 84px; padding: 14px; }
+      .product-content { padding: 13px 12px; }
+      .service-grid { gap: 12px; }
+      .service-card { padding: 16px; }
+      .service-card p { font-size: 13px; }
+      .footer-grid { gap: 28px 18px; }
+      .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 350px) {
+      .product-grid, .service-grid { grid-template-columns: 1fr; }
+      .solutions-stats { grid-template-columns: 1fr; }
+      .stat { border-left: 0; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
-
 <body>
+  <!-- Reusable SVG icon library: no external icon dependency. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l.6 2.5 2 .9 2.3-1.2 2.8 2.8-1.2 2.3.9 2L23 13v4l-2.6.6-.9 2-2.3-1.2-2 .9-.6 2.7h-4l-.6-2.7-2-.9-2.3 1.2-2.8-2.8 1.2-2.3-.9-2L1 13V9l2.5-.6.9-2 2.3 1.2 2-.9L10 3z" transform="translate(1 0) scale(.91)"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C11 4 5 8 5 14a6 6 0 0 0 6 6c6 0 10-6 9-16Z M3 21l11-11"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5h10v16M15 9h4v12M8 8h4M8 12h4M8 16h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 15a5 5 0 0 1 4 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m2 11 4-6 4 2 3-2 5 1 4 6-4 4-3 3-2-1-2 1-6-5-3-3zM10 7l-3 4 2 2 4-3 5 6M8 15l3 3m1-5 4 4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14 6a6 6 0 0 0-7 7l-4 4a2.8 2.8 0 0 0 4 4l4-4a6 6 0 0 0 7-7l-4 4-4-4 4-4Z"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 5h12v12H3zM15 9h4l3 4v4h-7M3 17h2m4 0h8m4 0h1"/><circle cx="7" cy="18" r="2" fill="white"/><circle cx="19" cy="18" r="2" fill="white"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-13.6 7.8L3 20l1.2-4.4A9 9 0 1 1 21 11Z"/><path d="M8 10h8m-8 4h5"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-13.5 7.8L3 21l1.5-4.5A9 9 0 1 1 21 11.5Z"/><path d="M8.5 7.5c-.5 0-1 .7-1 1.5 0 2.7 3.6 6.3 6.3 6.3.8 0 1.5-.5 1.5-1l-2.3-1.1-.9 1c-1.5-.7-2.8-2-3.5-3.5l1-.9-1.1-2.3Z"/></symbol>
+    <symbol id="i-trending" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- =========================
-       HEADER
-  ========================= -->
-
-  <header>
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
     <div class="container navbar">
-
-      <!-- GANTI LOGO DI SINI -->
-      <a href="#home">
-        <img src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" class="logo" fetchpriority="high" decoding="async" />
+      <a class="brand-home" href="#home" aria-label="Altrak 1978 home">
+        <img class="logo" src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" width="166" height="54" fetchpriority="high" decoding="async">
       </a>
-
-      <nav class="nav-menu">
-        <a href="#home">Home</a>
-        <a href="#solutions">Our Solutions</a>
-        <a href="#network">Our Network</a>
-        <a href="#services">Our Services</a>
-      </nav>
-
-      <a href="#contact" class="contact-btn">
-        <span class="whatsapp-icon">◉</span>
-        Contact Us
-      </a>
-
-      <button class="hamburger" id="hamburger">
-        ☰
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
-
+      <nav class="nav-menu" id="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#home" aria-current="location">Home</a>
+        <a class="nav-link" href="#solutions">Solutions</a>
+        <a class="nav-link" href="#products">Products</a>
+        <a class="nav-link" href="#brands">Brands</a>
+        <a class="nav-link" href="#network">Network</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="button button-primary mobile-contact" href="#contact">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <a class="button button-primary desktop-contact" href="#contact">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </header>
 
-
-  <!-- =========================
-       HERO
-  ========================= -->
-
-  <section class="hero" id="home">
-
-    <div class="hero-bg hero-bg-current"></div>
-    <div class="hero-bg hero-bg-next"></div>
-
-    <div class="hero-content">
-
-      <div class="hero-label">
-        ALTRAK 1978
-      </div>
-
-      <h1>
-        Powering Construction.<br />
-        Moving Businesses.
-      </h1>
-
-      <p class="hero-description">
-        Your Total Partner for a Stronger, More Sustainable Indonesia.
-      </p>
-
-      <div class="hero-bottom">
-
-        <div class="hero-feature">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M8 12l-2 2a2 2 0 0 0 2.8 2.8l2-2"/>
-    <path d="M16 12l2-2a2 2 0 0 0-2.8-2.8l-2 2"/>
-    <path d="M9 15l3 3a2 2 0 0 0 2.8-2.8"/>
-    <path d="M15 9l-3-3a2 2 0 0 0-2.8 2.8"/>
-    <path d="M6 14l-2-2"/>
-    <path d="M18 10l2 2"/>
-  </svg>
-
-  <div>
-    Trusted<br>
-    Since 1978
-  </div>
-</div>
-
-        <div class="hero-feature">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="9" cy="8" r="3"/>
-    <circle cx="17" cy="9" r="2.5"/>
-    <path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/>
-    <path d="M14 15c.9-.5 1.9-.8 3-.8 2.5 0 4 1.3 4 3.8"/>
-  </svg>
-
-  <div>
-    Nationwide<br>
-    Support
-  </div>
-</div>
-
-        <div class="hero-feature">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="3"/>
-    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V20h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L7.3 8.6 9 6.9l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.4v.8a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1z"/>
-  </svg>
-
-  <div>
-    Complete<br>
-    Solutions
-  </div>
-</div>
-
-        <div class="hero-feature">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M20 4C12 4 6 7.5 6 13c0 4 3 7 7 7 5.5 0 7-6 7-16z"/>
-    <path d="M4 20c2-5 6-8 12-10"/>
-  </svg>
-
-  <div>
-    Towards a<br>
-    Sustainable<br>
-    Future
-  </div>
-</div>
-
-      </div>
-
-    </div>
-
-    <div class="handwriting">
-      Building<br />
-      a Brighter<br />
-      Tomorrow
-    </div>
-
-    <div class="hero-slider">
-      <div class="slider-line"></div>
-      <div class="slider-text">
-        From Energy<br />
-        to a Better Tomorrow
-      </div>
-
-      <button class="slider-button">‹</button>
-      <button class="slider-button">›</button>
-    </div>
-
-  </section>
-
-
-  <!-- =========================
-       SOLUTIONS
-  ========================= -->
-
-  <section class="solutions reveal" id="solutions">
-
-    <div class="container solutions-wrapper">
-
-      <div class="solutions-copy">
-
-        <div class="section-label">
-          OUR SOLUTIONS
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg is-visible" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-label">ALTRAK 1978</p>
+          <h1 id="hero-title">Powering Construction. Moving Businesses.</h1>
+          <p class="hero-description" id="hero-description">Your Total Partner for a Stronger, More Sustainable Indonesia.</p>
+          <div class="button-row">
+            <a class="button button-accent" href="#products">Explore Products <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="button button-outline" href="#contact">Contact Us</a>
+          </div>
         </div>
-
-        <h2 class="section-title">
-          Complete Solutions<br />
-          for Every Industry
-        </h2>
-
-        <p class="section-description" style="margin-top:18px;">
-          From power generation to construction, mining, agriculture,
-          marine, and beyond — we provide reliable equipment,
-          genuine parts, professional service, and rental solutions
-          to keep your business moving forward.
-        </p>
-
+        <div class="hero-bottom">
+          <div class="hero-features">
+            <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Trusted<br>Since 1978</span></div>
+            <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Nationwide<br>Support</span></div>
+            <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span>Complete<br>Solutions</span></div>
+            <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span>Towards a<br>Sustainable Future</span></div>
+          </div>
+          <div class="slider-controls" id="slider-controls" role="group" aria-label="Hero slideshow controls" hidden>
+            <span class="slider-counter" id="slider-counter" aria-hidden="true">01 / 03</span>
+            <button class="slider-button" id="slide-prev" type="button" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button class="slider-button" id="slide-next" type="button" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+            <button class="slider-button" id="slide-toggle" type="button" aria-label="Pause slideshow"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          </div>
+          <p class="sr-only" id="slide-status" aria-live="polite" aria-atomic="true"></p>
+        </div>
       </div>
+    </section>
 
-      <div class="solutions-stats">
-
-        <div class="stat">
-          <div class="stat-icon">▥</div>
-          <strong>50+</strong>
-          <span>
-            Branches &<br />
-            Service Points
-          </span>
+    <!-- SOLUTIONS: verify company figures before publishing. -->
+    <section class="section solutions" id="solutions" aria-labelledby="solutions-title">
+      <div class="container solutions-wrapper">
+        <div>
+          <p class="section-label">Our Solutions</p>
+          <h2 class="section-title" id="solutions-title">Complete Solutions for Every Industry</h2>
+          <p class="section-description">From power generation to construction, mining, agriculture, marine, and beyond — we provide reliable equipment, genuine parts, professional service, and rental solutions to keep your business moving forward.</p>
         </div>
-
-        <div class="stat">
-          <div class="stat-icon">♟</div>
-          <strong>1,000+</strong>
-          <span>
-            Dedicated<br />
-            Professionals
-          </span>
+        <div class="solutions-stats" aria-label="Altrak in numbers">
+          <div class="stat"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><strong>50+</strong><span>Branches &amp;<br>Service Points</span></div>
+          <div class="stat"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><strong>1,000+</strong><span>Dedicated<br>Professionals</span></div>
+          <div class="stat"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><strong>6</strong><span>Product<br>Categories</span></div>
         </div>
-
-        <div class="stat">
-          <div class="stat-icon">⚙</div>
-          <strong>Various</strong>
-          <span>
-            Trusted by<br />
-            Various Industries
-          </span>
-        </div>
-
       </div>
+    </section>
 
-    </div>
+    <!-- PRODUCTS: category pages that were not linked in the original index
+         temporarily point to the contact section, with an inquiry subject. -->
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-label">Our Products</p><h2 class="section-title" id="products-title">World-Class Brands.<br>Real-World Impact.</h2></div>
+          <div><p class="section-description">Explore high-quality equipment and solutions for your industry's toughest challenges.</p><a class="text-link" href="#brands">Browse All Brands <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="product-grid">
+          <a class="product-card" href="cummins.html">
+            <div class="product-image"><img src="assets/Power Generation.png" alt="Power Generation" width="320" height="220" loading="lazy" decoding="async"></div>
+            <div class="product-content">
+              <h3>Power Generation</h3>
+              <p>Reliable power solutions for your business.</p>
+              <span class="card-link">View Products <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="product-card" href="#contact" data-inquiry="Construction Equipment">
+            <div class="product-image"><img src="assets/Construction.png" alt="Construction Equipment" width="320" height="220" loading="lazy" decoding="async"></div>
+            <div class="product-content">
+              <h3>Construction Equipment</h3>
+              <p>Equipment built for performance and productivity.</p>
+              <span class="card-link">Ask About Products <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="product-card" href="#contact" data-inquiry="Mining Equipment">
+            <div class="product-image"><img src="assets/Mining.png" alt="Mining Equipment" width="320" height="220" loading="lazy" decoding="async"></div>
+            <div class="product-content">
+              <h3>Mining Equipment</h3>
+              <p>Reliable equipment for demanding mining operations.</p>
+              <span class="card-link">Ask About Products <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="product-card" href="#contact" data-inquiry="Agriculture">
+            <div class="product-image"><img src="assets/Agriculture.png" alt="Agriculture Equipment" width="320" height="220" loading="lazy" decoding="async"></div>
+            <div class="product-content">
+              <h3>Agriculture</h3>
+              <p>Equipment to support productive agricultural operations.</p>
+              <span class="card-link">Ask About Products <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="product-card" href="#contact" data-inquiry="Marine">
+            <div class="product-image"><img src="assets/Marine Engine.png" alt="Marine Equipment" width="320" height="220" loading="lazy" decoding="async"></div>
+            <div class="product-content">
+              <h3>Marine</h3>
+              <p>Reliable marine power for your operations.</p>
+              <span class="card-link">Ask About Products <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="product-card" href="#contact" data-inquiry="Industrial">
+            <div class="product-image"><img src="assets/Industrial.png" alt="Industrial Equipment" width="320" height="220" loading="lazy" decoding="async"></div>
+            <div class="product-content">
+              <h3>Industrial</h3>
+              <p>Equipment and support for diverse industrial needs.</p>
+              <span class="card-link">Ask About Products <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
 
-  </section>
+    <!-- BRAND PARTNERS -->
+    <section class="section brands" id="brands" aria-labelledby="brands-title">
+      <div class="container">
+        <div class="center-heading">
+          <p class="section-label">Our Brand Portfolio</p>
+          <h2 class="section-title" id="brands-title">Trusted Brands. Reliable Solutions.</h2>
+          <p class="section-description">Explore our brand portfolio to find the products and solutions that meet your business needs.</p>
+        </div>
+        <div class="brand-grid">
+          <a class="brand-item" href="cummins-category.html" aria-label="Explore Cummins products">
+            <img src="assets/Cummins Logo.png" alt="Cummins" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="newholland.html" aria-label="Explore New Holland products">
+            <img src="assets/New Holland Update Logo High Res.webp" alt="New Holland" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="case.html" aria-label="Explore CASE Construction products">
+            <img src="assets/CASE CONSTRUCTION LOGO.png" alt="CASE Construction" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="caseih.html" aria-label="Explore CASE IH products">
+            <img src="assets/CaseIH Logo.png" alt="CASE IH" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="yanmar.html" aria-label="Explore Yanmar products">
+            <img src="assets/Yanmar.png" alt="Yanmar" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="merlo.html" aria-label="Explore Merlo products">
+            <img src="assets/Merlo_CMYK.png" alt="Merlo" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="alteq78.html" aria-label="Explore ALTEQ products">
+            <img src="assets/ALTEQ78.png" alt="ALTEQ" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="mizou.html" aria-label="Explore Mizou products">
+            <img src="assets/MIZZOU LOGO (1).png" alt="Mizou" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="ashna.html" aria-label="Explore ASHNA products">
+            <img src="assets/Logo ASHNA-01.png" alt="ASHNA" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="valvoline.html" aria-label="Explore Valvoline products">
+            <img src="assets/Valvoline Logo.png" alt="Valvoline" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="fleetguard.html" aria-label="Explore Fleetguard products">
+            <img src="assets/Fleetguard Logo.png" alt="Fleetguard" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="holset.html" aria-label="Explore Holset products">
+            <img src="assets/Holset Logo.png" alt="Holset" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="kubota.html" aria-label="Explore Kubota products">
+            <img src="assets/Kubota_Logo.svg.png" alt="Kubota" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="galaxy.html" aria-label="Explore GALAXY products">
+            <img src="assets/LOGO GALAXY.png" alt="GALAXY" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="sure-filter.html" aria-label="Explore Sure Filter products">
+            <img src="assets/SURE FILTER logo.png" alt="Sure Filter" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="sinoboom.html" aria-label="Explore Sinoboom products">
+            <img src="assets/Sinoboom.png" alt="Sinoboom" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="ciptatech.html" aria-label="Explore Ciptatech products">
+            <img src="assets/Ciptatech.png" alt="Ciptatech" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="altrak-power-lighting.html" aria-label="Explore AL Power products">
+            <img src="assets/AL POWER LIGHT LOGO.png" alt="AL Power" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="Altrak-Hydraulic.html" aria-label="Explore AL Hydraulic products">
+            <img src="assets/Altrak Hydraulic.png" alt="AL Hydraulic" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-item" href="altrak-power-rent.html" aria-label="Explore AL Power Rent products">
+            <img src="assets/ALTRAK POWER RENT.png" alt="AL Power Rent" width="160" height="64" loading="lazy" decoding="async">
+          </a>
+        </div>
+      </div>
+    </section>
 
+    <!-- NETWORK -->
+    <section class="section network" id="network" aria-labelledby="network-title">
+      <div class="container network-wrapper">
+        <div>
+          <p class="section-label">Our Network</p>
+          <h2 class="section-title" id="network-title">Nationwide Support.<br>Closer to You.</h2>
+          <p class="section-description">Our branch and service network across Indonesia is here to support your business wherever you are.</p>
+          <div class="network-stat"><strong>50+</strong><span>Branches &amp;<br>Service Points</span></div>
+          <!-- Replace this contact link with the official branch directory when available. -->
+          <a class="button button-outline" href="#contact" data-inquiry="Nearest branch or service point"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Ask About Your Nearest Branch</a>
+        </div>
+        <div class="network-visual"><img src="assets/Map Indonesia.png" alt="Altrak 1978 network in Indonesia" width="960" height="540" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
 
-  <!-- =========================
-       PRODUCTS
-  ========================= -->
+    <!-- SERVICES -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-label">Our Services</p><h2 class="section-title" id="services-title">More Than Equipment.<br>A Long-Term Partnership.</h2></div>
+          <p class="section-description">We deliver end-to-end support to help your equipment perform at its best throughout its lifecycle.</p>
+        </div>
+        <div class="services-layout">
+          <div class="service-visual"><img src="assets/mekanik.png" alt="Equipment service and technical support" width="700" height="480" loading="lazy" decoding="async"></div>
+          <div class="service-grid">
+            <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-handshake"/></svg></span><h3>Sales</h3><p>Consultative sales to help you find the right equipment and solutions.</p><a class="text-link" href="#contact" data-inquiry="Sales">Contact Sales <span aria-hidden="true">→</span></a></article>
+            <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></span><h3>Parts</h3><p>Genuine parts to support reliable equipment performance.</p><a class="text-link" href="#contact" data-inquiry="Spare parts">Ask About Parts <span aria-hidden="true">→</span></a></article>
+            <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span><h3>Service</h3><p>Professional service and technical support for your equipment.</p><a class="text-link" href="#contact" data-inquiry="Equipment service">Request Service <span aria-hidden="true">→</span></a></article>
+            <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span><h3>Rental</h3><p>Flexible rental solutions for your project and operational needs.</p><a class="text-link" href="#contact" data-inquiry="Equipment rental">Ask About Rental <span aria-hidden="true">→</span></a></article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section class="products reveal">
+    <!-- CONTACT: WhatsApp is enabled only after a valid official number is configured below. -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title" data-background="assets/cta-background.jpg">
+      <div class="container contact-wrapper">
+        <div>
+          <p class="section-label">Contact Us</p>
+          <h2 class="section-title" id="contact-title">Let’s Build a Stronger Indonesia Together.</h2>
+          <p class="section-description">Talk to us and find the right solution for your business.</p>
+          <p class="contact-context" id="contact-context" role="status" hidden></p>
+          <div class="button-row">
+            <a class="button button-whatsapp" id="whatsapp-contact" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Chat via WhatsApp</a>
+            <a class="button button-white" id="email-contact" href="mailto:info@altrak1978.co.id"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send an Email</a>
+          </div>
+        </div>
+        <div class="contact-features">
+          <div class="contact-feature"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Reliable<br>Today</span></div>
+          <div class="contact-feature"><svg class="icon" aria-hidden="true"><use href="#i-trending"/></svg><span>More Productive<br>Tomorrow</span></div>
+          <div class="contact-feature"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span>A Sustainable<br>Indonesia</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <!-- FOOTER -->
+  <footer class="site-footer">
     <div class="container">
-
-      <div class="products-header">
-
+      <div class="footer-grid">
         <div>
-          <div class="section-label">
-            OUR PRODUCTS
-          </div>
-
-          <h2 class="section-title">
-            World-Class Brands.<br />
-            Real-World Impact.
-          </h2>
+          <a href="#home" aria-label="Altrak 1978 home"><img class="footer-logo" src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" width="158" height="54" loading="lazy" decoding="async"></a>
+          <h2 class="footer-title">Your Total Partner</h2>
+          <p class="footer-about">Equipment, parts, service and rental solutions to keep your business moving forward.</p>
+          <div class="footer-social" id="footer-social" hidden></div>
         </div>
-
-        <div>
-
-          <p class="section-description">
-            We provide a wide range of high-quality equipment
-            from leading global brands to support your toughest challenges.
-          </p>
-
-          <a href="#" class="view-all">
-            View All Products →
-          </a>
-
-        </div>
-
+        <div><h2 class="footer-title">Quick Links</h2><ul class="footer-links"><li><a href="#solutions">Our Solutions</a></li><li><a href="#products">Our Products</a></li><li><a href="#brands">Our Brands</a></li><li><a href="#network">Our Network</a></li><li><a href="#services">Our Services</a></li></ul></div>
+        <div><h2 class="footer-title">Our Industries</h2><ul class="footer-links"><li><a href="cummins.html">Power Generation</a></li><li><a href="#contact" data-inquiry="Construction and mining">Construction &amp; Mining</a></li><li><a href="#contact" data-inquiry="Agriculture">Agriculture</a></li><li><a href="#contact" data-inquiry="Marine and industrial">Marine &amp; Industrial</a></li></ul></div>
+        <div><h2 class="footer-title">Get in Touch</h2><ul class="footer-links"><li><a id="footer-email" href="mailto:info@altrak1978.co.id">info@altrak1978.co.id</a></li><li><a href="#network">Branch &amp; Service Network</a></li><li><a href="https://www.altrak1978.co.id" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li><li id="footer-phone-row" hidden><a id="footer-phone"></a></li></ul></div>
       </div>
-
-
-      <div class="product-grid">
-
-        <!-- PRODUCT 1 -->
-        <div class="product-card">
-
-          <div class="product-image">
-            <img
-              src="assets/Power Generation.png"
-              alt="Power Generation"
-             loading="lazy" decoding="async" />
-          </div>
-
-          <div class="product-content">
-            <h3>Power Generation</h3>
-            <p>Reliable power solutions for your business</p>
-            <a href="cummins.html" class="product-link">
-                  View Products →
-                </a>
-          </div>
-
-        </div>
-
-
-        <!-- PRODUCT 2 -->
-        <div class="product-card">
-
-          <div class="product-image">
-            <img
-              src="assets/Construction.png"
-              alt="Construction Equipment"
-             loading="lazy" decoding="async" />
-          </div>
-
-          <div class="product-content">
-            <h3>Construction Equipment</h3>
-            <p>Built for productivity</p>
-            <a href="#" class="product-link">
-              View Products →
-            </a>
-          </div>
-
-        </div>
-
-
-        <!-- PRODUCT 3 -->
-        <div class="product-card">
-
-          <div class="product-image">
-            <img
-              src="assets/Mining.png"
-              alt="Mining Equipment"
-             loading="lazy" decoding="async" />
-          </div>
-
-          <div class="product-content">
-            <h3>Mining Equipment</h3>
-            <p>For heavier challenges</p>
-            <a href="#" class="product-link">
-              View Products →
-            </a>
-          </div>
-
-        </div>
-
-
-        <!-- PRODUCT 4 -->
-        <div class="product-card">
-
-          <div class="product-image">
-            <img
-              src="assets/Agriculture.png"
-              alt="Agriculture Equipment"
-             loading="lazy" decoding="async" />
-          </div>
-
-          <div class="product-content">
-            <h3>Agriculture</h3>
-            <p>Supporting food security</p>
-            <a href="#" class="product-link">
-              View Products →
-            </a>
-          </div>
-
-        </div>
-
-
-        <!-- PRODUCT 5 -->
-        <div class="product-card">
-
-          <div class="product-image">
-            <img
-              src="assets/Marine Engine.png"
-              alt="Marine Equipment"
-             loading="lazy" decoding="async" />
-          </div>
-
-          <div class="product-content">
-            <h3>Marine</h3>
-            <p>Powering your journey</p>
-            <a href="#" class="product-link">
-              View Products →
-            </a>
-          </div>
-
-        </div>
-
-
-        <!-- PRODUCT 6 -->
-        <div class="product-card">
-
-          <div class="product-image">
-            <img
-              src="assets/Industrial.png"
-              alt="Industrial Equipment"
-             loading="lazy" decoding="async" />
-          </div>
-
-          <div class="product-content">
-            <h3>Industrial</h3>
-            <p>Support for various industries</p>
-            <a href="#" class="product-link">
-              View Products →
-            </a>
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- BRAND LOGOS -->
-
-<div class="brand-grid">
-
-  <a href="cummins-category.html" class="brand-item">
-    <img src="assets/Cummins Logo.png" alt="Cummins" loading="lazy" decoding="async">
-  </a>
-
-  <a href="newholland.html" class="brand-item">
-    <img src="assets/New Holland Update Logo High Res.webp" alt="New Holland" loading="lazy" decoding="async">
-  </a>
-
-  <a href="case.html" class="brand-item">
-    <img src="assets/CASE CONSTRUCTION LOGO.png" alt="CASE Construction" loading="lazy" decoding="async">
-  </a>
-
-  <a href="caseih.html" class="brand-item">
-    <img src="assets/CaseIH Logo.png" alt="CASE IH" loading="lazy" decoding="async">
-  </a>
-
-  <a href="yanmar.html" class="brand-item">
-    <img src="assets/Yanmar.png" alt="Yanmar" loading="lazy" decoding="async">
-  </a>
-
-  <a href="merlo.html" class="brand-item">
-    <img src="assets/Merlo_CMYK.png" alt="Merlo" loading="lazy" decoding="async">
-  </a>
-
-
-  <a href="alteq78.html" class="brand-item">
-    <img src="assets/ALTEQ78.png" alt="ALTEQ" loading="lazy" decoding="async">
-  </a>
-
-  <a href="mizou.html" class="brand-item">
-    <img src="assets/MIZZOU LOGO (1).png" alt="Mizou" loading="lazy" decoding="async">
-  </a>
-
-  <a href="ashna.html" class="brand-item">
-    <img src="assets/Logo ASHNA-01.png" alt="ASHNA" loading="lazy" decoding="async">
-  </a>
-
-  <a href="valvoline.html" class="brand-item">
-    <img src="assets/Valvoline Logo.png" alt="Valvoline" loading="lazy" decoding="async">
-  </a>
-
-  <a href="fleetguard.html" class="brand-item">
-    <img src="assets/Fleetguard Logo.png" alt="Fleetguard" loading="lazy" decoding="async">
-  </a>
-
-  <a href="holset.html" class="brand-item">
-    <img src="assets/Holset Logo.png" alt="Holset" loading="lazy" decoding="async">
-  </a>
-
-
-  <a href="kubota.html" class="brand-item">
-    <img src="assets/Kubota_Logo.svg.png" alt="Kubota" loading="lazy" decoding="async">
-  </a>
-
-  <a href="galaxy.html" class="brand-item">
-    <img src="assets/LOGO GALAXY.png" alt="GALAXY" loading="lazy" decoding="async">
-  </a>
-
-  <a href="sure-filter.html" class="brand-item">
-    <img src="assets/SURE FILTER logo.png" alt="Sure Filter" loading="lazy" decoding="async">
-  </a>
-  
-  <a href="sinoboom.html" class="brand-item">
-    <img src="assets/Sinoboom.png" alt="sinoboom" loading="lazy" decoding="async">
-  </a>
-
-  <a href="ciptatech.html" class="brand-item">
-    <img src="assets/Ciptatech.png" alt="Ciptatech" loading="lazy" decoding="async">
-  </a>
-
-  <a href="altrak-power-lighting.html" class="brand-item">
-    <img src="assets/AL POWER LIGHT LOGO.png" alt="AL Power" loading="lazy" decoding="async">
-  </a>
-
-  <a href="Altrak-Hydraulic.html" class="brand-item">
-    <img src="assets/Altrak Hydraulic.png" alt="AL Hydraulic" loading="lazy" decoding="async">
-  </a>
-
-  <a href="altrak-power-rent.html" class="brand-item">
-    <img src="assets/ALTRAK POWER RENT.png" alt="AL Power Rent" loading="lazy" decoding="async">
-  </a>  
-
-</div>
-
-  </section>
-
-
-  <!-- =========================
-       NETWORK
-  ========================= -->
-
-  <section class="network reveal" id="network" data-bg="assets/Map Indonesia.png">
-
-    <div class="container network-wrapper">
-
-      <div>
-
-        <div class="section-label">
-          OUR NETWORK
-        </div>
-
-        <h2 class="section-title">
-          Nationwide Support.<br />
-          Closer to You.
-        </h2>
-
-        <p class="network-description">
-          With 50+ branches and service points across Indonesia,
-          we are always ready to support your business —
-          wherever you are.
-        </p>
-
-        <a href="#" class="outline-btn">
-          ◉ &nbsp; View Our Network
-        </a>
-
-      </div>
-
-      </div>
-
+      <div class="footer-bottom"><p>© <span id="copyright-year">2026</span> PT Altrak 1978. All rights reserved.</p><div class="footer-legal" id="footer-legal" hidden></div></div>
     </div>
-
-  </section>
-
-
-  <!-- =========================
-       SERVICES
-  ========================= -->
-
-  <section class="services reveal" id="services" data-bg="assets/mekanik.png">
-
-    <div class="container services-wrapper">
-
-      <div class="services-copy">
-
-        <div class="section-label">
-          OUR SERVICES
-        </div>
-
-        <h2 class="section-title">
-          More Than Equipment.<br />
-          A Long-Term Partnership.
-        </h2>
-
-      </div>
-
-
-      <div>
-
-        <p
-          class="section-description"
-          style="margin-bottom:28px; max-width:500px;"
-        >
-          We deliver end-to-end support to ensure your equipment
-          performs at its best, throughout its lifecycle.
-        </p>
-
-
-        <div class="service-grid">
-
-          <div class="service-card">
-            <div class="service-icon">🤝</div>
-            <h3>Sales</h3>
-            <p>
-              Consultative sales for the right solutions
-            </p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon">⚙</div>
-            <h3>Parts</h3>
-            <p>
-              Genuine parts for optimal performance
-            </p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon">🔧</div>
-            <h3>Service</h3>
-            <p>
-              Professional service and technical support
-            </p>
-          </div>
-
-          <div class="service-card">
-            <div class="service-icon">⛑</div>
-            <h3>Rental</h3>
-            <p>
-              Flexible rental solutions for your project needs
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =========================
-       CTA
-  ========================= -->
-
-  <section class="cta reveal" id="contact" data-bg="assets/cta-background.jpg">
-
-    <div class="container cta-wrapper">
-
-      <div>
-
-        <h2>
-          Let’s Build a Stronger<br />
-          Indonesia Together.
-        </h2>
-
-        <p>
-          Talk to us and find the right solution for your business.
-        </p>
-
-        <div class="cta-buttons">
-
-          <!-- GANTI NOMOR WHATSAPP -->
-          <a
-            href="https://wa.me/628XXXXXXXXXX"
-            target="_blank"
-            class="btn-whatsapp"
-          >
-            ◉ Chat via WhatsApp
-          </a>
-
-          <!-- GANTI EMAIL -->
-          <a
-            href="mailto:info@altrak1978.co.id"
-            class="btn-email"
-          >
-            ✉ Contact Us
-          </a>
-
-        </div>
-
-      </div>
-
-
-      <div class="cta-features">
-
-        <div class="cta-feature">
-
-          <div class="cta-feature-icon">
-            ◉
-          </div>
-
-          <p>
-            Reliable Today
-          </p>
-
-        </div>
-
-
-        <div class="cta-feature">
-
-          <div class="cta-feature-icon">
-            ⚙
-          </div>
-
-          <p>
-            More Productive
-            Tomorrow
-          </p>
-
-        </div>
-
-
-        <div class="cta-feature">
-
-          <div class="cta-feature-icon">
-            ◒
-          </div>
-
-          <p>
-            A Sustainable
-            Indonesia
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =========================
-       FOOTER
-  ========================= -->
-
-  <footer>
-
-    <div class="container footer-wrapper">
-
-      <img
-        src="assets/AL-78-Logo-terevisi.png.png"
-        alt="Altrak 1978"
-        class="footer-logo"
-       loading="lazy" decoding="async" />
-
-
-      <div class="footer-links">
-
-        <a href="#">Privacy Policy</a>
-
-        <span>|</span>
-
-        <a href="#">Terms of Use</a>
-
-        <span>|</span>
-
-        <a href="https://www.altrak1978.co.id" target="_blank">
-          altrak1978.co.id
-        </a>
-
-      </div>
-
-
-      <div class="social">
-
-        <span>Follow Us</span>
-
-        <!-- GANTI LINK SOCIAL MEDIA -->
-        <a href="#" target="_blank">in</a>
-        <a href="#" target="_blank">◎</a>
-        <a href="#" target="_blank">▶</a>
-
-      </div>
-
-    </div>
-
   </footer>
 
-
-  <!-- =========================
-       JAVASCRIPT
-  ========================= -->
+  <a class="floating-whatsapp" id="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat with Altrak 1978 on WhatsApp" hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
   <script>
+    'use strict';
+    /* ==============================================================
+       CONFIGURATION — UPDATE WITH VERIFIED OFFICIAL CONTACT DETAILS
+       WhatsApp: international digits only, without '+' or spaces.
+       Empty optional fields stay hidden, rather than becoming dead links.
+       ============================================================== */
+    const SITE = {
+      email: 'info@altrak1978.co.id', // Existing address; verify before publication.
+      whatsapp: '',                 // Example format: 628 followed by the official number.
+      phone: '',                    // Optional official telephone number.
+      privacyUrl: '',               // Official policy URL or existing relative HTML file.
+      termsUrl: '',
+      social: { linkedin: '', instagram: '', youtube: '' }
+    };
 
-    /* =========================
-       MOBILE MENU
-    ========================= */
-
-    // Muat background section bawah hanya saat mendekati layar.
-    const deferredBackgrounds = document.querySelectorAll("[data-bg]");
-
-    if ("IntersectionObserver" in window) {
-      const backgroundObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-
-          const section = entry.target;
-          const imageUrl = section.dataset.bg;
-
-          if (section.id === "contact") {
-            section.style.backgroundImage =
-              `linear-gradient(90deg, rgba(4,36,68,.9), rgba(4,36,68,.4)), url("${imageUrl}")`;
-            section.style.backgroundPosition = "center";
-            section.style.backgroundSize = "cover";
-            section.style.backgroundRepeat = "no-repeat";
-          } else {
-            section.style.backgroundImage = `url("${imageUrl}")`;
-          }
-
-          observer.unobserve(section);
-        });
-      }, { rootMargin: "250px 0px" });
-
-      deferredBackgrounds.forEach(section => backgroundObserver.observe(section));
-    } else {
-      deferredBackgrounds.forEach(section => {
-        section.style.backgroundImage = `url("${section.dataset.bg}")`;
-      });
+    /* 01 — NAVIGATION */
+    const header = document.getElementById('site-header');
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('main-nav');
+    const mobile = window.matchMedia('(max-width: 850px)');
+    function setMenu(open, restoreFocus = false) {
+      nav.classList.toggle('is-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuToggle.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+      if (restoreFocus && mobile.matches) menuToggle.focus();
     }
+    menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true); });
+    document.addEventListener('click', event => { if (nav.classList.contains('is-open') && !header.contains(event.target)) setMenu(false); });
+    function onMobileChange() { setMenu(false); }
+    if (mobile.addEventListener) mobile.addEventListener('change', onMobileChange); else mobile.addListener(onMobileChange);
+    header.classList.add('enhanced');
 
-    const hamburger = document.getElementById("hamburger");
-    const navMenu = document.querySelector(".nav-menu");
-
-    hamburger.addEventListener("click", () => {
-
-      const isOpen = navMenu.classList.toggle("mobile-open");
-
-      if (isOpen) {
-
-        navMenu.style.display = "flex";
-        navMenu.style.position = "absolute";
-        navMenu.style.top = "78px";
-        navMenu.style.left = "0";
-        navMenu.style.width = "100%";
-        navMenu.style.background = "#fff";
-        navMenu.style.flexDirection = "column";
-        navMenu.style.padding = "25px";
-        navMenu.style.gap = "22px";
-        navMenu.style.boxShadow = "0 10px 30px rgba(0,0,0,.1)";
-
-      } else {
-
-        navMenu.style.display = "";
-
+    const links = [...nav.querySelectorAll('a[href^="#"]'), ...header.querySelectorAll('.desktop-contact')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+    let scrollQueued = false;
+    function syncNavigation() {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+      const boundary = header.getBoundingClientRect().height + 35;
+      let active = 'home';
+      for (const section of sections) if (section.getBoundingClientRect().top <= boundary) active = section.id;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) active = 'contact';
+      for (const link of links) {
+        if (link.hash === '#' + active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
       }
+      scrollQueued = false;
+    }
+    function queueNavigation() { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(syncNavigation); } }
+    window.addEventListener('scroll', queueNavigation, { passive: true });
+    window.addEventListener('resize', queueNavigation);
+    syncNavigation();
 
-    });
-
-
-    /* =========================
-       CLOSE MOBILE MENU
-    ========================= */
-
-    document.querySelectorAll(".nav-menu a").forEach(link => {
-
-      link.addEventListener("click", () => {
-
-        if (window.innerWidth <= 850) {
-
-          navMenu.classList.remove("mobile-open");
-          navMenu.style.display = "";
-
-        }
-
-      });
-
-    });
-
-
-    /* =========================
-       SCROLL REVEAL
-    ========================= */
-
-    const observer = new IntersectionObserver(
-      entries => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            entry.target.classList.add("active");
-
-          }
-
-        });
-
-      },
-      {
-        threshold: 0.12
-      }
-    );
-
-
-    document.querySelectorAll(".reveal").forEach(element => {
-
-      observer.observe(element);
-
-    });
-
-
-    /* =========================
-       HEADER BACKGROUND
-    ========================= */
-
-    const header = document.querySelector("header");
-
-    window.addEventListener("scroll", () => {
-
-      if (window.scrollY > 40) {
-
-        header.style.boxShadow =
-          "0 5px 25px rgba(7,59,112,.10)";
-
-      } else {
-
-        header.style.boxShadow = "none";
-
-      }
-
-    });
-
-
-    /* =========================
-       HERO SLIDER
-    ========================= */
-
-    const heroSlides = [
-      {
-        image: "assets/Konstruksi - Kategori.png",
-        title: "Powering Construction.<br>Moving Businesses.",
-        description:
-          "Your Total Partner for a Stronger, More Sustainable Indonesia."
-      },
-
-      {
-        image: "assets/Agriculture - Kategori.png",
-        title: "Growing Agriculture.<br>Building Indonesia.",
-        description:
-          "Reliable solutions to support Indonesia's agricultural future."
-      },
-
-      {
-        image: "assets/Powergen - Kategori.png",
-        title: "Reliable Power.<br>Ready for Tomorrow.",
-        description:
-          "Power solutions designed to keep your business moving."
-      }
+    /* 02 — HERO SLIDESHOW: two background layers; old image stays until new image loads. */
+    const slides = [
+      { image: 'assets/Konstruksi - Kategori.png', title: 'Powering Construction. Moving Businesses.', description: 'Your Total Partner for a Stronger, More Sustainable Indonesia.' },
+      { image: 'assets/Agriculture - Kategori.png', title: 'Growing Agriculture. Building Indonesia.', description: "Reliable solutions to support Indonesia's agricultural future." },
+      { image: 'assets/Powergen - Kategori.png', title: 'Reliable Power. Ready for Tomorrow.', description: 'Power solutions designed to keep your business moving.' }
     ];
-
-    let currentSlide = 0;
-    let isAnimating = false;
-
-    const currentBg =
-      document.querySelector(".hero-bg-current");
-
-    const nextBg =
-      document.querySelector(".hero-bg-next");
-
-    const heroTitle =
-      document.querySelector(".hero h1");
-
-    const heroDescription =
-      document.querySelector(".hero-description");
-
-    const sliderButtons =
-      document.querySelectorAll(".slider-button");
-
-
-    /* =========================
-       PRELOAD HERO IMAGES
-    ========================= */
-
-    // Slide pertama diprioritaskan di <head>.
-    // Slide berikutnya dimuat hanya saat dipilih pengunjung.
-
-
-    /* =========================
-       INITIAL HERO IMAGE
-    ========================= */
-
-    currentBg.style.backgroundImage =
-      `url("${heroSlides[0].image}")`;
-
-
-    /* =========================
-       CHANGE HERO SLIDE
-    ========================= */
-
-    function updateHero(direction = "next") {
-
-  if (isAnimating) return;
-
-  isAnimating = true;
-
-  /* Tentukan slide berikutnya */
-  if (direction === "next") {
-    currentSlide++;
-
-    if (currentSlide >= heroSlides.length) {
-      currentSlide = 0;
+    const hero = document.getElementById('home');
+    const layers = [...hero.querySelectorAll('.hero-bg')];
+    const heroTitle = document.getElementById('hero-title');
+    const heroDescription = document.getElementById('hero-description');
+    const counter = document.getElementById('slider-counter');
+    const status = document.getElementById('slide-status');
+    const toggle = document.getElementById('slide-toggle');
+    const controls = document.getElementById('slider-controls');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const failedSlides = new Set();
+    let slideIndex = 0, activeLayer = 0, timer = null, busy = false, hovering = false, focusWithin = false, userPaused = motion.matches, heroVisible = true;
+    function stopAuto() { window.clearTimeout(timer); timer = null; }
+    function scheduleAuto() {
+      stopAuto();
+      if (!userPaused && !hovering && !focusWithin && heroVisible && !document.hidden && !busy && failedSlides.size < slides.length - 1) timer = window.setTimeout(() => changeSlide(1), 7500);
     }
-
-  } else {
-    currentSlide--;
-
-    if (currentSlide < 0) {
-      currentSlide = heroSlides.length - 1;
+    function updateToggle() {
+      toggle.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+      toggle.querySelector('use').setAttribute('href', userPaused ? '#i-play' : '#i-pause');
     }
-  }
-
-  const slide = heroSlides[currentSlide];
-
-  /* =========================
-     LOAD IMAGE TERLEBIH DAHULU
-  ========================= */
-
-  const newImage = new Image();
-
-  newImage.onload = function () {
-
-    /*
-      Gambar SUDAH benar-benar siap.
-      Baru sekarang kita ganti background.
-    */
-
-    currentBg.style.backgroundImage =
-      `url("${slide.image}")`;
-
-
-    /* =========================
-       TEXT TRANSITION
-    ========================= */
-
-    heroTitle.classList.add(
-      "hero-text-changing"
-    );
-
-    heroDescription.classList.add(
-      "hero-text-changing"
-    );
-
-
-    setTimeout(() => {
-
-      heroTitle.innerHTML =
-        slide.title;
-
-      heroDescription.textContent =
-        slide.description;
-
-
-      heroTitle.classList.remove(
-        "hero-text-changing"
-      );
-
-      heroDescription.classList.remove(
-        "hero-text-changing"
-      );
-
-    }, 300);
-
-
-    /*
-      Selesai.
-      Tidak ada layer kosong.
-    */
-
-    setTimeout(() => {
-
-      isAnimating = false;
-
-    }, 500);
-
-  };
-
-
-  /* =========================
-     ERROR HANDLING
-  ========================= */
-
-  newImage.onerror = function () {
-
-    console.error(
-      "Gagal memuat gambar:",
-      slide.image
-    );
-
-    isAnimating = false;
-
-  };
-
-
-  /* =========================
-     START LOADING
-  ========================= */
-
-  newImage.src = slide.image;
-}
-
-    /* =========================
-       NEXT / PREVIOUS BUTTONS
-    ========================= */
-
-   sliderButtons.forEach((button, index) => {
-
-  button.addEventListener("click", () => {
-
-    if (index === 1) {
-      updateHero("next");
-    } else {
-      updateHero("previous");
-    }
-
-    startHeroAutoSlide();
-
-  });
-
-});
-
-    /* =========================
-   AUTO SLIDE
-========================= */
-
-let heroAutoSlide;
-
-function startHeroAutoSlide() {
-
-  clearInterval(heroAutoSlide);
-
-  heroAutoSlide = setInterval(() => {
-
-    updateHero("next");
-
-  }, 5000);
-
-}
-
-startHeroAutoSlide();
-
-    /* =========================
-       ACTIVE NAVIGATION
-    ========================= */
-
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll(".nav-menu a");
-
-    window.addEventListener("scroll", () => {
-
-      let current = "";
-
-      sections.forEach(section => {
-
-        const sectionTop =
-          section.offsetTop - 150;
-
-        if (window.scrollY >= sectionTop) {
-          current = section.getAttribute("id");
-        }
-
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+        const timeout = setTimeout(() => reject(new Error('Image load timeout')), 12000);
+        image.onload = () => { clearTimeout(timeout); resolve(); };
+        image.onerror = () => { clearTimeout(timeout); reject(new Error('Image failed')); };
+        image.src = url;
       });
+    }
+    async function changeSlide(direction, manual = false) {
+      if (busy) return;
+      stopAuto();
+      let next = slideIndex;
+      for (let i = 0; i < slides.length - 1; i++) {
+        next = (next + direction + slides.length) % slides.length;
+        if (manual || !failedSlides.has(next)) break;
+      }
+      if (next === slideIndex || (!manual && failedSlides.has(next))) { scheduleAuto(); return; }
+      busy = true;
+      try {
+        await loadImage(slides[next].image);
+        failedSlides.delete(next);
+        const incoming = layers[1 - activeLayer];
+        const outgoing = layers[activeLayer];
+        incoming.style.backgroundImage = 'url("' + slides[next].image + '")';
+        outgoing.style.zIndex = '-3';
+        // Incoming layer fades over the previous image, below the dark overlay.
+        incoming.style.zIndex = '-2';
+        incoming.classList.add('is-visible');
+        heroTitle.textContent = slides[next].title;
+        heroDescription.textContent = slides[next].description;
+        slideIndex = next;
+        counter.textContent = String(slideIndex + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+        if (manual) status.textContent = 'Slide ' + (slideIndex + 1) + ' of ' + slides.length + ': ' + slides[next].title;
+        await new Promise(resolve => setTimeout(resolve, motion.matches ? 0 : 570));
+        outgoing.classList.remove('is-visible');
+        outgoing.style.zIndex = '-3';
+        activeLayer = 1 - activeLayer;
+      } catch (error) {
+        failedSlides.add(next);
+        if (manual) status.textContent = 'This slide could not be loaded. Please try another slide.';
+      } finally { busy = false; scheduleAuto(); }
+    }
+    document.getElementById('slide-prev').addEventListener('click', () => changeSlide(-1, true));
+    document.getElementById('slide-next').addEventListener('click', () => changeSlide(1, true));
+    toggle.addEventListener('click', () => { userPaused = !userPaused; updateToggle(); scheduleAuto(); });
+    hero.addEventListener('mouseenter', () => { hovering = true; stopAuto(); });
+    hero.addEventListener('mouseleave', () => { hovering = false; scheduleAuto(); });
+    hero.addEventListener('focusin', () => { focusWithin = true; stopAuto(); });
+    hero.addEventListener('focusout', event => { if (!hero.contains(event.relatedTarget)) { focusWithin = false; scheduleAuto(); } });
+    document.addEventListener('visibilitychange', scheduleAuto);
+    const onMotion = event => { if (event.matches) userPaused = true; updateToggle(); scheduleAuto(); };
+    if (motion.addEventListener) motion.addEventListener('change', onMotion); else motion.addListener(onMotion);
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; scheduleAuto(); }, { threshold: .1 });
+      heroObserver.observe(hero);
+    }
+    controls.hidden = false;
+    updateToggle();
+    scheduleAuto();
 
-      navLinks.forEach(link => {
+    /* 03 — CONTACT & INQUIRY LINKS */
+    const emailContact = document.getElementById('email-contact');
+    const footerEmail = document.getElementById('footer-email');
+    const whatsappContact = document.getElementById('whatsapp-contact');
+    const floatingWhatsapp = document.getElementById('floating-whatsapp');
+    const context = document.getElementById('contact-context');
+    const hasWhatsapp = /^[1-9]\d{7,14}$/.test(SITE.whatsapp);
+    const defaultMessage = 'Hello Altrak 1978, I would like to learn more about your products and services. Could you please assist me?';
+    function updateContact(topic = '') {
+      const subject = topic ? 'Inquiry: ' + topic : 'Product and service inquiry';
+      const message = topic ? 'Hello Altrak 1978, I would like more information about ' + topic + '. Could you please assist me?' : defaultMessage;
+      emailContact.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+      footerEmail.href = 'mailto:' + SITE.email;
+      footerEmail.textContent = SITE.email;
+      context.hidden = !topic;
+      context.textContent = topic ? 'Your inquiry: ' + topic : '';
+      if (hasWhatsapp) {
+        whatsappContact.href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(message);
+        floatingWhatsapp.href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(defaultMessage);
+        whatsappContact.hidden = false;
+        floatingWhatsapp.hidden = false;
+      }
+    }
+    updateContact();
+    document.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', () => updateContact(link.dataset.inquiry || '')));
+    if (SITE.phone.trim()) {
+      const phone = document.getElementById('footer-phone');
+      phone.href = 'tel:' + SITE.phone.replace(/[^+\d]/g,'');
+      phone.textContent = SITE.phone;
+      document.getElementById('footer-phone-row').hidden = false;
+    }
+    function addOptionalLink(container, label, url, external = false) {
+      if (!url || !url.trim()) return;
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = label;
+      if (external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      container.append(link);
+      container.hidden = false;
+    }
+    const social = document.getElementById('footer-social');
+    addOptionalLink(social,'LinkedIn',SITE.social.linkedin,true);
+    addOptionalLink(social,'Instagram',SITE.social.instagram,true);
+    addOptionalLink(social,'YouTube',SITE.social.youtube,true);
+    const legal = document.getElementById('footer-legal');
+    addOptionalLink(legal,'Privacy Policy',SITE.privacyUrl);
+    addOptionalLink(legal,'Terms of Use',SITE.termsUrl);
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
 
-        link.style.color = "";
-
-        if (
-          link.getAttribute("href") === "#" + current
-        ) {
-          link.style.color = "#0c5a9f";
-        }
-
-      });
-
-    });
-
-    const heroSection =
-  document.querySelector(".hero");
-
-heroSection.addEventListener("mouseenter", () => {
-  clearInterval(heroAutoSlide);
-});
-
-heroSection.addEventListener("mouseleave", () => {
-  startHeroAutoSlide();
-});
-
+    /* 04 — LAZY BACKGROUND: content is visible even when images or JS fail. */
+    const deferred = document.querySelectorAll('[data-background]');
+    function loadBackground(element) { element.style.setProperty('--contact-image', 'url("' + element.dataset.background + '")'); }
+    if ('IntersectionObserver' in window) {
+      const backgroundObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) if (entry.isIntersecting) { loadBackground(entry.target); observer.unobserve(entry.target); }
+      }, { rootMargin: '250px 0px' });
+      deferred.forEach(element => backgroundObserver.observe(element));
+    } else deferred.forEach(loadBackground);
   </script>
-
 </body>
 </html>
