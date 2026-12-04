@@ -135,21 +135,55 @@
 
     /* 07 — NETWORK */
     .network { color: white; background: var(--blue-dark); }
-    .network-wrapper { display: grid; grid-template-columns: 0.8fr 1.5fr; align-items: center; gap: 35px;
+    .network-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+      align-items: center;
+      gap: 35px;
+    }
     .network .section-label, .contact .section-label { color: #bfd8ef; }
     .network .section-description { color: #dce8f5; max-width: 460px; }
     .network-stat { display: flex; align-items: center; gap: 15px; margin-block: 22px 26px; }
     .network-stat strong { color: var(--yellow); font-size: 46px; line-height: 1; letter-spacing: -.04em; }
     .network-stat span { font-size: 14px; line-height: 1.5; font-weight: 600; }
-    .network-visual { border-radius: var(--radius); background: rgba(255,255,255,.04); overflow: hidden; }
-    .network-visual img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; color: #dce8f5; }
-    .network-visual { width: 100%; border-radius: var(--radius); background: transparent; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .network-visual img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
- 
+    .network-visual {
+      width: 100%;
+      min-width: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      overflow: hidden;
+    }
+    .network-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      color: #dce8f5;
+    }
+
     /* 08 — SERVICES */
-    .services-layout { display: grid; grid-template-columns: .85fr 1.4fr; gap: 32px; align-items: stretch; }
-    .service-visual { width: 100%; border-radius: var(--radius); overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; }
-    .service-visual img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; }
+    .services-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 35px;
+      align-items: center;
+    }
+    .service-visual {
+      width: 100%;
+      min-width: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: transparent;
+    }
+    .service-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      object-position: center;
+    }
     .service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: stretch; }
     .service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: white; }
     .service-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; color: var(--blue-light); background: var(--light); }
@@ -222,9 +256,8 @@
       .solutions-stats .stat:first-child { border-left: 0; }
       .section-heading { grid-template-columns: 1fr; gap: 12px; }
       .network-visual { max-width: 680px; width: 100%; margin-inline: auto; }
-      .services-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 35px; align-items: center; }
-      .service-visual { min-height: 0; aspect-ratio: auto; }
-      .service-visual img { width: 100%; height: auto; }
+      .services-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .service-visual { max-width: 680px; margin-inline: auto; }
       .contact-features { max-width: 500px; }
       .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
