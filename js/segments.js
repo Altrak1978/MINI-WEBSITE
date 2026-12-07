@@ -34,7 +34,10 @@ async function loadSource(entry){
   const cat=card.dataset.category||"";if(mode&&cat!==mode)continue;
   const label=txt(card,".product-category"),category=categoryFor(file,cat,label,group,name);
   const img=card.querySelector(".product-image img,.photo img"),svg=card.querySelector(".product-image svg");
-  const image=localAsset(img?.dataset.originalSrc||img?.getAttribute("src"));
+  const sourceImage=img?.dataset.originalSrc||img?.getAttribute("src")||"";
+  const officialCumminsImages=new Set(["https://www.cummins.com/sites/default/files/styles/product_display/public/2022-10/x25-generator-product-enclosed.jpg?itok=gFrX7ln7","https://www.cummins.com/sites/default/files/styles/product_display/public/2022-10/x33-generator-product-enclosed.jpg?itok=DRFNl7BS","https://www.cummins.com/sites/default/files/styles/product_display/public/2023-01/generator-qsb7-product.jpg?itok=5RxIfM6O","https://www.cummins.com/sites/default/files/styles/product_display/public/2023-01/generator-qsl9-product.jpg?itok=JkQCYFwm","https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/QSK23-lg.jpg?itok=3-dQSyox","https://www.cummins.com/sites/default/files/styles/product_display/public/2021-03/C2750D5B%20%282%29.jpg?itok=DlxaRLBE","https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/qsk78.jpg?itok=lEotO0si","https://www.cummins.com/sites/default/files/styles/product_display/public/2021-11/qsk95_700x700.jpg?itok=AUoSkcZS"]);
+  const image=file==="cummins"&&officialCumminsImages.has(sourceImage)?sourceImage:localAsset(sourceImage);
+  const fallbackImage=file==="cummins"?localAsset(img?.dataset.fallbackSrc):"";
   const specs=[];
   for(const el of card.querySelectorAll(".spec-item,.spec-row,.altrak-specs > div,.spec > div")){
    const k=txt(el,".spec-label,dt,span"),v=txt(el,".spec-value,dd,b,strong");if(k&&v)specs.push([k,v]);
@@ -42,7 +45,7 @@ async function loadSource(entry){
   const cap=txt(card,".product-capacity");if(cap)specs.unshift(["Capacity",cap]);
   const note=txt(card,".altrak-small,.g-small");
   const svgImage=svg?.querySelector("image");const vector=svgImage?{url:localAsset(svgImage.getAttribute("href")||svgImage.getAttribute("xlink:href")),viewBox:svg.getAttribute("viewBox"),width:svgImage.getAttribute("width"),height:svgImage.getAttribute("height"),capacity:txt(card,".sangdo-capacity")}:null;
-  items.push({name,brand,category,specs,file,image,vector,desc:note,key:name+"|"+cat+"|"+(card.dataset.series||"")+"|"+(card.dataset.id||"")});
+  items.push({name,brand,category,specs,file,image,fallbackImage,vector,desc:note,key:name+"|"+cat+"|"+(card.dataset.series||"")+"|"+(card.dataset.id||"")});
  }
  if(file==="ciptatech"&&allowed(only,"Electrical Switchboard")){const el=d.querySelector("#electrical");if(el)items.push({name:"Electrical Switchboard",brand,category:"Electrical Switchboards",specs:[],file,image:localAsset(el.querySelector("img")?.getAttribute("src")),desc:txt(el,".altrak-showcase p"),anchor:"#electrical",key:"Electrical Switchboard"});}
  if(!items.length)throw Error("No matching models found");
@@ -51,7 +54,7 @@ async function loadSource(entry){
 function makeCard(p){
  const card=element("article","product-card"),visual=element("div","product-image");
  if(p.vector?.url){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),im=document.createElementNS(ns,"image");svg.setAttribute("viewBox",p.vector.viewBox||"0 0 100 100");svg.setAttribute("role","img");svg.setAttribute("aria-label",p.name+" representative type image");im.setAttribute("href",p.vector.url);im.setAttribute("width",p.vector.width||"100");im.setAttribute("height",p.vector.height||"100");svg.append(im);visual.append(svg);if(p.vector.capacity)visual.append(element("span","capacity",p.vector.capacity))}
- else if(p.image&&!p.image.endsWith("/image-unavailable.svg")){const img=element("img");img.src=p.image;img.alt=p.brand+" "+p.name;img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>visual.replaceChildren(element("span","segment-unavailable","Product image not yet available")),{once:true});visual.append(img)}
+ else if(p.image&&!p.image.endsWith("/image-unavailable.svg")){const img=element("img");img.src=p.image;img.alt=p.brand+" "+p.name;img.loading="lazy";img.decoding="async";if(p.fallbackImage){img.dataset.fallbackSrc=p.fallbackImage;img.referrerPolicy="no-referrer";img.alt="Representative Cummins generator set";}else{img.addEventListener("error",()=>visual.replaceChildren(element("span","segment-unavailable","Product image not yet available")),{once:true});}visual.append(img)}
  else visual.append(element("span","segment-unavailable","Product image not yet available"));
  const body=element("div","product-content");body.append(element("div","segment-brand",p.brand),element("div","segment-type",p.category),element("h2","product-name",p.name));
  if(p.specs.length){const dl=element("dl","altrak-specs");function row(k,v){const div=element("div");div.append(element("dt","",k),element("dd","",v));return div}p.specs.slice(0,3).forEach(([k,v])=>dl.append(row(k,v)));body.append(dl);if(p.specs.length>3){const details=element("details"),rest=element("dl","altrak-specs");details.append(element("summary","","More specifications"));p.specs.slice(3).forEach(([k,v])=>rest.append(row(k,v)));details.append(rest);body.append(details)}}

@@ -64,6 +64,17 @@
 (() => {
   const placeholder = 'assets/image-unavailable.svg';
   function fallback(img) {
+    if (img.dataset.fallbackSrc && !img.dataset.familyFallbackApplied) {
+      const candidate = new URL(img.dataset.fallbackSrc, location.href);
+      if (candidate.origin === location.origin && candidate.pathname.startsWith(new URL("assets/", location.href).pathname) && candidate.href !== img.src) {
+        img.dataset.familyFallbackApplied = "true";
+        img.alt = "Representative Cummins brochure image; model-specific image unavailable";
+        const caption = img.closest(".product-card")?.querySelector(".g-small,.altrak-small");
+        if (caption) caption.textContent = "Representative Cummins brochure image; model-specific image not available.";
+        img.src = candidate.href;
+        return;
+      }
+    }
     if (img.dataset.fallbackApplied || img.getAttribute('src') === placeholder) return;
     img.dataset.fallbackApplied = 'true';
     img.removeAttribute('onerror');
