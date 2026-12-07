@@ -131,3 +131,119 @@
   filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===b));active=b.dataset.filter;page=1;render();}));
   render();
 })();
+
+
+/* Shared model comparison for static and dynamically rendered catalogs. */
+(() => {
+  if (document.querySelector('#gCompare')) return; // Preserve the dedicated Cummins genset comparison.
+  const file=location.pathname.split('/').pop();
+  const dynamic=file==='cummins-engine.html'||Boolean(document.body.dataset.segment);
+  const grid=document.querySelector('#segmentGrid,.product-grid,.catalog .grid');
+  if(!grid) return;
+  const cardSelector='article.product-card,article.card,.product-card';
+  const initial=[...grid.children].filter(c=>c.matches(cardSelector));
+  if(!dynamic&&initial.length<2) return;
+  const selected=new Map(), records=new WeakMap(), controls=new WeakMap();
+  const clean=s=>(s||'').replace(/\s+/g,' ').trim();
+  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
+  const txt=(node,selector)=>clean(node.querySelector(selector)?.textContent);
+  const toolbar=el('section','altrak-compare-toolbar');
+  toolbar.setAttribute('aria-label','Product comparison');
+  const intro=el('div','altrak-compare-intro');
+  intro.append(el('strong','','Compare Products'),el('p','','Select up to 3 products to compare available specifications side by side.'));
+  const counter=el('span','altrak-compare-count','0 of 3 selected');counter.setAttribute('role','status');
+  const actions=el('div','altrak-compare-actions');
+  function button(label,cls){const b=el('button',cls,label);b.type='button';return b}
+  const compare=button('Compare (0/3)','altrak-compare-primary'),clear=button('Clear selection','altrak-compare-secondary');
+  compare.disabled=true;clear.disabled=true;
+  actions.append(counter,compare,clear);
+  const picks=el('div','altrak-compare-picks');picks.hidden=true;
+  toolbar.append(intro,actions,picks);
+  const panel=el('section','altrak-compare-panel');panel.hidden=true;panel.setAttribute('aria-label','Selected product specifications');
+  const heading=el('div','altrak-compare-panel-heading');
+  const h=el('h2','','Product Comparison');h.tabIndex=-1;
+  const close=button('Close comparison ×','altrak-compare-secondary');
+  heading.append(h,close);
+  const note=el('p','altrak-compare-note','Only specifications available in the existing catalog are shown. Not specified means the value is not listed. Ratings, units and test conditions may differ; confirm suitability before selection.');
+  const tableWrap=el('div','altrak-compare-table');tableWrap.tabIndex=0;tableWrap.setAttribute('role','region');tableWrap.setAttribute('aria-label','Scrollable specification comparison table');
+  panel.append(heading,note,tableWrap);grid.before(toolbar,panel);
+  const brandNames={'newholland.html':'New Holland','case.html':'CASE','caseih.html':'CASE IH','yanmar.html':'Yanmar','merlo.html':'Merlo','alteq78.html':'ALTEQ78','mizou.html':'Mizou','ashna.html':'ASHNA','kubota.html':'Kubota','sinoboom.html':'Sinoboom','ciptatech.html':'Ciptatech','altrak-power-lighting.html':'AL Power Lighting','altrak-power-rent.html':'AL Power Rent','sangdo.html':'Sangdo','sps.html':'SPS','woosung.html':'Woosung','cummins-engine.html':'Cummins','fleetguard.html':'Fleetguard','valvoline.html':'Valvoline','sure-filter.html':'Sure Filter'};
+  function read(card,index){
+    const name=txt(card,'.product-name,h2,h3');if(!name||/^product name$/i.test(name))return null;
+    const brand=txt(card,'.segment-brand,.product-brand,.g-brand')||brandNames[file]||'';
+    const category=txt(card,'.segment-type,.product-category,.section-label,.g-range')||clean(card.dataset.category).replace(/-/g,' ');
+    const series=clean(card.dataset.series);
+    const specs=new Map();
+    function add(label,value){
+      label=clean(label).replace(/:$/,'');value=clean(value);if(!label||!value)return;
+      const key=label.toLowerCase();
+      if(specs.has(key)){const old=specs.get(key);if(old.value!==value&&!old.value.split(' / ').includes(value))old.value+=' / '+value}
+      else specs.set(key,{label,value});
+    }
+    for(const row of card.querySelectorAll('.spec-row,.spec-item,.altrak-specs > div,.spec > div')){
+      add(txt(row,'.spec-label,dt,span'),txt(row,'.spec-value,dd,b,strong'));
+    }
+    for(const dt of card.querySelectorAll('dt')){
+      if(dt.nextElementSibling?.matches('dd'))add(dt.textContent,dt.nextElementSibling.textContent);
+    }
+    const output=card.querySelector('.product-spec strong');
+    if(output){const p=output.closest('.product-spec');const prefix=clean(p.textContent.replace(output.textContent,''));add(prefix||'Output Power',output.textContent)}
+    const capacity=txt(card,'.product-capacity');if(capacity)add('Capacity',capacity);
+    const grade=txt(card,'.product-grade');if(grade)add('Grade',grade);
+    const pack=card.querySelector('.pack-size');if(pack){const label=txt(pack,'strong');add(label||'Pack sizes',clean(pack.textContent.replace(label,'')))}
+    const features=[...card.querySelectorAll('.feature-list li')].map(x=>clean(x.textContent)).filter(Boolean);if(features.length)add('Key Features',features.join(' • '));
+    const description=txt(card,'.product-description')||(!specs.size?txt(card,'.product-content > p:not(.section-label):not(.altrak-small):not(.g-small),.info > p'):'');
+    if(description)add('Description',description);
+    const catalogNote=txt(card,'.altrak-small');if(catalogNote)add('Catalog note',catalogNote);
+    const key=JSON.stringify([name,brand,category,series,card.dataset.id||'',card.dataset.name||'',Array.from(specs.entries()) , dynamic?'':index]);
+    return {key,name,brand,category,series,specs};
+  }
+  function label(p){return [p.brand,p.name].filter(Boolean).join(' ')+(p.series?' · '+p.series:'')}
+  function update(){
+    compare.textContent='Compare ('+selected.size+'/3)';compare.disabled=selected.size<2;clear.disabled=!selected.size;
+    counter.textContent=selected.size+' of 3 selected';
+    picks.replaceChildren();picks.hidden=!selected.size;
+    for(const p of selected.values()){
+      const b=button(label(p)+' ×','altrak-compare-chip');
+      b.setAttribute('aria-label','Remove '+label(p)+' from comparison');
+      b.addEventListener('click',()=>{selected.delete(p.key);update()});picks.append(b);
+    }
+    for(const card of grid.children){
+      const p=records.get(card),input=controls.get(card);if(!p||!input)continue;
+      input.checked=selected.has(p.key);input.disabled=selected.size>=3&&!input.checked;
+    }
+    if(!panel.hidden){if(selected.size<2)panel.hidden=true;else draw()}
+  }
+  function draw(){
+    const items=[...selected.values()];if(items.length<2)return;
+    const t=el('table',''),thead=el('thead'),r=el('tr');
+    function header(row,value,scope){const th=el('th','',value);th.scope=scope;row.append(th)}
+    header(r,'Specification','col');items.forEach(p=>header(r,label(p),'col'));thead.append(r);t.append(thead);
+    const body=el('tbody');
+    function row(name,values){if(!values.some(Boolean))return;const tr=el('tr');header(tr,name,'row');values.forEach(v=>tr.append(el('td','',v||'Not specified')));body.append(tr)}
+    row('Product type',items.map(p=>p.category));row('Series',items.map(p=>p.series));
+    const union=new Map();for(const p of items)for(const [key,s] of p.specs)if(!union.has(key))union.set(key,s.label);
+    for(const [key,name] of union)row(name,items.map(p=>p.specs.get(key)?.value));
+    t.append(body);tableWrap.replaceChildren(t);
+    note.textContent=union.size?'Only specifications available in the existing catalog are shown. Not specified means the value is not listed. Ratings, units and test conditions may differ; confirm suitability before selection.':'The catalog currently lists product names or types only. Model-specific technical specifications are not available for comparison.';
+  }
+  function scan(){
+    let changed=false;
+    [...grid.children].filter(c=>c.matches(cardSelector)).forEach((card,index)=>{
+      if(records.has(card))return;
+      const p=read(card,index);if(!p)return;
+      records.set(card,p);
+      const content=card.querySelector('.product-content,.info')||card;
+      const l=el('label','altrak-compare-choice'),input=el('input');input.type='checkbox';input.setAttribute('aria-label','Add '+label(p)+' to comparison');
+      l.append(input,el('span','','Add to compare'));content.append(l);controls.set(card,input);
+      input.addEventListener('change',()=>{if(input.checked&&selected.size<3)selected.set(p.key,p);else if(!input.checked)selected.delete(p.key);update()});
+      changed=true;
+    });
+    if(changed)update();
+  }
+  compare.addEventListener('click',()=>{if(selected.size<2)return;draw();panel.hidden=false;panel.scrollIntoView({block:'start',behavior:'auto'});h.focus({preventScroll:true})});
+  close.addEventListener('click',()=>{panel.hidden=true;compare.focus()});
+  clear.addEventListener('click',()=>{selected.clear();panel.hidden=true;update()});
+  scan();
+  if(dynamic)new MutationObserver(scan).observe(grid,{childList:true});
+})();
