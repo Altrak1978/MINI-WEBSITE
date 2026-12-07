@@ -1,0 +1,28 @@
+/* Shared site shell for catalog and brand pages. Keep product-specific CSS local. */
+.altrak-header{height:76px;min-height:76px;width:100%;padding:0;background:#fff;border-bottom:1px solid #dbe5ef;z-index:1000;display:flex;align-items:center;justify-content:center;font-family:Inter,Arial,sans-serif;box-shadow:0 3px 12px #073b700a}
+.altrak-header .altrak-header-inner{width:min(1180px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.altrak-header .altrak-home{display:flex;align-items:center;flex:none}
+.altrak-header .altrak-home img{display:block;width:156px;height:auto;max-height:52px;object-fit:contain}
+.altrak-header .altrak-nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin:0;padding:0}
+.altrak-header .altrak-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:600;color:#102f52;white-space:nowrap;text-decoration:none}
+.altrak-header .altrak-nav a:hover{color:#0c5a9f;text-decoration:underline;text-decoration-color:#f6c400;text-underline-offset:6px}
+.altrak-header .altrak-nav .altrak-contact{padding:10px 16px;background:#073b70;color:#fff;border-radius:8px;font-weight:700}
+.altrak-header .altrak-nav .altrak-contact:hover{background:#0c5a9f;color:white;text-decoration:none}
+.altrak-header .altrak-mobile{display:none}
+.altrak-header .altrak-mobile summary{list-style:none;cursor:pointer;border:1px solid #dbe5ef;border-radius:8px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 12px;font-size:14px;font-weight:700;color:#073b70}
+.altrak-header .altrak-mobile summary::-webkit-details-marker{display:none}
+.altrak-header a:focus-visible,.altrak-header summary:focus-visible,.altrak-footer a:focus-visible{outline:3px solid #f6c400;outline-offset:3px}
+.altrak-footer{display:block;background:#063765;color:#dce8f5;padding:42px 0 20px;text-align:left;font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.65}
+.altrak-footer .altrak-footer-inner{width:min(1180px,calc(100% - 40px));margin:auto}
+.altrak-footer .altrak-footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.altrak-footer .altrak-footer-grid>div{min-width:0}
+.altrak-footer .altrak-footer-logo{display:block;width:158px;height:auto;max-height:54px;object-fit:contain;filter:brightness(0) invert(1);margin:0 0 15px}
+.altrak-footer h2{font-size:15px;color:#fff;margin:0 0 12px;font-weight:700}
+.altrak-footer p{margin:0;max-width:300px}
+.altrak-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.altrak-footer a{color:#dce8f5;overflow-wrap:anywhere;text-decoration:none}
+.altrak-footer a:hover{color:#fff;text-decoration:underline}
+.altrak-footer .altrak-footer-bottom{border-top:1px solid #ffffff30;margin-top:28px;padding-top:16px;font-size:12px}
+@media(max-width:850px){.altrak-header .altrak-desktop{display:none}.altrak-header .altrak-mobile{display:block}.altrak-header .altrak-home img{width:145px}.altrak-header .altrak-mobile .altrak-nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:2px;padding:12px 20px 20px;background:#fff;box-shadow:0 12px 24px #073b701a;max-height:calc(100vh - 76px);overflow-y:auto}.altrak-header .altrak-mobile[open] .altrak-nav{display:flex}.altrak-header .altrak-mobile .altrak-nav a{padding:8px 12px}.altrak-footer .altrak-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.altrak-footer .altrak-footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:430px){.altrak-footer .altrak-footer-grid{grid-template-columns:1fr}.altrak-footer .altrak-footer-grid>div:first-child{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

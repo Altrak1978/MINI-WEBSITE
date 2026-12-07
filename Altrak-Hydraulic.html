@@ -45,20 +45,10 @@
     @media(max-width:700px){header{height:68px}nav{display:none}.header-inner{width:calc(100% - 28px)}.logo{width:110px}.contact-btn{padding:9px 14px}.product-header{padding-top:105px}.product-header h1{font-size:36px}.brand-grid{grid-template-columns:1fr}.brand-image{height:180px}.footer-inner{flex-direction:column;gap:18px;text-align:center}}
     @media(max-width:480px){.container{width:calc(100% - 28px)}.product-header h1{font-size:32px}.catalog-title{font-size:24px}}
   </style>
+  <link rel="stylesheet" href="css/site-shell.css">
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <a href="index.html"><img src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" class="logo"></a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#solutions">Our Solutions</a>
-        <a href="index.html#network">Our Network</a>
-        <a href="index.html#services">Our Services</a>
-      </nav>
-      <a href="index.html#contact" class="contact-btn">Contact Us</a>
-    </div>
-  </header>
+  <header class="altrak-header"><div class="altrak-header-inner"><a class="altrak-home" href="index.html" aria-label="Altrak 1978 home"><img src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978"></a><nav class="altrak-nav altrak-desktop" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#solutions">Solutions</a><a href="index.html#products">Products</a><a href="index.html#brands">Brands</a><a href="index.html#network">Network</a><a href="index.html#services">Services</a><a class="altrak-contact" href="index.html#contact">Contact Us</a></nav><details class="altrak-mobile"><summary>Menu ☰</summary><nav class="altrak-nav" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="index.html#solutions">Solutions</a><a href="index.html#products">Products</a><a href="index.html#brands">Brands</a><a href="index.html#network">Network</a><a href="index.html#services">Services</a><a class="altrak-contact" href="index.html#contact">Contact Us</a></nav></details></div></header>
 
   <section class="product-header">
     <div class="container">
@@ -101,7 +91,7 @@
           </div>
         </a>
 
-        <a href="woosung.html" class="brand-card">
+        <a href="index.html?inquiry=Woosung#contact" class="brand-card">
           <div class="brand-image">
             <img src="assets/Woosung-Logo.png" alt="Woosung" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
             <span class="logo-placeholder" style="display:none">WOOSUNG LOGO</span>
@@ -110,18 +100,13 @@
             <div class="brand-category">Hydraulic Attachment</div>
             <h2 class="brand-name">Woosung</h2>
             <p>Attachment solutions for heavy equipment and material handling applications.</p>
-            <span class="brand-link">Explore Products <span aria-hidden="true">&rarr;</span></span>
+            <span class="brand-link">Ask About Products <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <img src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" class="footer-logo">
-      <div class="footer-text">PT Altrak 1978 &middot; Your Total Partner</div>
-    </div>
-  </footer>
+  <footer class="altrak-footer"><div class="altrak-footer-inner"><div class="altrak-footer-grid"><div><a href="index.html"><img class="altrak-footer-logo" src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" loading="lazy"></a><h2>Your Total Partner</h2><p>Equipment, parts, service and rental solutions to keep your business moving forward.</p></div><div><h2>Quick Links</h2><ul><li><a href="index.html#products">Our Products</a></li><li><a href="index.html#brands">Our Brands</a></li><li><a href="index.html#network">Our Network</a></li><li><a href="index.html#services">Our Services</a></li></ul></div><div><h2>Get in Touch</h2><ul><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://www.altrak1978.co.id" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li></ul></div></div><div class="altrak-footer-bottom">© 2026 PT Altrak 1978. All rights reserved.</div></div></footer>
 </body>
 </html>

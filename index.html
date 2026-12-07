@@ -526,7 +526,7 @@
           <a class="brand-item" href="Altrak-Hydraulic.html" aria-label="Explore AL Hydraulic products">
             <img src="assets/Altrak Hydraulic.png" alt="AL Hydraulic" width="160" height="64" loading="lazy" decoding="async">
           </a>
-          <a class="brand-item" href="altrak-power-rent.html" aria-label="Explore AL Power Rent products">
+          <a class="brand-item" href="#contact" data-inquiry="AL Power Rent" aria-label="Explore AL Power Rent products">
             <img src="assets/ALTRAK POWER RENT.png" alt="AL Power Rent" width="160" height="64" loading="lazy" decoding="async">
           </a>
         </div>
@@ -775,7 +775,7 @@
         floatingWhatsapp.hidden = false;
       }
     }
-    updateContact();
+    updateContact(new URLSearchParams(window.location.search).get('inquiry') || '');
     document.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', () => updateContact(link.dataset.inquiry || '')));
     if (SITE.phone.trim()) {
       const phone = document.getElementById('footer-phone');
