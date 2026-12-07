@@ -392,8 +392,10 @@ footer {
 }
   </style>
    <link rel="stylesheet" href="css/site-shell.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/catalog.css">
 </head>
- <body>
+ <body class="altrak-catalog" data-catalog="static">
   <header class="altrak-header"><div class="altrak-header-inner"><a class="altrak-home" href="index.html" aria-label="Altrak 1978 home"><img src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978"></a><nav class="altrak-nav altrak-desktop" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#solutions">Solutions</a><a href="index.html#products">Products</a><a href="index.html#brands">Brands</a><a href="index.html#network">Network</a><a href="index.html#services">Services</a><a class="altrak-contact" href="index.html#contact">Contact Us</a></nav><details class="altrak-mobile"><summary>Menu ☰</summary><nav class="altrak-nav" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="index.html#solutions">Solutions</a><a href="index.html#products">Products</a><a href="index.html#brands">Brands</a><a href="index.html#network">Network</a><a href="index.html#services">Services</a><a class="altrak-contact" href="index.html#contact">Contact Us</a></nav></details></div></header>
   <section class="hero">
    <div class="container">
@@ -412,7 +414,7 @@ footer {
        Lubricant solutions for mining, off-highway and heavy-duty equipment applications.
       </p>
      </div>
-     <img alt="Valvoline logo" class="brand-mark" src="assets/VALVOLINE-LOGO.png"/>
+     <img alt="Valvoline logo" class="brand-mark" src="assets/Valvoline Logo.png"/>
     </div>
    </div>
   </section>
@@ -872,47 +874,9 @@ footer {
     </div>
    </div>
   </main>
-  <footer class="altrak-footer"><div class="altrak-footer-inner"><div class="altrak-footer-grid"><div><a href="index.html"><img class="altrak-footer-logo" src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" loading="lazy"></a><h2>Your Total Partner</h2><p>Equipment, parts, service and rental solutions to keep your business moving forward.</p></div><div><h2>Quick Links</h2><ul><li><a href="index.html#products">Our Products</a></li><li><a href="index.html#brands">Our Brands</a></li><li><a href="index.html#network">Our Network</a></li><li><a href="index.html#services">Our Services</a></li></ul></div><div><h2>Get in Touch</h2><ul><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://www.altrak1978.co.id" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li></ul></div></div><div class="altrak-footer-bottom">© 2026 PT Altrak 1978. All rights reserved.</div></div></footer>
-  <script>
-   const searchInput = document.getElementById("productSearch");
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const productCards = document.querySelectorAll(".product-card");
-  const productCount = document.getElementById("productCount");
-  const noResult = document.getElementById("noResult");
-  let activeFilter = "all";
-
-  function filterProducts() {
-    const keyword = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
-
-    productCards.forEach((card) => {
-      const searchableText = (card.dataset.name + " " + card.textContent).toLowerCase();
-      const matchesSearch = searchableText.includes(keyword);
-      const matchesFilter = activeFilter === "all" || card.dataset.category === activeFilter;
-
-      if (matchesSearch && matchesFilter) {
-        card.style.display = "";
-        visibleCount++;
-      } else {
-        card.style.display = "none";
-      }
-    });
-
-    productCount.textContent = visibleCount + (visibleCount === 1 ? " Product" : " Products");
-    noResult.style.display = visibleCount === 0 ? "block" : "none";
-  }
-
-  searchInput.addEventListener("input", filterProducts);
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      filterButtons.forEach((item) => item.classList.remove("active"));
-      button.classList.add("active");
-      activeFilter = button.dataset.filter;
-      filterProducts();
-    });
-  });
-  </script>
- </body>
+  <footer class="altrak-footer"><div class="altrak-footer-inner"><div class="altrak-footer-grid"><div><a href="index.html"><img class="altrak-footer-logo" src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" loading="lazy"></a><h2>Your Total Partner</h2><p>Equipment, parts, service and rental solutions to keep your business moving forward.</p></div><div><h2>Quick Links</h2><ul><li><a href="index.html#products">Our Products</a></li><li><a href="index.html#brands">Our Brands</a></li><li><a href="index.html#network">Our Network</a></li><li><a href="index.html#services">Our Services</a></li></ul></div><div><h2>Our Industries</h2><ul><li><a href="cummins.html">Power Generation</a></li><li><a href="case.html">Construction</a></li><li><a href="newholland.html">Agriculture</a></li><li><a href="Altrak-Hydraulic.html">Hydraulic Attachments</a></li></ul></div><div><h2>Get in Touch</h2><ul><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://www.altrak1978.co.id" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li></ul></div></div><div class="altrak-footer-bottom">© 2026 PT Altrak 1978. All rights reserved.</div></div></footer>
+  
+ <script src="js/catalog.js" defer></script>
+</body>
 </html>
 
