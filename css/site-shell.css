@@ -34,3 +34,17 @@
 @media(max-width:500px){.altrak-footer .altrak-footer-grid>div:first-child,.altrak-footer .altrak-footer-grid>div:last-child{grid-column:1/-1}}
 
 .altrak-social{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:14px}.altrak-floating-wa{position:fixed;bottom:20px;right:20px;z-index:900;background:#087b42;color:#fff!important;padding:11px 15px;border-radius:28px;text-decoration:none!important;font:700 13px Inter,Arial,sans-serif;box-shadow:0 6px 18px #0003}.altrak-floating-wa:hover{background:#065f34}
+
+
+/* Shared back / category / home controls */
+body.altrak-catalog .altrak-return-nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:0 0 20px;padding:0;max-width:100%;text-align:left;font-family:Inter,Arial,sans-serif}
+body.altrak-catalog .altrak-return-nav .altrak-return-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 13px;margin:0;border:1px solid #cddde9;border-radius:8px;background:#fff;color:#073b70;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:normal;text-transform:none;text-decoration:none;white-space:normal;transition:background .18s,border-color .18s}
+body.altrak-catalog .altrak-return-nav .altrak-return-back{background:#073b70;border-color:#073b70;color:#fff}
+body.altrak-catalog .altrak-return-nav .altrak-return-home{background:#fff;color:#073b70}
+body.altrak-catalog .altrak-return-nav .altrak-return-link:hover{background:#eaf3fa;border-color:#0c5a9f;color:#073b70;transform:none;text-decoration:none}
+body.altrak-catalog .altrak-return-nav .altrak-return-back:hover{background:#0c5a9f;color:#fff}
+body.altrak-catalog .altrak-return-nav .altrak-return-link:focus-visible{outline:3px solid #d7a900;outline-offset:3px}
+body.altrak-catalog :is(.segment-hero,.g-hero) .altrak-return-nav .altrak-return-back{background:#fff;border-color:#fff;color:#073b70}
+body.altrak-catalog :is(.segment-hero,.g-hero) .altrak-return-nav :is(.altrak-return-home,.altrak-return-parent){background:transparent;border-color:#a8c4dd;color:#fff}
+body.altrak-catalog :is(.segment-hero,.g-hero) .altrak-return-nav .altrak-return-link:hover{background:#eaf3fa;color:#073b70;border-color:#eaf3fa}
+@media(max-width:520px){body.altrak-catalog .altrak-return-nav{gap:7px;margin-bottom:16px}body.altrak-catalog .altrak-return-nav .altrak-return-link{padding:8px 10px;font-size:12px}}

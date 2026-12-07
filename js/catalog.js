@@ -1,3 +1,65 @@
+/* Shared return navigation for every catalog and directory page. */
+(() => {
+  const existing = document.querySelector('a.back-home,a.segment-back,a.g-back,a.back-link,a.back-btn,a.back');
+  const file = location.pathname.split('/').pop();
+  if (!existing || !file || file === 'index.html') return;
+  const root = new URL('./', location.href);
+  const home = new URL('index.html', root);
+  const known = new Set(["Altrak-Hydraulic.html","agriculture.html","alteq78.html","altrak-power-lighting.html","altrak-power-rent.html","ashna.html","branches.html","case.html","caseih.html","ciptatech.html","construction.html","cummins-category.html","cummins-engine.html","cummins.html","fleetguard.html","galaxy.html","holset.html","index.html","industrial.html","kubota.html","marine.html","merlo.html","mining.html","mizou.html","newholland.html","power-generation.html","sangdo.html","sinoboom.html","sps.html","sure-filter.html","valvoline.html","woosung.html","yanmar.html"]);
+  const sectionPages = new Set(['power-generation.html','construction.html','mining.html','agriculture.html','marine.html','industrial.html']);
+  const parents = {
+    'cummins.html':['cummins-category.html','Cummins Menu'],
+    'cummins-engine.html':['cummins-category.html','Cummins Menu'],
+    'sangdo.html':['Altrak-Hydraulic.html','Hydraulic Attachments'],
+    'sps.html':['Altrak-Hydraulic.html','Hydraulic Attachments'],
+    'woosung.html':['Altrak-Hydraulic.html','Hydraulic Attachments'],
+    'branches.html':['index.html#network','Our Network']
+  };
+  const [parentPath,parentName] = parents[file] || (sectionPages.has(file) ? ['index.html#products','Our Products'] : ['index.html#brands','Our Brands']);
+  const parent = new URL(parentPath, root);
+  function safePrevious(raw) {
+    if (!raw) return null;
+    try {
+      const url = new URL(raw);
+      if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return null;
+      const relative = url.pathname.slice(root.pathname.length);
+      if (relative === '') { url.pathname = home.pathname; }
+      else if (!known.has(relative)) return null;
+      if (url.pathname === location.pathname) return null;
+      return url;
+    } catch { return null; }
+  }
+  const ref = safePrevious(document.referrer);
+  const previous = ref || parent;
+  const nav = document.createElement('div');
+  nav.className = 'altrak-return-nav';
+  nav.setAttribute('role','navigation');
+  nav.setAttribute('aria-label','Return navigation');
+  const makeLink = (label,url,style) => {
+    const a = document.createElement('a');
+    a.className = 'altrak-return-link '+style;
+    a.href = url.href;
+    a.textContent = label;
+    nav.append(a);
+    return a;
+  };
+  const back = makeLink(ref ? '← Back to Previous Page' : '← Back to '+parentName, previous, 'altrak-return-back');
+  // Only use browser history for a known internal navigation in this tab.
+  back.addEventListener('click', event => {
+    if (!ref || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (navigation?.type === 'navigate' && history.length > 1) {
+      event.preventDefault();
+      history.back();
+    }
+  });
+  // Keep an explicit parent link when the visitor came from another catalog or segment.
+  // An index referrer may omit its fragment; the parent anchor still offers a direct section link.
+  if (ref && ref.href !== parent.href) makeLink('↖ '+parentName, parent, 'altrak-return-parent');
+  makeLink('⌂ Home', home, 'altrak-return-home');
+  existing.replaceWith(nav);
+})();
+
 /* Shared static product search, filter and pagination. Dynamic engine catalog keeps its own renderer. */
 (() => {
   const placeholder = 'assets/image-unavailable.svg';
