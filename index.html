@@ -313,6 +313,33 @@
   .service-visual { min-height:0; aspect-ratio:1584/993; }
 }
 @media(max-width:500px) { .network-visual,.service-visual { border-radius:12px; } }
+  
+    /* Desktop compact 10-column brand portfolio — preserve all existing mobile and tablet rules. */
+    @media (min-width: 1151px) {
+      #brands { padding-block: clamp(44px, 4vw, 64px); }
+      #brands > .container { width: min(1440px, calc(100% - 64px)); }
+      #brands .center-heading { max-width: 940px; margin-bottom: 30px; }
+      #brands .brand-grid {
+        --columns: 10;
+        --gap: clamp(9px, .85vw, 13px);
+        display: grid;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        align-items: stretch;
+      }
+      #brands .brand-item {
+        height: clamp(74px, 6.1vw, 92px);
+        padding: 9px clamp(6px, .65vw, 10px);
+        border-radius: 9px;
+      }
+      #brands .brand-item img {
+        width: 100%;
+        height: 100%;
+        max-width: 160px;
+        max-height: 60px;
+        object-fit: contain;
+      }
+    }
+
   </style>
 </head>
 <body>
