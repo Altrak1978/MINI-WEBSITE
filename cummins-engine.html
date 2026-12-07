@@ -1999,5 +1999,5 @@
 
 
 <script src="js/catalog.js" defer></script>
-</body>
+<script>document.addEventListener("DOMContentLoaded",()=>{const c=new URLSearchParams(location.search).get("category");if(c){const b=[...document.querySelectorAll("[data-filter]")].find(x=>x.dataset.filter===c);if(b)b.click()}});</script></body>
 </html>

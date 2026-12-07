@@ -40,9 +40,9 @@ async function loadSource(entry){
    const k=txt(el,".spec-label,dt,span"),v=txt(el,".spec-value,dd,b,strong");if(k&&v)specs.push([k,v]);
   }
   const cap=txt(card,".product-capacity");if(cap)specs.unshift(["Capacity",cap]);
-  const note=txt(card,".altrak-small");
+  const note=txt(card,".altrak-small,.g-small");
   const svgImage=svg?.querySelector("image");const vector=svgImage?{url:localAsset(svgImage.getAttribute("href")||svgImage.getAttribute("xlink:href")),viewBox:svg.getAttribute("viewBox"),width:svgImage.getAttribute("width"),height:svgImage.getAttribute("height"),capacity:txt(card,".sangdo-capacity")}:null;
-  items.push({name,brand,category,specs,file,image,vector,desc:note,key:name+"|"+cat+"|"+(card.dataset.series||"")});
+  items.push({name,brand,category,specs,file,image,vector,desc:note,key:name+"|"+cat+"|"+(card.dataset.series||"")+"|"+(card.dataset.id||"")});
  }
  if(file==="ciptatech"&&allowed(only,"Electrical Switchboard")){const el=d.querySelector("#electrical");if(el)items.push({name:"Electrical Switchboard",brand,category:"Electrical Switchboards",specs:[],file,image:localAsset(el.querySelector("img")?.getAttribute("src")),desc:txt(el,".altrak-showcase p"),anchor:"#electrical",key:"Electrical Switchboard"});}
  if(!items.length)throw Error("No matching models found");
