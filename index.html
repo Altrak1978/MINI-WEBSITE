@@ -542,7 +542,7 @@
           <p class="section-description">Our branch and service network across Indonesia is here to support your business wherever you are.</p>
           <div class="network-stat"><strong>50+</strong><span>Branches &amp;<br>Service Points</span></div>
           <!-- Replace this contact link with the official branch directory when available. -->
-          <a class="button button-outline" href="#contact" data-inquiry="Nearest branch or service point"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Ask About Your Nearest Branch</a>
+          <a class="button button-outline" href="branches.html"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Find Nearest Branch</a>
         </div>
         <div class="network-visual"><img src="assets/Map Indonesia.png" alt="Altrak 1978 network in Indonesia" width="960" height="540" loading="lazy" decoding="async"></div>
       </div>
@@ -601,7 +601,7 @@
         </div>
         <div><h2 class="footer-title">Quick Links</h2><ul class="footer-links"><li><a href="#solutions">Our Solutions</a></li><li><a href="#products">Our Products</a></li><li><a href="#brands">Our Brands</a></li><li><a href="#network">Our Network</a></li><li><a href="#services">Our Services</a></li></ul></div>
         <div><h2 class="footer-title">Our Industries</h2><ul class="footer-links"><li><a href="cummins.html">Power Generation</a></li><li><a href="#contact" data-inquiry="Construction and mining">Construction &amp; Mining</a></li><li><a href="#contact" data-inquiry="Agriculture">Agriculture</a></li><li><a href="#contact" data-inquiry="Marine and industrial">Marine &amp; Industrial</a></li></ul></div>
-        <div><h2 class="footer-title">Get in Touch</h2><ul class="footer-links"><li><a id="footer-email" href="mailto:info@altrak1978.co.id">info@altrak1978.co.id</a></li><li><a href="#network">Branch &amp; Service Network</a></li><li><a href="https://www.altrak1978.co.id" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li><li id="footer-phone-row" hidden><a id="footer-phone"></a></li></ul></div>
+        <div><h2 class="footer-title">Get in Touch</h2><ul class="footer-links"><li><a id="footer-email" href="mailto:info@altrak1978.co.id">info@altrak1978.co.id</a></li><li><a href="branches.html">Branch &amp; Service Network</a></li><li>Jl. RC Veteran No. 4 Bintaro, Jakarta Selatan 12330</li><li><a href="https://wa.me/message/543J77HPBZC6M1" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="https://www.altrak1978.co.id" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li><li id="footer-phone-row" hidden><a id="footer-phone"></a></li></ul></div>
       </div>
       <div class="footer-bottom"><p>© <span id="copyright-year">2026</span> PT Altrak 1978. All rights reserved.</p><div class="footer-legal" id="footer-legal" hidden></div></div>
     </div>
@@ -618,11 +618,11 @@
        ============================================================== */
     const SITE = {
       email: 'info@altrak1978.co.id', // Existing address; verify before publication.
-      whatsapp: '',                 // Example format: 628 followed by the official number.
-      phone: '',                    // Optional official telephone number.
+      whatsapp: 'https://wa.me/message/543J77HPBZC6M1',                 // Example format: 628 followed by the official number.
+      phone: '(021) 7361978',                    // Optional official telephone number.
       privacyUrl: '',               // Official policy URL or existing relative HTML file.
       termsUrl: '',
-      social: { linkedin: '', instagram: '', youtube: '' }
+      social: { linkedin: 'https://www.linkedin.com/company/altrak1978', instagram: 'https://www.instagram.com/altrak1978', youtube: 'https://www.youtube.com/channel/UCm5XqhMqd4wJzTuLvHyOKXw', facebook: 'https://www.facebook.com/ptaltrak1978', tiktok: 'https://www.tiktok.com/@altrak1978.official' }
     };
 
     /* 01 — NAVIGATION */
@@ -758,7 +758,7 @@
     const whatsappContact = document.getElementById('whatsapp-contact');
     const floatingWhatsapp = document.getElementById('floating-whatsapp');
     const context = document.getElementById('contact-context');
-    const hasWhatsapp = /^[1-9]\d{7,14}$/.test(SITE.whatsapp);
+    const hasWhatsapp = /^https:\/\/wa\.me\/message\/[A-Za-z0-9]+$/.test(SITE.whatsapp);
     const defaultMessage = 'Hello Altrak 1978, I would like to learn more about your products and services. Could you please assist me?';
     function updateContact(topic = '') {
       const subject = topic ? 'Inquiry: ' + topic : 'Product and service inquiry';
@@ -769,8 +769,8 @@
       context.hidden = !topic;
       context.textContent = topic ? 'Your inquiry: ' + topic : '';
       if (hasWhatsapp) {
-        whatsappContact.href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(message);
-        floatingWhatsapp.href = 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(defaultMessage);
+        whatsappContact.href = SITE.whatsapp;
+        floatingWhatsapp.href = SITE.whatsapp;
         whatsappContact.hidden = false;
         floatingWhatsapp.hidden = false;
       }
@@ -779,7 +779,7 @@
     document.querySelectorAll('a[href="#contact"]').forEach(link => link.addEventListener('click', () => updateContact(link.dataset.inquiry || '')));
     if (SITE.phone.trim()) {
       const phone = document.getElementById('footer-phone');
-      phone.href = 'tel:' + SITE.phone.replace(/[^+\d]/g,'');
+      phone.href = 'tel:+62217361978';
       phone.textContent = SITE.phone;
       document.getElementById('footer-phone-row').hidden = false;
     }
@@ -796,6 +796,8 @@
     addOptionalLink(social,'LinkedIn',SITE.social.linkedin,true);
     addOptionalLink(social,'Instagram',SITE.social.instagram,true);
     addOptionalLink(social,'YouTube',SITE.social.youtube,true);
+    addOptionalLink(social,'Facebook',SITE.social.facebook,true);
+    addOptionalLink(social,'TikTok',SITE.social.tiktok,true);
     const legal = document.getElementById('footer-legal');
     addOptionalLink(legal,'Privacy Policy',SITE.privacyUrl);
     addOptionalLink(legal,'Terms of Use',SITE.termsUrl);

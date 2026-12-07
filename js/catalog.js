@@ -11,6 +11,16 @@
   }
   document.addEventListener('error', e => { if(e.target instanceof HTMLImageElement) fallback(e.target); }, true);
   document.querySelectorAll('img').forEach(img => {if(img.complete && !img.naturalWidth && img.getAttribute('src')) fallback(img);});
+  // Restore original assets automatically when uploaded to their documented path.
+  document.querySelectorAll('img[data-original-src]').forEach(img=>{ if(img.dataset.originalSrc){img.removeAttribute('onerror');img.addEventListener('error',()=>{if(img.getAttribute('src')!==placeholder){img.src=placeholder;}},{once:true});img.src=img.dataset.originalSrc;} });
+  document.querySelectorAll('a[data-brochure]').forEach(async a=>{try{const response=await fetch(a.dataset.brochure,{method:'HEAD'});if(response.ok && /application\/pdf|octet-stream/i.test(response.headers.get('content-type')||'')){a.href=a.dataset.brochure;a.textContent=a.dataset.label||'Download Brochure ↓';a.setAttribute('download','');}}catch(e){}});
+  const footer=document.querySelector('.altrak-footer');
+  if(footer){
+    const cols=footer.querySelector('.altrak-footer-grid');const last=cols?.lastElementChild?.querySelector('ul');
+    if(last){const items=[['Branch Directory','branches.html'],['(021) 7361978','tel:+62217361978'],['WhatsApp','https://wa.me/message/543J77HPBZC6M1']];for(const [name,href] of items){const li=document.createElement('li'),a=document.createElement('a');a.href=href;a.textContent=name;if(href.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}li.append(a);last.append(li)}}
+    const socials=[['Instagram','https://www.instagram.com/altrak1978'],['LinkedIn','https://www.linkedin.com/company/altrak1978'],['Facebook','https://www.facebook.com/ptaltrak1978'],['YouTube','https://www.youtube.com/channel/UCm5XqhMqd4wJzTuLvHyOKXw'],['TikTok','https://www.tiktok.com/@altrak1978.official']];const row=document.createElement('div');row.className='altrak-social';for(const [name,href] of socials){const a=document.createElement('a');a.href=href;a.textContent=name;a.target='_blank';a.rel='noopener noreferrer';row.append(a)}cols?.firstElementChild?.append(row);
+    const wa=document.createElement('a');wa.className='altrak-floating-wa';wa.href='https://wa.me/message/543J77HPBZC6M1';wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='WhatsApp';wa.setAttribute('aria-label','Chat with Altrak 1978 on WhatsApp');document.body.append(wa);
+  }
   if (document.body.dataset.catalog !== 'static') return;
   const grid = document.querySelector('.product-grid, .catalog .grid');
   if (!grid) return;
