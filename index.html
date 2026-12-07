@@ -299,6 +299,20 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+    /* Append inside the existing <style>, immediately before </style>. */
+.network-wrapper { grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr); gap: clamp(24px,4vw,56px); }
+.network-visual { border-radius: 18px; background:#062747; }
+.network-visual img { display:block; width:100%; height:auto; aspect-ratio:1100/598; object-fit:contain; }
+.services-layout { grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); align-items:stretch; gap:clamp(24px,3vw,44px); }
+.service-visual { position:relative; min-height:380px; border-radius:18px; background:#e8eff6; }
+.service-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.service-grid { grid-auto-rows:1fr; }
+@media (max-width:1000px) {
+  .network-wrapper,.services-layout { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .network-visual,.service-visual { max-width:none; width:100%; }
+  .service-visual { min-height:0; aspect-ratio:1584/993; }
+}
+@media(max-width:500px) { .network-visual,.service-visual { border-radius:12px; } }
   </style>
 </head>
 <body>
@@ -544,7 +558,7 @@
           <!-- Replace this contact link with the official branch directory when available. -->
           <a class="button button-outline" href="branches.html"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Find Nearest Branch</a>
         </div>
-        <div class="network-visual"><img src="assets/Map Indonesia.png" alt="Altrak 1978 network in Indonesia" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="network-visual"><img src="assets/Map Indonesia.webp" alt="Altrak 1978 network in Indonesia" width="960" height="540" loading="lazy" decoding="async"></div>
       </div>
     </section>
 
@@ -556,7 +570,7 @@
           <p class="section-description">We deliver end-to-end support to help your equipment perform at its best throughout its lifecycle.</p>
         </div>
         <div class="services-layout">
-          <div class="service-visual"><img src="assets/mekanik.png" alt="Equipment service and technical support" width="700" height="480" loading="lazy" decoding="async"></div>
+          <div class="service-visual"><img src="assets/mekanik.webp" alt="Equipment service and technical support" width="700" height="480" loading="lazy" decoding="async"></div>
           <div class="service-grid">
             <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-handshake"/></svg></span><h3>Sales</h3><p>Consultative sales to help you find the right equipment and solutions.</p><a class="text-link" href="#contact" data-inquiry="Sales">Contact Sales <span aria-hidden="true">→</span></a></article>
             <article class="service-card"><span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></span><h3>Parts</h3><p>Genuine parts to support reliable equipment performance.</p><a class="text-link" href="#contact" data-inquiry="Spare parts">Ask About Parts <span aria-hidden="true">→</span></a></article>
