@@ -75,7 +75,7 @@ function loadCaptcha(){
 async function ensureCaptcha(){
  if(widget!==undefined||busy)return;
  busy=true;retry.hidden=true;
- try{await loadCaptcha();widget=window.grecaptcha.render(captcha,{sitekey:siteKey,size:"compact",callback:()=>{showError("");updateButton()},"expired-callback":()=>{showError("Verification expired. Please verify again.");updateButton()},"error-callback":()=>{showError("CAPTCHA could not load. Please retry verification.");retry.hidden=false;updateButton()}});showError("")}
+ try{await loadCaptcha();widget=window.grecaptcha.render(captcha,{sitekey:siteKey,size:captcha.clientWidth>=304?"normal":"compact",callback:()=>{showError("");updateButton()},"expired-callback":()=>{showError("Verification expired. Please verify again.");updateButton()},"error-callback":()=>{showError("CAPTCHA could not load. Please retry verification.");retry.hidden=false;updateButton()}});showError("")}
  catch{showError("CAPTCHA could not load. Please retry verification.");retry.hidden=false}
  finally{busy=false;updateButton()}
 }
