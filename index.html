@@ -6,7 +6,7 @@
   <meta name="description" content="PT Altrak 1978 — Your Total Partner for power generation, construction, mining, agriculture, marine and industrial equipment, parts, service and rental solutions.">
   <meta name="theme-color" content="#073b70">
   <title>PT Altrak 1978 | Your Total Partner</title>
-  <link rel="preload" as="image" href="assets/Konstruksi - Kategori.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/Agriculture - Kategori.png" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
     /* 03 — HERO */
     .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(590px, 48vw, 700px); color: white; background: var(--blue-dark); }
     .hero-bg { position: absolute; inset: 0; z-index: -3; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity .55s ease; }
-    .hero-bg:first-child { background-image: url("assets/Konstruksi - Kategori.png"); }
+    .hero-bg:first-child { background-image: url("assets/Agriculture - Kategori.png"); }
     .hero-bg.is-visible { opacity: 1; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3,30,57,.96) 0%, rgba(3,37,70,.86) 38%, rgba(3,37,70,.48) 73%, rgba(3,37,70,.26) 100%); }
     .hero-inner { padding-block: 64px 36px; display: grid; gap: 42px; }
@@ -506,10 +506,10 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="hero-label">ALTRAK 1978</p>
-          <h1 id="hero-title">Powering Construction. Moving Businesses.</h1>
-          <p class="hero-description" id="hero-description">Your Total Partner for a Stronger, More Sustainable Indonesia.</p>
+          <h1 id="hero-title">Growing Productivity. Harvesting Success.</h1>
+          <p class="hero-description" id="hero-description">Equipment for efficient farming, harvesting and plantation operations.</p>
           <div class="button-row">
-            <a class="button button-accent" href="#products">Explore Products <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="button button-accent" id="hero-products-link" href="agriculture.html">Explore Products <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="button button-outline" href="#contact">Contact Us</a>
           </div>
         </div>
@@ -521,7 +521,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
             <div class="hero-feature"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg><span>Towards a<br>Sustainable Future</span></div>
           </div>
           <div class="slider-controls" id="slider-controls" role="group" aria-label="Hero slideshow controls" hidden>
-            <span class="slider-counter" id="slider-counter" aria-hidden="true">01 / 03</span>
+            <span class="slider-counter" id="slider-counter" aria-hidden="true">01 / 05</span>
             <button class="slider-button" id="slide-prev" type="button" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
             <button class="slider-button" id="slide-next" type="button" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
             <button class="slider-button" id="slide-toggle" type="button" aria-label="Pause slideshow"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
@@ -800,14 +800,47 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
 
     /* 02 — HERO SLIDESHOW: two background layers; old image stays until new image loads. */
     const slides = [
-      { image: 'assets/Konstruksi - Kategori.png', title: 'Powering Construction. Moving Businesses.', description: 'Your Total Partner for a Stronger, More Sustainable Indonesia.' },
-      { image: 'assets/Agriculture - Kategori.png', title: 'Growing Agriculture. Building Indonesia.', description: "Reliable solutions to support Indonesia's agricultural future." },
-      { image: 'assets/Powergen - Kategori.png', title: 'Reliable Power. Ready for Tomorrow.', description: 'Power solutions designed to keep your business moving.' }
-    ];
+  {
+    "image": "assets/hero-agriculture.webp",
+    "fallback": "assets/Agriculture - Kategori.png",
+    "title": "Growing Productivity. Harvesting Success.",
+    "description": "Equipment for efficient farming, harvesting and plantation operations.",
+    "link": "agriculture.html"
+  },
+  {
+    "image": "assets/hero-construction.webp",
+    "fallback": "assets/Konstruksi - Kategori.png",
+    "title": "Building Today. Shaping Tomorrow.",
+    "description": "Equipment for earthmoving, lifting and construction projects.",
+    "link": "construction.html"
+  },
+  {
+    "image": "assets/hero-marine.webp",
+    "fallback": "assets/Marine Engine.png",
+    "title": "Reliable Power. Beyond the Shore.",
+    "description": "Cummins propulsion and auxiliary engine solutions for marine operations.",
+    "link": "marine.html"
+  },
+  {
+    "image": "assets/hero-mining.webp",
+    "fallback": "assets/Mining.png",
+    "title": "Power for the Toughest Conditions.",
+    "description": "Cummins engine solutions for demanding mining operations.",
+    "link": "mining.html"
+  },
+  {
+    "image": "assets/hero-industrial-energy.webp",
+    "fallback": "assets/Powergen - Kategori.png",
+    "title": "Powering Industries. Driving Progress.",
+    "description": "Dependable power generation and industrial energy solutions.",
+    "link": "power-generation.html"
+  }
+];
     const hero = document.getElementById('home');
     const layers = [...hero.querySelectorAll('.hero-bg')];
     const heroTitle = document.getElementById('hero-title');
     const heroDescription = document.getElementById('hero-description');
+    const heroProductsLink = document.getElementById('hero-products-link');
     const counter = document.getElementById('slider-counter');
     const status = document.getElementById('slide-status');
     const toggle = document.getElementById('slide-toggle');
@@ -833,6 +866,19 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
         image.src = url;
       });
     }
+    // Prefer approved WebP art, but keep the existing local image if not uploaded yet.
+    const resolvedHeroImages = new Map();
+    async function resolveHeroImage(slide) {
+      if (resolvedHeroImages.has(slide.image)) return resolvedHeroImages.get(slide.image);
+      try {
+        await loadImage(slide.image);
+        resolvedHeroImages.set(slide.image, slide.image);
+        return slide.image;
+      } catch {
+        await loadImage(slide.fallback);
+        return slide.fallback;
+      }
+    }
     async function changeSlide(direction, manual = false) {
       if (busy) return;
       stopAuto();
@@ -844,17 +890,18 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       if (next === slideIndex || (!manual && failedSlides.has(next))) { scheduleAuto(); return; }
       busy = true;
       try {
-        await loadImage(slides[next].image);
+        const imageUrl = await resolveHeroImage(slides[next]);
         failedSlides.delete(next);
         const incoming = layers[1 - activeLayer];
         const outgoing = layers[activeLayer];
-        incoming.style.backgroundImage = 'url("' + slides[next].image + '")';
+        incoming.style.backgroundImage = 'url("' + imageUrl + '")';
         outgoing.style.zIndex = '-3';
         // Incoming layer fades over the previous image, below the dark overlay.
         incoming.style.zIndex = '-2';
         incoming.classList.add('is-visible');
         heroTitle.textContent = slides[next].title;
         heroDescription.textContent = slides[next].description;
+        heroProductsLink.href = slides[next].link;
         slideIndex = next;
         counter.textContent = String(slideIndex + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
         if (manual) status.textContent = 'Slide ' + (slideIndex + 1) + ' of ' + slides.length + ': ' + slides[next].title;
@@ -883,6 +930,10 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     }
     controls.hidden = false;
     updateToggle();
+    // Swap the initial fallback only if the first approved image is available.
+    resolveHeroImage(slides[0]).then(url => {
+      if (slideIndex === 0 && !busy) layers[activeLayer].style.backgroundImage = 'url("' + url + '")';
+    }).catch(() => {});
     scheduleAuto();
 
     /* 03 — CONTACT & INQUIRY LINKS */
