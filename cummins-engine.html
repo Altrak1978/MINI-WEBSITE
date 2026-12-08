@@ -1019,8 +1019,8 @@
       <!-- PAGINATION -->
 
       <div
-        class="pagination"
-        id="pagination"
+        class="pagination altrak-page-nav"
+        id="pagination" role="group" aria-label="Product pages"
       >
 
         <button
@@ -2107,22 +2107,11 @@
     function renderPagination(totalPages) {
 
       pageNumbers.innerHTML = "";
-
-
-      // Sembunyikan pagination jika hanya 1 halaman
-      if (totalPages <= 1) {
-
-        pagination.style.display =
-          totalPages === 0
-            ? "none"
-            : "flex";
-
-      } else {
-
-        pagination.style.display =
-          "flex";
-
-      }
+      pagination.hidden = totalPages <= 1;
+      pagination.style.removeProperty("display");
+      prevPage.textContent="‹";prevPage.setAttribute("aria-label","Previous page");
+      nextPage.textContent="›";nextPage.setAttribute("aria-label","Next page");
+      let info=pagination.querySelector(".page-info");if(!info){info=document.createElement("span");info.className="page-info";info.setAttribute("aria-live","polite");pagination.append(info)}info.textContent="Page "+currentPage+" of "+totalPages;
 
 
       // Tidak ada produk
@@ -2154,7 +2143,7 @@
           "page-btn";
 
         button.textContent = page;
-        button.dataset.near = String(Math.abs(page-currentPage)<=1 || (currentPage===1&&page<=3) || (currentPage===totalPages&&page>=totalPages-2));
+        button.dataset.near = String(page>=Math.max(1,Math.min(currentPage-1,totalPages-2)) && page<=Math.max(1,Math.min(currentPage-1,totalPages-2))+2);
         button.setAttribute("aria-label","Page "+page);
 
 
@@ -2265,7 +2254,7 @@
           productGrid.offsetTop - 120,
 
         behavior:
-          "smooth"
+          matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
 
       });
 

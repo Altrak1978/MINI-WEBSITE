@@ -121,7 +121,7 @@
   const empty = document.querySelector('#noResults,#noResult,#empty');
   let pagination = document.querySelector('#pagination,.pagination');
   if (!pagination) {pagination=document.createElement('div');pagination.className='pagination';grid.after(pagination);}
-  pagination.setAttribute('role','group');pagination.setAttribute('aria-label','Product pages');
+  pagination.classList.add('altrak-page-nav');pagination.setAttribute('role','group');pagination.setAttribute('aria-label','Product pages');
   if (count) count.setAttribute('aria-live','polite');
   if (search && !search.getAttribute('aria-label')) search.setAttribute('aria-label','Search products');
   let page=1,active=filters.find(b=>b.classList.contains('active'))?.dataset.filter||'all';
@@ -136,11 +136,11 @@
     if(empty){empty.hidden=filtered.length!==0;empty.style.display=filtered.length?'none':'block';}
     pagination.replaceChildren();pagination.hidden=pages<=1;
     function add(label,target,disabled=false,current=false){
-      const b=document.createElement('button');b.type='button';b.className='page-btn'+(current?' active':'');b.textContent=label;b.disabled=disabled;
+      const b=document.createElement('button');b.type='button';b.className='page-btn'+(current?' active':'');b.textContent=label;b.disabled=disabled;if(/^\d+$/.test(String(label))){b.dataset.near=String(Number(label)>=Math.max(1,Math.min(page-1,pages-2))&&Number(label)<=Math.max(1,Math.min(page-1,pages-2))+2);b.setAttribute("aria-label","Page "+label)}else b.setAttribute("aria-label",label==="‹"?"Previous page":"Next page");
       if(current)b.setAttribute('aria-current','page');if(label==='‹')b.setAttribute('aria-label','Previous page');if(label==='›')b.setAttribute('aria-label','Next page');
       b.addEventListener('click',()=>{page=target;render();grid.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});pagination.querySelector('[aria-current="page"]')?.focus({preventScroll:true});});pagination.append(b);
     }
-    if(pages>1){add('‹',page-1,page===1);for(let i=1;i<=pages;i++)add(String(i),i,false,i===page);add('›',page+1,page===pages);const info=document.createElement('span');info.className='page-info';info.textContent='Page '+page+' of '+pages;pagination.append(info);}
+    if(pages>1){add('‹',page-1,page===1);for(let i=1;i<=pages;i++)add(String(i),i,false,i===page);add('›',page+1,page===pages);const info=document.createElement('span');info.className='page-info';info.setAttribute('aria-live','polite');info.textContent='Page '+page+' of '+pages;pagination.append(info);}
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));
   }
   search?.addEventListener('input',()=>{page=1;render();});

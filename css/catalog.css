@@ -137,5 +137,13 @@ body.altrak-catalog :is(.product-image,.photo,.brand-image,.implementation-image
   background-color: #fff;
 }
 
-/* Mobile pagination: keep navigation inside the viewport. */
-@media(max-width:700px){body.altrak-catalog .pagination,body.altrak-catalog .segment-pages{max-width:100%;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}body.altrak-catalog .pagination .page-numbers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%;min-width:0}body.altrak-catalog .pagination .page-btn,body.altrak-catalog .segment-pages .page-btn{flex:0 0 auto;min-width:40px;width:auto;min-height:42px;padding:8px 10px}body.altrak-catalog #pagination:has(#pageNumbers [data-near]){flex-wrap:nowrap}body.altrak-catalog #pageNumbers:has([data-near]){flex:0 1 auto;flex-wrap:nowrap}body.altrak-catalog #pageNumbers [data-near="false"]{display:none!important}body.altrak-catalog .pagination[hidden],body.altrak-catalog .segment-pages[hidden]{display:none!important}}
+/* Shared responsive catalog pagination. Numeric buttons remain available on desktop. */
+body.altrak-catalog .altrak-page-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%;min-width:0;margin:32px 0;box-sizing:border-box}
+body.altrak-catalog .altrak-page-nav[hidden]{display:none!important}
+body.altrak-catalog .altrak-page-nav .page-numbers{display:contents}
+body.altrak-catalog .altrak-page-nav .page-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:1px solid #dbe5ef;border-radius:8px;background:#fff;color:#073b70;font:700 13px/1 Inter,Arial,sans-serif;box-sizing:border-box}
+body.altrak-catalog .altrak-page-nav .page-btn:is(.active,[aria-current="page"]){background:#073b70;border-color:#073b70;color:#fff}
+body.altrak-catalog .altrak-page-nav .page-btn:disabled{opacity:.45;cursor:default}
+body.altrak-catalog .altrak-page-nav .page-info{flex:0 0 100%;text-align:center;font:400 12px/1.5 Inter,Arial,sans-serif;color:#53677e;margin:4px 0 0}
+@media(max-width:700px){body.altrak-catalog .altrak-page-nav{gap:6px;margin:24px 0}body.altrak-catalog .altrak-page-nav .page-btn[data-near="false"]{display:none!important}body.altrak-catalog .altrak-page-nav .page-btn{flex-basis:44px}}
+@media(max-width:320px){body.altrak-catalog .altrak-page-nav{gap:4px}body.altrak-catalog .altrak-page-nav .page-btn{flex-basis:40px;width:40px;min-width:40px}}
