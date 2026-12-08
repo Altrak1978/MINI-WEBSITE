@@ -11,7 +11,7 @@ function init(){
  document.body.append(dialog);form=dialog.querySelector("form");form.action=endpoint;captcha=dialog.querySelector(".bi-captcha");error=dialog.querySelector(".bi-error");submit=dialog.querySelector(".bi-submit");
  dialog.querySelector(".bi-close").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("close",()=>{resetCaptcha();previous?.focus()});
- form.addEventListener("submit",event=>{const token=widget!==undefined&&window.grecaptcha?.getResponse(widget);if(!token){event.preventDefault();showError("Please complete the CAPTCHA verification.");return}if(!/^[0-9+().\\s-]{7,40}$/.test(form.elements.businessPhone.value.trim())){event.preventDefault();showError("Please enter a valid business phone number.");return}submit.disabled=true;submit.textContent="Submitting…"});
+ form.addEventListener("submit",event=>{const token=widget!==undefined&&window.grecaptcha?.getResponse(widget);if(!token){event.preventDefault();showError("Please complete the CAPTCHA verification.");return}if(!/^[0-9+().\s-]{7,40}$/.test(form.elements.businessPhone.value.trim())){event.preventDefault();showError("Please enter a valid business phone number.");return}submit.disabled=true;submit.textContent="Submitting…"});
 }
 function showError(message){error.textContent=message;error.hidden=!message}
 function resetCaptcha(){if(widget!==undefined&&window.grecaptcha?.reset){try{window.grecaptcha.reset(widget)}catch{}}if(submit){submit.disabled=true;submit.textContent="Submit & Download Brochure"}}
