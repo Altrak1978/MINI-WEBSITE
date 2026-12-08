@@ -1,0 +1,86 @@
+name: Import SPS breaker range photos
+on:
+  push:
+    paths:
+      - '.github/workflows/import-sps-range-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve manufacturer type-specific product images
+        run: |
+          python -m pip install --quiet requests beautifulsoup4 Pillow
+          python - <<'PY'
+          import io, pathlib, re, requests, hashlib
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          from PIL import Image
+          base = 'https://www.spseng.com/portfolio/construction/breakers/hydraulic-breaker'
+          session = requests.Session()
+          session.headers.update({'User-Agent':'Mozilla/5.0','Referer':base})
+          response=session.get(base,timeout=30)
+          response.raise_for_status()
+          soup=BeautifulSoup(response.text,'html.parser')
+          folder=pathlib.Path('assets/product/sps')
+          folder.mkdir(parents=True,exist_ok=True)
+          found={}
+          for key, title in [('open','Open Type'),('silenced','Silenced Type')]:
+              candidates=[]
+              def add_images(node, url):
+                  for img in node.select('img'):
+                      for attr in ('data-src','src'):
+                          val=img.get(attr)
+                          if val and not val.startswith('data:'):
+                              candidates.append(urljoin(url,val))
+                  for el in node.select('[style]'):
+                      for val in re.findall(r'url\([\x27\x22]?([^\x27\x22)]+)',el.get('style','')):
+                          candidates.append(urljoin(url,val))
+              for anchor in soup.find_all('a',href=True):
+                  href=anchor['href'].rstrip('/')
+                  if href.endswith('/hydraulic/'+key):
+                      add_images(anchor,base)
+                      if not candidates:
+                          parent=anchor.parent
+                          if parent and len(parent.find_all('img'))==1:
+                              add_images(parent,base)
+              if not candidates:
+                  for img in soup.select('img'):
+                      if title.lower() in img.get('alt','').lower():
+                          for attr in ('data-src','src'):
+                              if img.get(attr): candidates.append(urljoin(base,img[attr]))
+              for url in dict.fromkeys(candidates):
+                  if any(x in url.lower() for x in ('logo','placeholder','icon','avatar')): continue
+                  try:
+                      res=session.get(url,timeout=30)
+                      res.raise_for_status()
+                      with Image.open(io.BytesIO(res.content)) as image:
+                          if min(image.size)<100: continue
+                          im=image.convert('RGBA')
+                          im.thumbnail((1000,1000),Image.Resampling.LANCZOS)
+                          bg=Image.new('RGB',im.size,'white')
+                          bg.paste(im,mask=im.getchannel('A'))
+                          output=io.BytesIO()
+                          bg.save(output,'WEBP',quality=90)
+                          found[key]=(output.getvalue(),url)
+                          break
+                  except Exception as ex: print('Candidate unavailable:',url,ex)
+              if key not in found: print('No type-specific photo found:',key)
+          if len(found)==2 and hashlib.sha256(found['open'][0]).digest()==hashlib.sha256(found['silenced'][0]).digest():
+              raise RuntimeError('Manufacturer returned duplicate photos; not importing')
+          for key,(data,url) in found.items():
+              (folder/(key+'-type.webp')).write_bytes(data)
+              print('Saved',key,url)
+          if not found: raise RuntimeError('No verified type-specific source image could be retrieved')
+          PY
+      - name: Commit range images
+        run: |
+          git add assets/product/sps
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store SPS manufacturer breaker range photos'
+          git push origin HEAD:main
