@@ -136,3 +136,6 @@ body.altrak-catalog .g-category-card img {
 body.altrak-catalog :is(.product-image,.photo,.brand-image,.implementation-image,.altrak-feature-image,.brand-logo-box,.sangdo-image) img {
   background-color: #fff;
 }
+
+/* Mobile pagination: keep navigation inside the viewport. */
+@media(max-width:700px){body.altrak-catalog .pagination,body.altrak-catalog .segment-pages{max-width:100%;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}body.altrak-catalog .pagination .page-numbers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%;min-width:0}body.altrak-catalog .pagination .page-btn,body.altrak-catalog .segment-pages .page-btn{flex:0 0 auto;min-width:40px;width:auto;min-height:42px;padding:8px 10px}body.altrak-catalog #pagination:has(#pageNumbers [data-near]){flex-wrap:nowrap}body.altrak-catalog #pageNumbers:has([data-near]){flex:0 1 auto;flex-wrap:nowrap}body.altrak-catalog #pageNumbers [data-near="false"]{display:none!important}body.altrak-catalog .pagination[hidden],body.altrak-catalog .segment-pages[hidden]{display:none!important}}
