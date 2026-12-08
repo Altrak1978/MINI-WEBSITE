@@ -414,6 +414,16 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       .service-icon .icon { width: 24px; height: 24px; }
     }
 
+  
+    /* Desktop hero: show complete artwork without cropping. */
+    @media (min-width: 992px) {
+      .hero { min-height: clamp(560px, 56.28vw, 700px); }
+      .hero-bg { background-size: contain; background-position: right center; }
+      .hero::before {
+        background: linear-gradient(90deg, rgba(3,30,57,.98) 0%, rgba(3,37,70,.93) 22%, rgba(3,37,70,.76) 38%, rgba(3,37,70,.38) 60%, rgba(3,37,70,.12) 82%, rgba(3,37,70,.08) 100%), linear-gradient(0deg, rgba(3,30,57,.54) 0%, transparent 28%);
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -829,7 +839,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     "link": "mining.html"
   },
   {
-    "image": "assets/hero-industrial-energy.webp",
+    "image": "assets/hero-industrial-energy.png",
     "fallback": "assets/Powergen - Kategori.png",
     "title": "Powering Industries. Driving Progress.",
     "description": "Dependable power generation and industrial energy solutions.",
