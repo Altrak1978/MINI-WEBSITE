@@ -282,6 +282,7 @@ font-size:24px}
    <link rel="stylesheet" href="css/site-shell.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/catalog.css">
+<style>body.altrak-catalog .product-card .product-image{background:#fff!important}body.altrak-catalog .product-card .product-image img{object-fit:contain;background:#fff}</style>
 </head>
  <body class="altrak-catalog">
   <header class="altrak-header"><div class="altrak-header-inner"><a class="altrak-home" href="index.html" aria-label="Altrak 1978 home"><img src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978"></a><nav class="altrak-nav altrak-desktop" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#solutions">Solutions</a><a href="index.html#products">Products</a><a href="index.html#brands">Brands</a><a href="index.html#network">Network</a><a href="index.html#services">Services</a><a class="altrak-contact" href="index.html#contact">Contact Us</a></nav><details class="altrak-mobile"><summary>Menu ☰</summary><nav class="altrak-nav" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="index.html#solutions">Solutions</a><a href="index.html#products">Products</a><a href="index.html#brands">Brands</a><a href="index.html#network">Network</a><a href="index.html#services">Services</a><a class="altrak-contact" href="index.html#contact">Contact Us</a></nav></details></div></header>
@@ -328,7 +329,7 @@ font-size:24px}
     <div class="product-grid">
      <article class="product-card">
       <div class="product-image">
-       <img alt="Sinoboom TH40-14 telehandler" src="assets/image-unavailable.svg" data-original-src="assets/product/sinoboom/implementation/th40-14.jpg"/>
+       <img alt="Sinoboom TH40-14 telehandler" src="assets/product/sinoboom/th40-14.webp" data-sinoboom-remote="https://ae.sinoboom.com/data/upload/me/cms/proudct/202504%283%29/194/1744880289528175.jpg" loading="lazy" decoding="async"/>
       </div>
       <div class="product-content">
        <div class="product-category">
@@ -344,7 +345,7 @@ font-size:24px}
      </article>
      <article class="product-card">
       <div class="product-image">
-       <img alt="Sinoboom TH45-18 telehandler" src="assets/image-unavailable.svg" data-original-src="assets/product/sinoboom/implementation/th45-18.jpg"/>
+       <img alt="Sinoboom TH45-18 telehandler" src="assets/product/sinoboom/th45-18.webp" data-sinoboom-remote="https://ae.sinoboom.com/data/upload/me/cms/proudct/202504%283%29/195/1744880701710996.png" loading="lazy" decoding="async"/>
       </div>
       <div class="product-content">
        <div class="product-category">
@@ -360,7 +361,7 @@ font-size:24px}
      </article>
      <article class="product-card">
       <div class="product-image">
-       <img alt="Sinoboom TH50-18R telehandler" src="assets/image-unavailable.svg" data-original-src="assets/product/sinoboom/implementation/th50-18r.jpg"/>
+       <img alt="Sinoboom TH50-18R telehandler" src="assets/product/sinoboom/th50-18r.webp" data-sinoboom-remote="https://www.sinoboom.com/Public/Upload/image/20240408/17125587132658c73b329fab1d.png" loading="lazy" decoding="async"/>
       </div>
       <div class="product-content">
        <div class="product-category">
@@ -378,6 +379,7 @@ font-size:24px}
    </div>
   </section>
   <footer class="altrak-footer"><div class="altrak-footer-inner"><div class="altrak-footer-grid"><div><a href="index.html"><img class="altrak-footer-logo" src="assets/AL-78-Logo-terevisi.png.png" alt="Altrak 1978" loading="lazy"></a><h2>Your Total Partner</h2><p>Equipment, parts, service and rental solutions to keep your business moving forward.</p></div><div><h2>Quick Links</h2><ul><li><a href="index.html#products">Our Products</a></li><li><a href="index.html#brands">Our Brands</a></li><li><a href="index.html#network">Our Network</a></li><li><a href="index.html#services">Our Services</a></li></ul></div><div><h2>Our Industries</h2><ul><li><a href="cummins.html">Power Generation</a></li><li><a href="case.html">Construction</a></li><li><a href="newholland.html">Agriculture</a></li><li><a href="Altrak-Hydraulic.html">Hydraulic Attachments</a></li></ul></div><div><h2>Get in Touch</h2><ul><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://www.altrak1978.co.id" target="_blank" rel="noopener noreferrer">Official Website ↗</a></li></ul></div></div><div class="altrak-footer-bottom">© 2026 PT Altrak 1978. All rights reserved.</div></div></footer>
- <script src="js/catalog.js" defer></script>
+ <script>(()=>{for(const img of document.querySelectorAll('[data-sinoboom-remote]')){const fail=()=>{if(!img.dataset.remoteTried){img.dataset.remoteTried='true';img.src=img.dataset.sinoboomRemote;return}if(!img.dataset.placeholderTried){img.dataset.placeholderTried='true';img.src='assets/image-unavailable.svg'}};img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail()}})();</script>
+<script src="js/catalog.js" defer></script>
 </body>
 </html>
