@@ -122,3 +122,17 @@ body.altrak-catalog :is(.product-card,.card,.brand-card)[hidden]{display:none!im
  body.altrak-catalog :is(.product-header,.hero,.segment-hero,.g-hero) h1{font-size:clamp(27px,7vw,34px)}
 }
 @media(prefers-reduced-motion:reduce){body.altrak-catalog :is(.product-card,.catalog .card,.brand-card,.category-card,.implementation-card,.g-category-card){transition:none}}
+
+
+/* White artwork frames across all brand, product and category pages.
+   Keep original images, borders, padding, sizing and product controls intact. */
+body.altrak-catalog :is(.product-image,.photo,.brand-image,.implementation-image,.category-image,.altrak-feature-image,.altrak-showcase,.brand-logo-box,.sangdo-image),
+body.altrak-catalog :is(.product-card,.catalog .card) :is(.product-image,.photo),
+body.altrak-catalog :is(.g-hero,.segment-hero) img,
+body.altrak-catalog .g-category-card > a,
+body.altrak-catalog .g-category-card img {
+  background: #fff !important;
+}
+body.altrak-catalog :is(.product-image,.photo,.brand-image,.implementation-image,.altrak-feature-image,.brand-logo-box,.sangdo-image) img {
+  background-color: #fff;
+}
