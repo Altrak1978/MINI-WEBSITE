@@ -1,0 +1,51 @@
+name: Import Holset catalog photos
+on:
+  push:
+    paths:
+      - '.github/workflows/import-holset-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch referenced product photos
+        run: |
+          python -m pip install --quiet Pillow requests
+          python - <<'PY'
+          import io, pathlib, requests
+          from PIL import Image
+          sources = [["assets/product/holset/fixed-hx35.webp","https://turboturbos.com/cdn/shop/products/4037469_3.1_1200x1200.jpg?v=1650057560"],["assets/product/holset/wastegate-hx40w.webp","https://cdn11.bigcommerce.com/s-bohausxa6o/images/stencil/1280x1280/products/824/46602/holset-turbochargers-4039140h-holset-cummins-hx40w-turbocharger__27006.1729896963.jpg?c=1"],["assets/product/holset/komatsu-pc300-8.webp","https://img.secondhand-excavators.com/photo/pl203652698-2nd_hand_komatsu_pc300_8_excavator_komatsu_30_ton_excavator_fuel_efficiency.jpg"],["assets/product/holset/komatsu-pc200-8.webp","https://image.made-in-china.com/202f0j00WgsboItqhDpn/Used-Komatsu-PC200-8-Excavator-Hydraulic-Crawler-Excavator-PC-200-PC-220-PC400.webp"],["assets/product/holset/tr50.webp","https://image.made-in-china.com/2f0j00jCNESlMflsuv/Tr50-off-Road-Dump-Truck-Payload-45-Ton.jpg"],["assets/product/holset/volvo-a40g.webp","https://www.lectura-specs.com/models/renamed/orig/articulated-dump-trucks-a-40-g-volvo%281%29.jpg"],["assets/product/holset/terberg-yt220.webp","https://www.terbergtractorsmalaysia.com/globalassets/ttm/terberg-yt220-diesel.jpg"],["assets/product/holset/volvo-a40f.webp","https://www.volvoce.com/-/media/volvoce/global-site/products-and-services/past-products/images/09-articulated-haulers/05-volvo/v-a40f/v-a40f-566x280.jpg?c=1&ch=196&cw=380&hash=D0A7EDB4AB80D23AB7F552ABC1B00DA2&jq=75&mh=196&mw=401&v=1Nt-Pw"]]
+          failed = []
+          for path, url in sources:
+              dest = pathlib.Path(path)
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              try:
+                  r = requests.get(url, timeout=25, headers={'User-Agent':'Mozilla/5.0','Accept':'image/*'}, stream=True)
+                  r.raise_for_status()
+                  data = bytearray()
+                  for chunk in r.iter_content(65536):
+                      data.extend(chunk)
+                      if len(data)>20000000: raise ValueError('Image too large')
+                  with Image.open(io.BytesIO(data)) as src:
+                      im=src.convert('RGBA')
+                      im.thumbnail((1100,1100),Image.Resampling.LANCZOS)
+                      bg=Image.new('RGB', im.size,'white')
+                      bg.paste(im,mask=im.getchannel('A'))
+                      bg.save(dest,'WEBP',quality=88)
+                  print('Saved', path)
+              except Exception as e:
+                  print('Failed',path,e)
+                  failed.append(path)
+          print('Missing:',failed)
+          PY
+      - name: Commit imported photos
+        run: |
+          git add assets/product/holset
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store Holset product and equipment reference photos locally'
+          git push origin HEAD:main
