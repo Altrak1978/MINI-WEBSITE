@@ -841,7 +841,7 @@
   <link rel="stylesheet" href="css/site-shell.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/catalog.css">
-</head>
+<style>.altrak-catalog .engine-image-credit{display:block;color:#0c5a9f;font-size:11px;line-height:1.4;margin:0 0 14px;text-decoration:underline}.altrak-catalog .product-image .image-placeholder{color:#53677e;background:#fff;font-size:12px;letter-spacing:0}</style></head>
 
 
 <body class="altrak-catalog">
@@ -1551,6 +1551,215 @@
        ELEMENTS
     ===================================================== */
 
+    // Manufacturer image references; family illustrations may differ from listed configurations.
+    const engineArtwork = {
+  "QSB6.7-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSB67QSB700000000000-69/qsb6.7-recreational-marine.png?itok=N5fsfDRy",
+    "source": "https://www.cummins.com/en-na/engines/products/qsb67qsb7",
+    "label": "Engine family image"
+  },
+  "QSB6.7-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSB67QSB700000000000-69/qsb6.7-recreational-marine.png?itok=N5fsfDRy",
+    "source": "https://www.cummins.com/en-na/engines/products/qsb67qsb7",
+    "label": "Engine family image"
+  },
+  "QSC8.3-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSC83000000000000000-70/qsc8.3-recreational-marine.png?itok=ib-Tj08S",
+    "source": "https://www.cummins.com/en-na/engines/products/qsc83",
+    "label": "Engine family image"
+  },
+  "QSL9-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSL90000000000000000-71/qsl9-recreational-marine.png?itok=XGvX3ZtB",
+    "source": "https://www.cummins.com/en-na/engines/products/qsl9",
+    "label": "Engine family image"
+  },
+  "QSM11-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSM11000000000000000-72/qsm11-recreational-marine.png?itok=7ZMIWvR8",
+    "source": "https://www.cummins.com/en-na/engines/products/qsm11",
+    "label": "Engine family image"
+  },
+  "QSM11-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSM11000000000000000-72/qsm11-recreational-marine.png?itok=7ZMIWvR8",
+    "source": "https://www.cummins.com/en-na/engines/products/qsm11",
+    "label": "Engine family image"
+  },
+  "KTA19-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/KTA19000000000000000-312/K19-M3.png?itok=ttfXDRH8",
+    "source": "https://www.cummins.com/en-na/engines/products/kta19",
+    "label": "Engine family image"
+  },
+  "KTA19-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/KTA19000000000000000-312/K19-M3.png?itok=ttfXDRH8",
+    "source": "https://www.cummins.com/en-na/engines/products/kta19",
+    "label": "Engine family image"
+  },
+  "KTA38-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/KTA38000000000000000-313/K38_KC.PNG?itok=IzA4csr6",
+    "source": "https://www.cummins.com/en-na/engines/products/kta38",
+    "label": "Engine family image"
+  },
+  "KTA38-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/KTA38000000000000000-313/K38_KC.PNG?itok=IzA4csr6",
+    "source": "https://www.cummins.com/en-na/engines/products/kta38",
+    "label": "Engine family image"
+  },
+  "KTA50-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/KTA50000000000000000-317/KTA50-M2_.png?itok=5b1DKjjb",
+    "source": "https://www.cummins.com/en-na/engines/products/kta50",
+    "label": "Engine family image"
+  },
+  "KTA50-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/KTA50000000000000000-317/KTA50-M2_.png?itok=5b1DKjjb",
+    "source": "https://www.cummins.com/en-na/engines/products/kta50",
+    "label": "Engine family image"
+  },
+  "QSK38-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSK38000000000000000-316/qsk38-marine.png?itok=sTbkUs3Q",
+    "source": "https://www.cummins.com/en-na/engines/products/qsk38?application=Marine&v=1146",
+    "label": "Engine family image"
+  },
+  "QSK38-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSK38000000000000000-316/qsk38-marine.png?itok=sTbkUs3Q",
+    "source": "https://www.cummins.com/en-na/engines/products/qsk38?application=Marine&v=1146",
+    "label": "Engine family image"
+  },
+  "QSK50-M": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSK50000000000000000-318/qsk50-marine.png?itok=tfYwcMs1",
+    "source": "https://www.cummins.com/en-na/engines/products/qsk50?application=Marine&v=1206",
+    "label": "Engine family image"
+  },
+  "QSK50-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/QSK50000000000000000-318/qsk50-marine.png?itok=tfYwcMs1",
+    "source": "https://www.cummins.com/en-na/engines/products/qsk50?application=Marine&v=1206",
+    "label": "Engine family image"
+  },
+  "QSK60-M": {
+    "img": "https://www.cummins.com/sites/default/files/2021-07/circle-feature-engine-fishingcircle-feature-marine-qsk60%2Btier4.png.png",
+    "source": "https://www.cummins.com/en-in/engines/marine/tugboats",
+    "label": "Engine family image"
+  },
+  "QSK60-DM": {
+    "img": "https://www.cummins.com/sites/default/files/2021-07/circle-feature-engine-fishingcircle-feature-marine-qsk60%2Btier4.png.png",
+    "source": "https://www.cummins.com/en-in/engines/marine/tugboats",
+    "label": "Engine family image"
+  },
+  "QSK95-M": {
+    "img": "https://www.cummins.com/sites/default/files/2021-07/circle-feature-engine-tugcircle-feature-marine-qsk95.png.png",
+    "source": "https://www.cummins.com/en-in/engines/marine/tugboats",
+    "label": "Engine family image"
+  },
+  "6BT5.9-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/images/engines/sku/6BT59000000000000000-321/6bta.png?itok=4XSCXRz2",
+    "source": "https://www.cummins.com/en-na/engines/products/6bt59",
+    "label": "Engine family image"
+  },
+  "6CT8.3-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/temp-image1_9.png?itok=6SIspn0T",
+    "source": "https://www.cummins.com/en-na/engines/products/6ct6cta83",
+    "label": "Engine family image"
+  },
+  "6CTA8.3-DM": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/temp-image1_9.png?itok=6SIspn0T",
+    "source": "https://www.cummins.com/en-na/engines/products/6ct6cta83",
+    "label": "Engine family image"
+  },
+  "CFP5E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/cfp5e-fire-pump.png?itok=SNEeU0xe",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp5e",
+    "label": "Model series image"
+  },
+  "CFP7E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/CFP7E-fire-pump-engine.png?itok=qfvNOBED",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp7e",
+    "label": "Model series image"
+  },
+  "CFP9E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/CFP9E-fire-pump-engine.png?itok=apmVz4ru",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp9e",
+    "label": "Model series image"
+  },
+  "CFP15E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/CFP15E-fire-pump-engine.png?itok=ah1HcmDx",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp15e",
+    "label": "Model series image"
+  },
+  "CFP23E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/CFP23E-fire-pump-engine.png?itok=7JTrSm-n",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp23e",
+    "label": "Model series image"
+  },
+  "CFP30E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/CFP30E-fire-pump-engine.png?itok=27_vvdFl",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp30e",
+    "label": "Model series image"
+  },
+  "CFP60E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/Fire_Pump_Drive_Engines_CFP60E.png?itok=3rWfikRJ",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp60e",
+    "label": "Model series image"
+  },
+  "CFP50E": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-09/Fire_Pump_Drive_Engines_CFP50.png?itok=SpO7eYeU",
+    "source": "https://www.cummins.com/en-na/fire-pump-drives/products/cfp50",
+    "label": "Representative CFP50 series"
+  },
+  "GTA855": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2018-10/gta855-lean-burn-gas-series-g-drive-engine_0.png?itok=ggQrHN8l",
+    "source": "https://www.cummins.com/en-na/g-drive-engines/products/gta855-lean-burn-gas-series",
+    "label": "Engine family image"
+  },
+  "KTA19GC": {
+    "img": "https://www.cummins.com/sites/default/files/2021-09/circle-feature-oil%26gas-kta19gce.png",
+    "source": "https://www.cummins.com/en-na/engines/oil-and-gas/gas-compression",
+    "label": "Representative KTA19GCE series"
+  },
+  "GTA38GCE": {
+    "img": "https://www.cummins.com/sites/default/files/2021-09/circle-feature-oil%26gas-gta38gce.png",
+    "source": "https://www.cummins.com/en-na/engines/oil-and-gas/gas-compression",
+    "label": "Model series image"
+  },
+  "CPAK-F2.8-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-02/cpak-f28-product.jpg?itok=mndmJVR0",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-qsf28-tier-iii",
+    "label": "Representative CustomPak configuration"
+  },
+  "CPAK-Q4.5-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-01/CPAK-QSB4.5-1000x1000.jpg?itok=g9j_9J0K",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-qsb45-tier-iii",
+    "label": "Representative CustomPak configuration"
+  },
+  "CPAK-Q6.7-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-01/cpak-qsb67-product.jpg?itok=JQhnXCzi",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-qsb67-tier-iii",
+    "label": "Representative CustomPak configuration"
+  },
+  "CPAK-QL9-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-02/cpak-qsl9-product.jpg?itok=9nI-iXZE",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-qsl9-tier-iii",
+    "label": "Representative CustomPak configuration"
+  },
+  "CPAK-QM11-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-02/cpak-qsm11-product.jpg?itok=_4xVCK8R",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-qsm11-tier-iii",
+    "label": "Representative CustomPak configuration"
+  },
+  "CPAK-X15-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-02/CPAK-X15-engine-1112x1112.jpg?itok=m_32Fpdk",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-x15-stage-ii",
+    "label": "Representative CustomPak configuration"
+  },
+  "CPAK-QK19-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-01/qsk19-product.jpg?itok=t3ccf8SJ",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-qsk19-tier-ii",
+    "label": "Representative CustomPak configuration"
+  },
+  "CPAK-QK23-BAS": {
+    "img": "https://www.cummins.com/sites/default/files/styles/product_display/public/2025-01/cpak-qsk23-product.png?itok=Wt8szWHe",
+    "source": "https://www.cummins.com/en-na/engines/products/cpak-qsk23-tier-ii",
+    "label": "Representative CustomPak configuration"
+  }
+};
+
     const productGrid =
       document.getElementById("productGrid");
 
@@ -1691,9 +1900,7 @@
 
           <div class="product-image">
 
-            <div class="image-placeholder">
-              ENGINE IMAGE
-            </div>
+            <div class="image-placeholder">Image not available</div>
 
           </div>
 
@@ -1732,6 +1939,31 @@
 
         `;
 
+
+        const artwork = engineArtwork[engine.model];
+        if (artwork) {
+          const frame = card.querySelector(".product-image");
+          const img = document.createElement("img");
+          img.alt = engine.model + " — " + artwork.label;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.referrerPolicy = "no-referrer";
+          img.addEventListener("error", () => {
+            const note = document.createElement("div");
+            note.className = "image-placeholder";
+            note.textContent = "Image not available";
+            frame.replaceChildren(note);
+          }, {once:true});
+          frame.replaceChildren(img);
+          img.src = artwork.img;
+          const credit = document.createElement("a");
+          credit.className = "engine-image-credit";
+          credit.href = artwork.source;
+          credit.target = "_blank";
+          credit.rel = "noopener noreferrer";
+          credit.textContent = artwork.label + " · Cummins ↗";
+          card.querySelector(".product-spec").after(credit);
+        }
 
         productGrid.appendChild(card);
 
