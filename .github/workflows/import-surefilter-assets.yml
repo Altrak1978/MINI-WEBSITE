@@ -1,0 +1,50 @@
+name: Import Sure Filter product images
+on:
+  push:
+    paths:
+      - '.github/workflows/import-surefilter-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download manufacturer category artwork
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import io, pathlib, urllib.request
+          from PIL import Image
+          sources = [["assets/product/surefilter/AIR-FILTER.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2020/Sep/04/5f5227960d761/air-filter-278x345.png?token=2b86cc4be0b87721a95a68a150d88050"],["assets/product/surefilter/CABIN-AIR-FILTER.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2020/Sep/04/5f52282fc6455/cabin-air-filter-278x345.png?token=508b03605d80529a6126fb108f444510"],["assets/product/surefilter/OIL-FILTER.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2021/Jan/07/5ff68ec2b1882/oil-filter-278x345.jpg?token=4430922d5d2cd0e9ab47c60432406efc"],["assets/product/surefilter/FUEL-FILTER.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2020/Sep/04/5f522801a76aa/fuel-filter-278x345.png?token=0f7f79d6c32a97fd64ba0a613858405e"],["assets/product/surefilter/HYDRAULIC-FILTER.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2020/Sep/04/5f5227cda3697/hydraulic-filter-278x345.png?token=0443f6e10b491dce71a647a354af16ef"],["assets/product/surefilter/FUEL-FILTER-WATER-SEPARATOR.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2020/Sep/04/5f522586eab37/coolant-278x345.png?token=93aadb0c35e77be8754cb4f8f1f95bbf"],["assets/product/surefilter/AIR-OIL-SEPARATOR.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2020/Sep/04/5f522549deb2e/fuel-278x345.png?token=740e21b43b95533643d35c75b6507222"],["assets/product/surefilter/COOLANT-FILTER.webp","https://www.surefilter.com/files/uploads/producthighlight/preview_image/2021/Jan/07/5ff68e94a10bc/coolant-filter-278x345.jpg?token=ffe19516d14e873732a156daac1cf128"]]
+          failed = []
+          for path, url in sources:
+              dest = pathlib.Path(path)
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0','Accept':'image/*','Referer':'https://www.surefilter.com/'})
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      data = response.read(10000001)
+                  if len(data) > 10000000:
+                      raise ValueError('Image exceeds size limit')
+                  with Image.open(io.BytesIO(data)) as source:
+                      im = source.convert('RGBA')
+                      im.thumbnail((1000,1000), Image.Resampling.LANCZOS)
+                      canvas = Image.new('RGB', im.size, 'white')
+                      canvas.paste(im, mask=im.getchannel('A'))
+                      canvas.save(dest, 'WEBP', quality=90)
+                  print('Saved', dest)
+              except Exception as exc:
+                  failed.append(path)
+                  print('Failed', path, str(exc))
+          print('Missing images:', failed)
+          PY
+      - name: Commit validated local images
+        run: |
+          git add assets/product/surefilter
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store official Sure Filter category images locally'
+          git push origin HEAD:main
