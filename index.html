@@ -590,6 +590,32 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       .floating-whatsapp { width: 46px; height: 46px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
       .floating-whatsapp .icon { width: 25px; height: 25px; }
     }
+
+    /* Portrait mobile art, activated only after the matching asset loads. */
+    @media (max-width: 767px) {
+      .hero.has-portrait .hero-copy {
+        min-height: max(0px, calc(125vw - 52px));
+        justify-content: flex-start;
+        padding-block: clamp(18px, 5vw, 30px) 8px;
+      }
+      .hero.has-portrait .hero-bg {
+        background-size: contain;
+        background-position: center;
+      }
+      .hero.has-portrait::before {
+        background: linear-gradient(180deg,
+          rgba(3,30,57,.86) 0%,
+          rgba(3,30,57,.62) 24%,
+          rgba(3,30,57,.17) 43%,
+          rgba(3,30,57,.04) 62%,
+          rgba(3,30,57,.12) 78%,
+          rgba(3,30,57,.78) 100%);
+      }
+      .hero.has-portrait h1 { font-size: clamp(25px, 6.7vw, 38px); }
+      .hero.has-portrait .hero-label { margin-bottom: 10px; }
+      .hero.has-portrait .hero-description { font-size: clamp(13px, 3.5vw, 16px); margin: 10px 0 13px; }
+      .hero.has-portrait .slider-controls { padding-block: 2px 6px; }
+    }
   </style>
 </head>
 <body>
@@ -978,6 +1004,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     const slides = [
   {
     "image": "assets/hero-agriculture.webp",
+    "mobileImage": "assets/hero-agriculture-mobile.webp",
     "fallback": "assets/Agriculture - Kategori.png",
     "title": "Growing Productivity. Harvesting Success.",
     "description": "Equipment for efficient farming, harvesting and plantation operations.",
@@ -985,6 +1012,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
   },
   {
     "image": "assets/hero-construction.webp",
+    "mobileImage": "assets/hero-construction-mobile.webp",
     "fallback": "assets/Konstruksi - Kategori.png",
     "title": "Building Today. Shaping Tomorrow.",
     "description": "Equipment for earthmoving, lifting and construction projects.",
@@ -992,6 +1020,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
   },
   {
     "image": "assets/hero-marine.webp",
+    "mobileImage": "assets/hero-marine-mobile.webp",
     "fallback": "assets/Marine Engine.png",
     "title": "Reliable Power. Beyond the Shore.",
     "description": "Cummins propulsion and auxiliary engine solutions for marine operations.",
@@ -999,6 +1028,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
   },
   {
     "image": "assets/hero-mining.webp",
+    "mobileImage": "assets/hero-mining-mobile.webp",
     "fallback": "assets/Mining.png",
     "title": "Power for the Toughest Conditions.",
     "description": "Cummins engine solutions for demanding mining operations.",
@@ -1006,6 +1036,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
   },
   {
     "image": "assets/hero-industrial-energy.png",
+    "mobileImage": "assets/hero-industrial-energy-mobile.webp",
     "fallback": "assets/Powergen - Kategori.png",
     "title": "Powering Industries. Driving Progress.",
     "description": "Dependable power generation and industrial energy solutions.",
@@ -1044,17 +1075,43 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     }
     // Prefer approved WebP art, but keep the existing local image if not uploaded yet.
     const resolvedHeroImages = new Map();
-    async function resolveHeroImage(slide) {
-      if (resolvedHeroImages.has(slide.image)) return resolvedHeroImages.get(slide.image);
-      try {
-        await loadImage(slide.image);
-        resolvedHeroImages.set(slide.image, slide.image);
-        return slide.image;
-      } catch {
-        await loadImage(slide.fallback);
-        return slide.fallback;
+    const mobileHero = window.matchMedia('(max-width: 767px)');
+    let heroViewportRevision = 0;
+    async function resolveHeroImage(slide, mobile = mobileHero.matches) {
+      const candidates = mobile ? [slide.mobileImage, slide.image, slide.fallback] : [slide.image, slide.fallback];
+      for (const url of candidates.filter(Boolean)) {
+        if (resolvedHeroImages.has(url)) return url;
+        try {
+          await loadImage(url);
+          resolvedHeroImages.set(url, true);
+          return url;
+        } catch { /* Missing portrait art: retain existing landscape fallback. */ }
       }
+      throw new Error('No hero image available');
     }
+    function applyHeroArt(layer, slide, url) {
+      layer.style.backgroundImage = 'url("' + url + '")';
+      hero.classList.toggle('has-portrait', mobileHero.matches && url === slide.mobileImage);
+    }
+    async function refreshCurrentHero() {
+      if (busy) return;
+      const revision = heroViewportRevision;
+      const index = slideIndex;
+      const layer = activeLayer;
+      try {
+        const url = await resolveHeroImage(slides[index]);
+        if (!busy && revision === heroViewportRevision && index === slideIndex && layer === activeLayer) {
+          applyHeroArt(layers[layer], slides[index], url);
+        }
+      } catch { /* Keep the last visible image. */ }
+    }
+    const onHeroViewportChange = () => {
+      heroViewportRevision++;
+      if (!mobileHero.matches) hero.classList.remove('has-portrait');
+      refreshCurrentHero();
+    };
+    if (mobileHero.addEventListener) mobileHero.addEventListener('change', onHeroViewportChange);
+    else mobileHero.addListener(onHeroViewportChange);
     async function changeSlide(direction, manual = false) {
       if (busy) return;
       stopAuto();
@@ -1065,12 +1122,13 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       }
       if (next === slideIndex || (!manual && failedSlides.has(next))) { scheduleAuto(); return; }
       busy = true;
+      const viewportAtStart = heroViewportRevision;
       try {
         const imageUrl = await resolveHeroImage(slides[next]);
         failedSlides.delete(next);
         const incoming = layers[1 - activeLayer];
         const outgoing = layers[activeLayer];
-        incoming.style.backgroundImage = 'url("' + imageUrl + '")';
+        applyHeroArt(incoming, slides[next], imageUrl);
         outgoing.style.zIndex = '-3';
         // Incoming layer fades over the previous image, below the dark overlay.
         incoming.style.zIndex = '-2';
@@ -1088,7 +1146,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       } catch (error) {
         failedSlides.add(next);
         if (manual) status.textContent = 'This slide could not be loaded. Please try another slide.';
-      } finally { busy = false; scheduleAuto(); }
+      } finally { busy = false; if (viewportAtStart !== heroViewportRevision) refreshCurrentHero(); scheduleAuto(); }
     }
     document.getElementById('slide-prev').addEventListener('click', () => changeSlide(-1, true));
     document.getElementById('slide-next').addEventListener('click', () => changeSlide(1, true));
@@ -1107,9 +1165,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     controls.hidden = false;
     updateToggle();
     // The first approved image is preloaded; use the local fallback only if loading fails.
-    resolveHeroImage(slides[0]).then(url => {
-      if (slideIndex === 0 && !busy) layers[activeLayer].style.backgroundImage = 'url("' + url + '")';
-    }).catch(() => {});
+    refreshCurrentHero();
     scheduleAuto();
 
     /* 03 — CONTACT & INQUIRY LINKS */
