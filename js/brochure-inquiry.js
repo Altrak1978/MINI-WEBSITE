@@ -39,6 +39,23 @@ const section=document.querySelector("#inquiry-content .bi-section");if(!section
 const form=section.querySelector("form"),captcha=section.querySelector(".bi-captcha"),error=section.querySelector(".bi-error"),submit=section.querySelector(".bi-submit"),retry=section.querySelector(".bi-retry"),selection=section.querySelector(".bi-selection");
 section.querySelector(".bi-brand strong").textContent=page==="index.html"?"PT Altrak 1978":brand;const back=document.querySelector("#inquiry-back");if(back)back.href=page; if(page!=="index.html"){section.querySelector(".bi-brand span").textContent="YOU ARE EXPLORING";section.querySelector("#bi-title").textContent="Interested in Our Products?";}if(page==="index.html"){section.querySelector("#bi-title").textContent="Contact Us";section.querySelector(".bi-intro p").textContent="Tell us how we can help. Complete your contact information and our team will get in touch.";document.title="Contact Us | PT Altrak 1978";}else if(requestedType==="Brochure Download"){section.querySelector("#bi-title").textContent="Download Product Brochure";section.querySelector(".bi-intro p").textContent="Please complete your information to access the selected brochure.";}else if(requestedModel.startsWith("Brochure request")){section.querySelector("#bi-title").textContent="Request Product Brochure";section.querySelector(".bi-intro p").textContent="Submit your contact information and our team will assist with the brochure request.";}
 form.action=endpoint;form.elements.sourcePage.value=page;
+const requestSelect=form.elements.requestType,brandSelect=form.elements.selectedBrand;
+if(requestSelect&&brandSelect){
+ if(page!=="index.html")brandSelect.value=brand;
+ if(requestedType==="Brochure Download"){
+  requestSelect.value="Product";brandSelect.value=brand;
+  for(const opt of [...requestSelect.options])if(opt.value!=="Product")opt.remove();
+  for(const opt of [...brandSelect.options])if(opt.value!==brand)opt.remove();
+ }else if(requestedType==="Product Inquiry"||requestedModel.startsWith("Brochure request"))requestSelect.value="Product";
+ else if(page==="index.html"&&requestedModel){
+  const topic=requestedModel.toLowerCase();
+  if(topic.includes("parts"))requestSelect.value="Parts";
+  else if(topic.includes("service"))requestSelect.value="Service";
+  else if(topic.includes("sales"))requestSelect.value="Product";
+  else if(topic.includes("rental"))requestSelect.value="Others";
+ }
+}
+
 let widget,loading,busy=false,submitting=false;
 function showError(message){error.textContent=message;error.hidden=!message}
 function buttonLabel(){return form.elements.inquiryType.value==="Brochure Download"?"Submit & Download Brochure":"Submit Inquiry"}
