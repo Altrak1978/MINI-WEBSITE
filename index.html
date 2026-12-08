@@ -437,6 +437,38 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       }
     }
 
+  
+    /* Network map: expanded, frameless, uncropped. */
+    #network .network-visual {
+      border-radius: 0;
+      overflow: visible;
+      background: transparent;
+    }
+    #network .network-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+    @media (min-width: 1001px) {
+      #network { padding-block: clamp(48px, 4.6vw, 76px); }
+      #network > .network-wrapper {
+        width: min(1600px, calc(100% - 64px));
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.85fr);
+        gap: clamp(20px, 2.8vw, 48px);
+        align-items: center;
+      }
+      #network .network-visual { width: 100%; max-width: none; margin: 0; }
+    }
+    @media (max-width: 1000px) {
+      #network .network-visual { max-width: 900px; margin-inline: auto; }
+    }
+
   </style>
 </head>
 <body>
