@@ -282,3 +282,40 @@
     wa.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.1 7.8c-.6.4-.8 1.4-.3 2.5 1.2 2.5 3.1 4.3 5.5 5.1 1 .3 2 .1 2.5-.7l.4-.8-2.6-1.4-.9 1c-1.5-.6-2.7-1.7-3.3-3.2l.8-.9-1.1-2.3Z"/></svg>';
   }
 })();
+
+/* Mobile pagination safety net, including nested and older catalog renderers. */
+(() => {
+  const mobile = window.matchMedia('(max-width: 700px)');
+  const selector = '.altrak-page-nav, #pagination, #gPages, #segmentPages, .pagination';
+  function sync(nav) {
+    const numbers = [...nav.querySelectorAll('button.page-btn')].filter(b => /^\d+$/.test(b.textContent.trim()));
+    if (!numbers.length) return;
+    const active = numbers.find(b => b.getAttribute('aria-current') === 'page' || b.classList.contains('active'));
+    const page = active ? Number(active.textContent.trim()) : 1;
+    const total = Math.max(...numbers.map(b => Number(b.textContent.trim())));
+    const start = Math.max(1, Math.min(page - 1, total - 2));
+    nav.classList.add('altrak-page-nav');
+    for (const button of numbers) {
+      const n = Number(button.textContent.trim());
+      const hide = mobile.matches && (n < start || n > start + 2);
+      if (hide) { button.setAttribute('data-mobile-hidden','true'); button.hidden = true; }
+      else if (button.hasAttribute('data-mobile-hidden')) { button.removeAttribute('data-mobile-hidden'); button.hidden = false; }
+    }
+  }
+  const update = () => document.querySelectorAll(selector).forEach(sync);
+  update();
+  if (mobile.addEventListener) mobile.addEventListener('change', update); else if (mobile.addListener) mobile.addListener(update);
+  new MutationObserver(records => {
+    const affected = new Set();
+    for (const record of records) {
+      const parent = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      const nav = parent?.closest(selector);
+      if (nav) affected.add(nav);
+      for (const node of record.addedNodes) if (node.nodeType === 1) {
+        if (node.matches(selector)) affected.add(node);
+        node.querySelectorAll(selector).forEach(n => affected.add(n));
+      }
+    }
+    affected.forEach(sync);
+  }).observe(document.body, {childList:true,subtree:true});
+})();

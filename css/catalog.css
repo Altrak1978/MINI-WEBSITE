@@ -147,3 +147,14 @@ body.altrak-catalog .altrak-page-nav .page-btn:disabled{opacity:.45;cursor:defau
 body.altrak-catalog .altrak-page-nav .page-info{flex:0 0 100%;text-align:center;font:400 12px/1.5 Inter,Arial,sans-serif;color:#53677e;margin:4px 0 0}
 @media(max-width:700px){body.altrak-catalog .altrak-page-nav{gap:6px;margin:24px 0}body.altrak-catalog .altrak-page-nav .page-btn[data-near="false"]{display:none!important}body.altrak-catalog .altrak-page-nav .page-btn{flex-basis:44px}}
 @media(max-width:320px){body.altrak-catalog .altrak-page-nav{gap:4px}body.altrak-catalog .altrak-page-nav .page-btn{flex-basis:40px;width:40px;min-width:40px}}
+
+/* Mobile-only overflow protection, even with an older pagination renderer. */
+@media (max-width:700px){
+ body.altrak-catalog :is(.altrak-page-nav,.pagination,#gPages,#segmentPages){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:24px auto}
+ body.altrak-catalog :is(.altrak-page-nav,.pagination,#gPages,#segmentPages)[hidden]{display:none!important}
+ body.altrak-catalog :is(.altrak-page-nav,.pagination,#gPages,#segmentPages) .page-numbers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-width:0;max-width:100%}
+ body.altrak-catalog :is(.altrak-page-nav,.pagination,#gPages,#segmentPages) .page-btn{flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;box-sizing:border-box}
+ body.altrak-catalog :is(.altrak-page-nav,.pagination,#gPages,#segmentPages) .page-btn:is([hidden],[data-mobile-hidden="true"],[data-near="false"]){display:none!important}
+ body.altrak-catalog :is(.altrak-page-nav,.pagination,#gPages,#segmentPages) .page-info{flex-basis:100%;text-align:center}
+}
+@media(max-width:340px){body.altrak-catalog :is(.altrak-page-nav,.pagination,#gPages,#segmentPages) .page-btn{flex-basis:38px;width:38px;min-width:38px}}
