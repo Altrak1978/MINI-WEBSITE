@@ -1,0 +1,59 @@
+name: Import Galaxy product images
+on:
+  push:
+    paths:
+      - '.github/workflows/import-galaxy-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate product images
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import io, pathlib, urllib.request
+          from PIL import Image
+          folder = pathlib.Path('assets/product/galaxy')
+          folder.mkdir(parents=True, exist_ok=True)
+          sources = [["galaxy-beefy-baby-iii.jpg","https://cdn11.bigcommerce.com/s-e8i94i2k1a/images/stencil/original/products/44147/1012334/galaxy-beefy-baby-iii-b-aaa-1__65097.1720875834.jpg?c=2"],["galaxy-hulk-l-5.jpg","https://backend.prioritytire.com/media/catalog/product/cache/89bfd9074608e40851f4cbb9f524ef74/tires/galaxy/galaxy-hulk-l-5-b-aaa-4.jpg"],["galaxy-xd-2010.png","https://neumaticostirex.com/cdn/shop/files/1_Tilted_XD2010_1080x.png?v=1736442016"],["galaxy-premium-rock-lug.webp","https://atgcustomapi.yokohama-atg.com/products/40/galaxy_premium_rock_lug_E3_90_view.webp"],["galaxy-htsr-400.jpg","https://www.pokryshkin.pro/image/cache/catalog/tires/galaxy/galaxy-htsr400-logo-500x500.jpg"],["galaxy-yardmaster-ultra.webp","https://atgcustomapi.yokohama-atg.com/products/2/GALAXY_YARDMASTER_ULTRA_90_VIEW_PDM3094_DEGREE_90_IMAGE_File.webp"],["galaxy-port-max.jpg","https://wilma.pro/img/shiny-dlya-portov-i-terminalov-1600-25-32pr-galaxy-port-max-ind-4.jpg"],["primex-log-monster.jpg","https://store.ntstiresupply.com/web/image/product.image/184489/image_1024/Logmonster?unique=3dd87a5"],["primex-logstomper-xtreme-ts.jpg","https://otrusa.com/cdn/shop/files/product_10006047883564.jpg?v=1749826426&width=1000"],["galaxy-earth-pro-rc-ii.webp","https://atgcustomapi.yokohama-atg.com/products/481/1037-GALAXY_EARTH_PRO_RC_15_VIEW_PDM3249_DEGREE_15_IMAGE_File.webp"]]
+          failures = []
+          for name, url in sources:
+              dest = folder / name
+              if dest.exists():
+                  continue
+              try:
+                  request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'image/*'})
+                  with urllib.request.urlopen(request, timeout=25) as response:
+                      data = response.read(20000001)
+                  if len(data) > 20000000:
+                      raise ValueError('Image exceeds size limit')
+                  with Image.open(io.BytesIO(data)) as img:
+                      img.load()
+                      img.thumbnail((1000, 1000))
+                      if dest.suffix == '.jpg':
+                          img = img.convert('RGBA')
+                          bg = Image.new('RGB', img.size, 'white')
+                          bg.paste(img, mask=img.getchannel('A'))
+                          bg.save(dest, quality=88, optimize=True)
+                      elif dest.suffix == '.webp':
+                          img.save(dest, quality=88)
+                      else:
+                          img.save(dest, optimize=True)
+                  print('Saved', name)
+              except Exception as e:
+                  print('Could not fetch', name, str(e))
+                  failures.append(name)
+          print('Failed:', failures)
+          PY
+      - name: Commit downloaded assets
+        run: |
+          git add assets/product/galaxy
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store Galaxy catalog images locally'
+          git push origin HEAD:main
