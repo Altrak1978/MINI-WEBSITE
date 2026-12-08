@@ -709,9 +709,9 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
         <a class="nav-link" href="#brands">Brands</a>
         <a class="nav-link" href="#network">Network</a>
         <a class="nav-link" href="#services">Services</a>
-        <a class="button button-primary mobile-contact" href="#contact">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="button button-primary mobile-contact" href="inquiry.html?source=index.html&amp;type=General+Inquiry">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
-      <a class="button button-primary desktop-contact" href="#contact">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="button button-primary desktop-contact" href="inquiry.html?source=index.html&amp;type=General+Inquiry">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </header>
 
@@ -727,7 +727,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
           <p class="hero-description" id="hero-description">Equipment for efficient farming, harvesting and plantation operations.</p>
           <div class="button-row">
             <a class="button button-accent" id="hero-products-link" href="agriculture.html">Explore Products <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="button button-outline" href="#contact">Contact Us</a>
+            <a class="button button-outline" href="inquiry.html?source=index.html&amp;type=General+Inquiry">Contact Us</a>
           </div>
         </div>
         <div class="hero-bottom">
@@ -942,7 +942,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
           <p class="contact-context" id="contact-context" role="status" hidden></p>
           <div class="button-row">
             <a class="button button-whatsapp" id="whatsapp-contact" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Chat via WhatsApp</a>
-            <a class="button button-white" id="email-contact" href="mailto:info@altrak1978.co.id"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Send an Email</a>
+            <a class="button button-white" id="inquiry-contact" href="inquiry.html?source=index.html&amp;type=General+Inquiry">Contact Us <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
         <div class="contact-features">
@@ -1184,16 +1184,15 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     scheduleAuto();
 
     /* 03 — CONTACT & INQUIRY LINKS */
-    const emailContact = document.getElementById('email-contact');
+    const inquiryContact = document.getElementById('inquiry-contact');
     const whatsappContact = document.getElementById('whatsapp-contact');
     const floatingWhatsapp = document.getElementById('floating-whatsapp');
     const context = document.getElementById('contact-context');
     const hasWhatsapp = /^https:\/\/wa\.me\/message\/[A-Za-z0-9]+$/.test(SITE.whatsapp);
-    const defaultMessage = 'Hello Altrak 1978, I would like to learn more about your products and services. Could you please assist me?';
     function updateContact(topic = '') {
-      const subject = topic ? 'Inquiry: ' + topic : 'Product and service inquiry';
-      const message = topic ? 'Hello Altrak 1978, I would like more information about ' + topic + '. Could you please assist me?' : defaultMessage;
-      emailContact.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+      const inquiryParams = new URLSearchParams({source:'index.html',type:'General Inquiry'});
+      if (topic) inquiryParams.set('model',topic);
+      inquiryContact.href = 'inquiry.html?' + inquiryParams.toString();
       context.hidden = !topic;
       context.textContent = topic ? 'Your inquiry: ' + topic : '';
       if (hasWhatsapp) {
