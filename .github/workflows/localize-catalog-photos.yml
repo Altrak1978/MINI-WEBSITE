@@ -1,0 +1,92 @@
+name: Localize verified catalog photo mappings
+on:
+  push:
+    paths:
+      - '.github/workflows/localize-catalog-photos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download existing mapped photos and keep successful assets
+        run: |
+          python -m pip install --quiet Pillow requests
+          python - <<'PY'
+          import pathlib, re, json, html, hashlib, io, requests, concurrent.futures
+          from PIL import Image
+          from urllib.parse import urlsplit
+          root=pathlib.Path('assets/product')
+          engine=pathlib.Path('cummins-engine.html')
+          engine_text=engine.read_text()
+          pattern=r'const engineArtwork\s*=\s*(\{[\s\S]*?\});'
+          match=re.search(pattern,engine_text)
+          artwork=json.loads(match.group(1))
+          tag_pattern=r'<img\b[^>]*>'
+          src_pattern=r'\bsrc="([^"]+)"'
+          jobs={}
+          def register(folder,url):
+              url=html.unescape(url)
+              key=hashlib.sha256(url.encode()).hexdigest()[:16]
+              dest=root/folder/(key+'.webp')
+              jobs[str(dest)]=url
+              return str(dest)
+          for entry in artwork.values():
+              if entry.get('img','').startswith('https://'):
+                  entry['candidate']=register('cummins/engines',entry['img'])
+          pages={}
+          for name,folder,host in [('cummins.html','cummins/gensets','www.cummins.com'),('kubota.html','kubota','engine.kubota.com')]:
+              p=pathlib.Path(name); raw=p.read_text();pages[name]=(p,raw,folder,host)
+              for tag in re.findall(tag_pattern,raw):
+                  m=re.search(src_pattern,tag)
+                  if m and urlsplit(html.unescape(m.group(1))).hostname==host:
+                      register(folder,m.group(1))
+          jobs['assets/product/holset/volvo-a40g.webp']='https://static.wixstatic.com/media/cd297f_4f01bb4e927f426ba4b247040e1f0a40~mv2.png/v1/fill/w_1000%2Ch_1000%2Cal_c/40t%20dump%20truck.png'
+          def fetch(item):
+              path,url=item
+              p=pathlib.Path(path)
+              if p.is_file(): return path,True
+              try:
+                  response=requests.get(url,timeout=(8,20),headers={'User-Agent':'Mozilla/5.0','Accept':'image/*'},stream=True)
+                  response.raise_for_status()
+                  b=bytearray()
+                  for chunk in response.iter_content(65536):
+                      b.extend(chunk)
+                      if len(b)>20000000: raise ValueError('too large')
+                  with Image.open(io.BytesIO(b)) as im:
+                      im.load()
+                      if min(im.size)<100: raise ValueError('image too small')
+                      im=im.convert('RGBA');im.thumbnail((1100,1100),Image.Resampling.LANCZOS)
+                      bg=Image.new('RGB',im.size,'white');bg.paste(im,mask=im.getchannel('A'))
+                      p.parent.mkdir(parents=True,exist_ok=True);bg.save(p,'WEBP',quality=88)
+                  return path,True
+              except Exception as ex:
+                  print('Unavailable:',path,str(ex));return path,False
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              results=dict(pool.map(fetch,jobs.items()))
+          for entry in artwork.values():
+              path=entry.pop('candidate',None)
+              if path and results.get(path): entry['local']=path
+          engine.write_text(engine_text[:match.start()]+'const engineArtwork = '+json.dumps(artwork,indent=2,ensure_ascii=False)+';'+engine_text[match.end():])
+          for p,raw,folder,host in pages.values():
+              def rewrite(m):
+                  tag=m.group(0);src=re.search(src_pattern,tag)
+                  if not src or urlsplit(html.unescape(src.group(1))).hostname!=host:return tag
+                  path=register(folder,src.group(1))
+                  if not results.get(path):return tag
+                  return tag[:src.start(1)]+path+tag[src.end(1):]
+              p.write_text(re.sub(tag_pattern,rewrite,raw))
+          print('Local photos available:',sum(results.values()),'of',len(results))
+          print('Missing:',[p for p,ok in results.items() if not ok])
+          PY
+      - name: Commit successful image downloads and local mappings
+        run: |
+          git add assets/product/cummins assets/product/kubota assets/product/holset cummins-engine.html cummins.html kubota.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Localize available catalog images without replacing failed sources'
+          git push origin HEAD:main
