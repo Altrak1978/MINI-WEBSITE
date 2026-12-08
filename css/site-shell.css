@@ -117,7 +117,8 @@ body.altrak-catalog .altrak-floating-wa svg{display:block;width:29px;height:29px
 @media(max-width:950px){
  body.altrak-catalog .altrak-header .altrak-desktop{display:none}
  body.altrak-catalog .altrak-header .altrak-mobile{display:block}
- body.altrak-catalog .altrak-header .altrak-mobile .altrak-nav{display:none}
+ body.altrak-catalog .altrak-header .altrak-mobile .altrak-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 20px 20px;background:#fff;box-shadow:0 12px 24px #073b701a;overflow-y:auto}
+ body.altrak-catalog .altrak-header .altrak-mobile .altrak-nav a{padding:8px 12px}
  body.altrak-catalog .altrak-header .altrak-mobile[open] .altrak-nav{display:flex}
  body.altrak-catalog .altrak-header .altrak-header-inner{width:calc(100% - 40px)}
  body.altrak-catalog .altrak-header{height:68px;min-height:68px}
