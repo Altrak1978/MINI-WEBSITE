@@ -6,7 +6,7 @@
   <meta name="description" content="PT Altrak 1978 — Your Total Partner for power generation, construction, mining, agriculture, marine and industrial equipment, parts, service and rental solutions.">
   <meta name="theme-color" content="#073b70">
   <title>PT Altrak 1978 | Your Total Partner</title>
-  <link rel="preload" as="image" href="assets/Agriculture - Kategori.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/hero-agriculture.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@
     /* 03 — HERO */
     .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(590px, 48vw, 700px); color: white; background: var(--blue-dark); }
     .hero-bg { position: absolute; inset: 0; z-index: -3; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity .55s ease; }
-    .hero-bg:first-child { background-image: url("assets/Agriculture - Kategori.png"); }
+    .hero-bg:first-child { background-image: url("assets/hero-agriculture.webp"); }
     .hero-bg.is-visible { opacity: 1; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3,30,57,.96) 0%, rgba(3,37,70,.86) 38%, rgba(3,37,70,.48) 73%, rgba(3,37,70,.26) 100%); }
     .hero-inner { padding-block: 64px 36px; display: grid; gap: 42px; }
@@ -415,20 +415,30 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     }
 
   
-    /* Desktop hero: show complete artwork without cropping. */
+    /* Desktop hero: full-height artwork with a feathered left edge. */
     @media (min-width: 992px) {
-      .hero { min-height: clamp(560px, 56.28vw, 700px); }
-      /* Keep the image's own aspect ratio; feather its left edge into the navy canvas. */
+      .hero {
+        --hero-display-height: clamp(520px, 48vw, 700px);
+        --hero-art-width: calc(var(--hero-display-height) * 1.776833);
+        height: var(--hero-display-height);
+        min-height: 0;
+      }
       .hero-bg {
-        inset: 0 0 0 auto;
+        position: absolute;
+        inset: 0;
+        width: 100%;
         height: 100%;
-        width: auto;
-        aspect-ratio: 1672 / 941;
-        max-width: 100%;
-        background-size: contain;
+        max-width: none;
+        aspect-ratio: auto;
+        background-size: auto 100%;
         background-position: right center;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.18) 5%, #000 23%);
-        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.18) 5%, #000 23%);
+        background-repeat: no-repeat;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.3) 8%, #000 24%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.3) 8%, #000 24%);
+        -webkit-mask-size: min(100%, var(--hero-art-width)) 100%;
+        mask-size: min(100%, var(--hero-art-width)) 100%;
+        -webkit-mask-position: right center;
+        mask-position: right center;
         -webkit-mask-repeat: no-repeat;
         mask-repeat: no-repeat;
       }
@@ -437,7 +447,6 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
       }
     }
 
-  
     /* Network: full-bleed image, no top/bottom frame and no crop. */
     #network { padding: 0; }
     #network > .network-wrapper {
@@ -1007,7 +1016,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     }
     controls.hidden = false;
     updateToggle();
-    // Swap the initial fallback only if the first approved image is available.
+    // The first approved image is preloaded; use the local fallback only if loading fails.
     resolveHeroImage(slides[0]).then(url => {
       if (slideIndex === 0 && !busy) layers[activeLayer].style.backgroundImage = 'url("' + url + '")';
     }).catch(() => {});
