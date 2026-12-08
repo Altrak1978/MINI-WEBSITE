@@ -1,0 +1,50 @@
+name: Import Sinoboom product images
+on:
+  push:
+    paths:
+      - '.github/workflows/import-sinoboom-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official product artwork
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import io, pathlib, urllib.request
+          from PIL import Image
+          sources = [["assets/product/sinoboom/th40-14.webp","https://ae.sinoboom.com/data/upload/me/cms/proudct/202504%283%29/194/1744880289528175.jpg"],["assets/product/sinoboom/th45-18.webp","https://ae.sinoboom.com/data/upload/me/cms/proudct/202504%283%29/195/1744880701710996.png"],["assets/product/sinoboom/th50-18r.webp","https://www.sinoboom.com/Public/Upload/image/20240408/17125587132658c73b329fab1d.png"]]
+          failed = []
+          for path, url in sources:
+              dest = pathlib.Path(path)
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0','Accept':'image/*','Referer':url.split('/')[0]+'//'+url.split('/')[2]+'/'})
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      data = response.read(20000001)
+                  if len(data) > 20000000:
+                      raise ValueError('Image exceeds size limit')
+                  with Image.open(io.BytesIO(data)) as source:
+                      im = source.convert('RGBA')
+                      im.thumbnail((1400,1400), Image.Resampling.LANCZOS)
+                      canvas = Image.new('RGB', im.size, 'white')
+                      canvas.paste(im, mask=im.getchannel('A'))
+                      canvas.save(dest, 'WEBP', quality=90)
+                  print('Saved', dest)
+              except Exception as exc:
+                  failed.append(path)
+                  print('Failed', path, str(exc))
+          print('Missing images:', failed)
+          PY
+      - name: Commit local artwork
+        run: |
+          git add assets/product/sinoboom
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store official Sinoboom telehandler images locally'
+          git push origin HEAD:main
