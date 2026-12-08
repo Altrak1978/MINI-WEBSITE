@@ -80,3 +80,45 @@ body.altrak-catalog{font-family:Inter,Arial,sans-serif;color:#102f52;background:
 .altrak-catalog .altrak-compare-table thead th{background:#073b70;color:white;font-weight:800}.altrak-catalog .altrak-compare-table tbody th{background:#f3f8fc;color:#073b70;font-weight:700}.altrak-catalog .altrak-compare-table tbody tr:nth-child(even) td{background:#f8fafc}
 .altrak-catalog :is(.altrak-compare-panel,.altrak-compare-picks)[hidden]{display:none!important}
 @media(max-width:600px){.altrak-catalog .altrak-compare-toolbar,.altrak-catalog .altrak-compare-panel{padding:12px}.altrak-catalog .altrak-compare-actions{width:100%}.altrak-catalog .altrak-compare-count{width:100%}.altrak-catalog .altrak-compare-table :is(th,td){min-width:125px;padding:9px}}
+
+
+/* Altrak showroom — shared presentation, no catalog data changes. */
+body.altrak-catalog{--altrak-navy:#073b70;--altrak-ink:#102f52;--altrak-muted:#53677e;--altrak-line:#dbe5ef;--altrak-surface:#f3f8fc}
+body.altrak-catalog :is(.product-header,.hero){padding:clamp(28px,4vw,48px) 0;background:linear-gradient(110deg,#f3f8fc,#fff);border-bottom:1px solid var(--altrak-line)}
+body.altrak-catalog :is(.product-header,.hero) h1{font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1.12;letter-spacing:-.035em;margin-bottom:12px;color:var(--altrak-navy)}
+body.altrak-catalog :is(.product-header,.hero) p{color:var(--altrak-muted);line-height:1.65;font-size:15px}
+body.altrak-catalog :is(.g-hero,.segment-hero){padding:clamp(28px,4vw,48px) 0;background:linear-gradient(115deg,#042c53,#0a4478);color:white}
+body.altrak-catalog :is(.g-hero,.segment-hero) h1{font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1.12;letter-spacing:-.035em}
+body.altrak-catalog :is(.g-hero,.segment-hero) p:not([class$="label"]){font-size:15px;line-height:1.65;color:#e5eef7}
+body.altrak-catalog :is(.g-hero,.segment-hero) img{object-fit:contain;background:#042c53;border-radius:12px}
+body.altrak-catalog :is(.product-header,.hero,.g-hero,.segment-hero) :is(.section-label,.kicker,.g-kicker,.segment-label){font-weight:800;letter-spacing:.16em;font-size:12px}
+body.altrak-catalog :is(.g-hero,.segment-hero) :is(.g-kicker,.segment-label){color:#f6c400;border-color:#f6c400}
+body.altrak-catalog :is(.catalog,.implementation,.g-section){padding-block:clamp(32px,5vw,64px)}
+body.altrak-catalog :is(.catalog-title,.catalog-top h2,.catalog .top h2,.g-section h2){font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.025em;color:var(--altrak-navy)}
+body.altrak-catalog :is(.catalog-count,.count,.segment-status,.g-toolbar p){color:var(--altrak-muted);font-size:13px}
+body.altrak-catalog :is(.product-grid,.catalog .grid,.segment-grid,.g-grid,.brand-grid,.implementation-grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+body.altrak-catalog :is(.product-card,.catalog .card,.brand-card,.category-card,.implementation-card,.g-category-card){border:1px solid var(--altrak-line);border-radius:12px;background:#fff;min-width:0;box-shadow:0 3px 12px rgba(7,59,112,.04);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+body.altrak-catalog :is(.product-card,.catalog .card,.brand-card,.category-card,.implementation-card,.g-category-card):hover{border-color:#acc7de;box-shadow:0 10px 24px rgba(7,59,112,.10);transform:none}
+body.altrak-catalog :is(.product-card,.catalog .card) :is(.product-image,.photo){aspect-ratio:4/3;height:auto;min-height:0;padding:14px;background:var(--altrak-surface);border-bottom:1px solid var(--altrak-line);box-sizing:border-box}
+body.altrak-catalog :is(.product-card,.catalog .card) :is(.product-image,.photo) img{width:100%;height:100%;object-fit:contain;object-position:center}
+body.altrak-catalog :is(.product-content,.catalog .info,.brand-content,.g-category-card .g-content){padding:18px;min-width:0;flex:1}
+body.altrak-catalog :is(.product-name,.brand-name,.catalog .info h2,.implementation-name){color:var(--altrak-navy);font-size:19px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+body.altrak-catalog :is(.product-spec,.catalog .info p,.brand-content p){color:var(--altrak-muted);font-size:14px;line-height:1.55}
+body.altrak-catalog :is(.product-link,.brand-link,.download-btn,.g-button){border-radius:8px;background:var(--altrak-navy);color:#fff;min-height:44px;padding:10px 14px;font:700 13px/1.4 Inter,Arial,sans-serif;white-space:normal;text-decoration:none}
+body.altrak-catalog :is(.product-link,.brand-link,.download-btn,.g-button):hover{background:#0c5a9f;color:#fff}
+body.altrak-catalog .g-hero .g-button{background:#f6c400;border-color:#f6c400;color:#042c53}
+body.altrak-catalog :is(.filter-btn,.filter,.page-btn){border-radius:8px;min-height:40px;font-size:13px;line-height:1.4}
+body.altrak-catalog :is(.filter-btn,.filter,.page-btn).active{background:#073b70;color:#fff;border-color:#073b70}
+body.altrak-catalog :is(.search-box input,.search,.g-tools input,.g-tools select,.segment-tools input,.segment-tools select){min-height:44px;border-radius:8px;border:1px solid var(--altrak-line);font:400 14px/1.4 Inter,Arial,sans-serif;box-sizing:border-box;max-width:100%;color:var(--altrak-ink)}
+body.altrak-catalog .altrak-compare-choice{min-height:40px}
+body.altrak-catalog :is(.product-card,.card,.brand-card)[hidden]{display:none!important}
+@media(max-width:950px){body.altrak-catalog :is(.product-grid,.catalog .grid,.segment-grid,.g-grid,.brand-grid,.implementation-grid){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ body.altrak-catalog :is(.product-grid,.catalog .grid,.segment-grid,.g-grid,.brand-grid,.implementation-grid){grid-template-columns:minmax(0,1fr);gap:16px}
+ body.altrak-catalog :is(.catalog-top,.catalog .top){flex-direction:column;align-items:stretch;gap:12px}
+ body.altrak-catalog :is(.search-box,.search-box input,.search){width:100%}
+ body.altrak-catalog :is(.product-content,.catalog .info,.brand-content,.g-category-card .g-content){padding:16px}
+ body.altrak-catalog :is(.product-header,.hero,.segment-hero,.g-hero){padding:26px 0}
+ body.altrak-catalog :is(.product-header,.hero,.segment-hero,.g-hero) h1{font-size:clamp(27px,7vw,34px)}
+}
+@media(prefers-reduced-motion:reduce){body.altrak-catalog :is(.product-card,.catalog .card,.brand-card,.category-card,.implementation-card,.g-category-card){transition:none}}

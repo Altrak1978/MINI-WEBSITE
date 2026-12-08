@@ -263,3 +263,22 @@
   scan();
   if(dynamic)new MutationObserver(scan).observe(grid,{childList:true});
 })();
+
+
+/* Match homepage mobile controls without replacing the catalog's existing behavior. */
+(() => {
+  const menu = document.querySelector('.altrak-header .altrak-mobile');
+  const summary = menu?.querySelector('summary');
+  if (summary) {
+    summary.setAttribute('aria-label','Open navigation');
+    summary.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    menu.addEventListener('toggle',()=>summary.setAttribute('aria-label',menu.open?'Close navigation':'Open navigation'));
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.open=false}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;summary.focus()}});
+    document.addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+  }
+  const wa = document.querySelector('.altrak-floating-wa');
+  if (wa) {
+    wa.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.1 7.8c-.6.4-.8 1.4-.3 2.5 1.2 2.5 3.1 4.3 5.5 5.1 1 .3 2 .1 2.5-.7l.4-.8-2.6-1.4-.9 1c-1.5-.6-2.7-1.7-3.3-3.2l.8-.9-1.1-2.3Z"/></svg>';
+  }
+})();
