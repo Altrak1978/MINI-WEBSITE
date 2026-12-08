@@ -1,0 +1,54 @@
+name: Complete Sure Filter images from official brochure
+on:
+  push:
+    paths:
+      - '.github/workflows/surefilter-brochure-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original embedded product photos
+        run: |
+          python -m pip install --quiet pymupdf Pillow
+          python - <<'PY'
+          import hashlib, io, pathlib, urllib.request
+          import fitz
+          from PIL import Image
+          expected='d824d8b737f61d5f87a95be1fb05ed490309a9bd751c8a2c9b6841384e05cfe6'
+          data=None
+          for url in ['https://surefilter.com/info/brochures/download/19','https://www.surefilter.com/info/brochures/download/19']:
+              try:
+                  request=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Referer':'https://www.surefilter.com/'})
+                  with urllib.request.urlopen(request,timeout=30) as response:
+                      candidate=response.read(20000001)
+                  if hashlib.sha256(candidate).hexdigest()==expected:
+                      data=candidate
+                      break
+                  print('Brochure does not exactly match provided PDF:',url)
+              except Exception as exc:
+                  print('Download failed:',url,exc)
+          if data is None:
+              raise RuntimeError('Unable to verify exact supplied brochure; no asset changes made')
+          doc=fitz.open(stream=data,filetype='pdf')
+          folder=pathlib.Path('assets/product/surefilter')
+          folder.mkdir(parents=True,exist_ok=True)
+          for name,xref,maskref in [('FUEL-FILTER',273,272),('FUEL-FILTER-WATER-SEPARATOR',271,270),('AIR-OIL-SEPARATOR',279,278)]:
+              im=Image.open(io.BytesIO(doc.extract_image(xref)['image'])).convert('RGB')
+              mask=Image.open(io.BytesIO(doc.extract_image(maskref)['image'])).convert('L')
+              bg=Image.new('RGB',im.size,'white')
+              bg.paste(im,mask=mask)
+              bg.save(folder/(name+'.webp'),quality=86,method=6)
+              print('Saved:',name,im.size)
+          PY
+      - name: Commit three product images
+        run: |
+          git add assets/product/surefilter/FUEL-FILTER.webp assets/product/surefilter/FUEL-FILTER-WATER-SEPARATOR.webp assets/product/surefilter/AIR-OIL-SEPARATOR.webp
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Complete Sure Filter artwork from official brochure'
+          git push origin HEAD:main
