@@ -131,3 +131,13 @@ body.altrak-catalog .altrak-floating-wa svg{display:block;width:29px;height:29px
  body.altrak-catalog .altrak-floating-wa{width:46px;height:46px;right:14px;bottom:14px;bottom:max(14px,env(safe-area-inset-bottom))}
  body.altrak-catalog .altrak-floating-wa svg{width:25px;height:25px}
 }
+
+
+/* Compact three-column corporate footer — office, contact, tagline. */
+footer.altrak-premium-footer{padding:32px 0 18px}
+footer.altrak-premium-footer .altrak-premium-details{grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1fr);align-items:start;padding:0;gap:clamp(20px,4vw,56px)}
+footer.altrak-premium-footer .altrak-premium-details .altrak-premium-tagline{align-self:start;justify-content:flex-end;padding-top:4px}
+footer.altrak-premium-footer .altrak-premium-details .altrak-premium-tagline img{width:min(100%,400px);height:auto}
+footer.altrak-premium-footer :is(.footer-bottom,.altrak-footer-bottom,.altrak-footer-copy){margin-top:24px;padding-top:15px}
+@media(max-width:820px){footer.altrak-premium-footer .altrak-premium-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}footer.altrak-premium-footer .altrak-premium-details .altrak-premium-tagline{grid-column:1/-1;justify-content:flex-start;padding-top:0}footer.altrak-premium-footer .altrak-premium-details .altrak-premium-tagline img{width:min(100%,340px)}}
+@media(max-width:560px){footer.altrak-premium-footer{padding:28px 0 18px}footer.altrak-premium-footer .altrak-premium-details{grid-template-columns:minmax(0,1fr);gap:22px;text-align:center}footer.altrak-premium-footer .altrak-premium-details .altrak-premium-tagline{grid-column:auto;justify-content:center}footer.altrak-premium-footer .altrak-premium-details .altrak-premium-tagline img{width:min(100%,300px)}}
