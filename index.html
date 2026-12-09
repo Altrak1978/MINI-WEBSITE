@@ -83,7 +83,7 @@
 
     /* 03 — HERO */
     .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(590px, 48vw, 700px); color: white; background: var(--blue-dark); }
-    .hero-bg { position: absolute; inset: 0; z-index: -3; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity .55s ease; }
+    .hero-bg { position: absolute; inset: 0; z-index: -3; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity .32s ease; }
     .hero-bg:first-child { background-image: url("assets/hero-agriculture.webp"); }
     .hero-bg.is-visible { opacity: 1; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3,30,57,.96) 0%, rgba(3,37,70,.86) 38%, rgba(3,37,70,.48) 73%, rgba(3,37,70,.26) 100%); }
@@ -641,8 +641,6 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
   <path d="m9 12 2 2 4-4" /></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
@@ -741,7 +739,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
             <span class="slider-counter" id="slider-counter" aria-hidden="true">01 / 05</span>
             <button class="slider-button" id="slide-prev" type="button" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
             <button class="slider-button" id="slide-next" type="button" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-            <button class="slider-button" id="slide-toggle" type="button" aria-label="Pause slideshow"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+            
           </div>
           <p class="sr-only" id="slide-status" aria-live="polite" aria-atomic="true"></p>
         </div>
@@ -1065,44 +1063,63 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     const heroProductsLink = document.getElementById('hero-products-link');
     const counter = document.getElementById('slider-counter');
     const status = document.getElementById('slide-status');
-    const toggle = document.getElementById('slide-toggle');
     const controls = document.getElementById('slider-controls');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const failedSlides = new Set();
-    let slideIndex = 0, activeLayer = 0, timer = null, busy = false, hovering = false, focusWithin = false, userPaused = motion.matches, heroVisible = true;
+    const mobileHero = window.matchMedia('(max-width: 767px)');
+    const AUTO_INTERVAL = 4000, FADE_DURATION = 340, RETRY_DELAY = 20000;
+    const resolvedHeroImages = new Map(), pendingHeroImages = new Map(), failedSlides = new Map();
+    let slideIndex = 0, activeLayer = 0, timer = null, busy = false, heroVisible = true;
+    let heroViewportRevision = 0, queuedDirection = null;
+
     function stopAuto() { window.clearTimeout(timer); timer = null; }
     function scheduleAuto() {
       stopAuto();
-      if (!userPaused && !hovering && !focusWithin && heroVisible && !document.hidden && !busy && failedSlides.size < slides.length - 1) timer = window.setTimeout(() => changeSlide(1), 7500);
+      if (!motion.matches && heroVisible && !document.hidden && !busy) {
+        timer = window.setTimeout(() => changeSlide(1), AUTO_INTERVAL);
+      }
     }
-    function updateToggle() {
-      toggle.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
-      toggle.querySelector('use').setAttribute('href', userPaused ? '#i-play' : '#i-pause');
+    function nextSlide(direction, manual = false) {
+      for (let offset = 1; offset < slides.length; offset++) {
+        const index = (slideIndex + direction * offset + slides.length) % slides.length;
+        if (manual || (failedSlides.get(index) || 0) <= Date.now()) return index;
+      }
+      return null;
     }
     function loadImage(url) {
-      return new Promise((resolve, reject) => {
-        const image = new Image();
-        const timeout = setTimeout(() => reject(new Error('Image load timeout')), 12000);
-        image.onload = () => { clearTimeout(timeout); resolve(); };
-        image.onerror = () => { clearTimeout(timeout); reject(new Error('Image failed')); };
+      if (resolvedHeroImages.has(url)) return Promise.resolve();
+      if (pendingHeroImages.has(url)) return pendingHeroImages.get(url);
+      const image = new Image();
+      const pending = new Promise((resolve, reject) => {
+        let done = false;
+        const finish = (error) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timeout);
+          image.onload = image.onerror = null;
+          if (error) reject(error);
+          else { resolvedHeroImages.set(url, image); resolve(); }
+        };
+        const timeout = setTimeout(() => finish(new Error('Image load timeout')), 6000);
+        image.onload = () => finish();
+        image.onerror = () => finish(new Error('Image failed'));
         image.src = url;
-      });
+        if (image.complete && image.naturalWidth > 0) finish();
+      }).finally(() => pendingHeroImages.delete(url));
+      pendingHeroImages.set(url, pending);
+      return pending;
     }
-    // Prefer approved WebP art, but keep the existing local image if not uploaded yet.
-    const resolvedHeroImages = new Map();
-    const mobileHero = window.matchMedia('(max-width: 767px)');
-    let heroViewportRevision = 0;
     async function resolveHeroImage(slide, mobile = mobileHero.matches) {
       const candidates = mobile ? [slide.mobileImage, slide.image, slide.fallback] : [slide.image, slide.fallback];
-      for (const url of candidates.filter(Boolean)) {
-        if (resolvedHeroImages.has(url)) return url;
-        try {
-          await loadImage(url);
-          resolvedHeroImages.set(url, true);
-          return url;
-        } catch { /* Missing portrait art: retain existing landscape fallback. */ }
+      for (const url of [...new Set(candidates.filter(Boolean))]) {
+        try { await loadImage(url); return url; }
+        catch { /* Try the next locally available image. */ }
       }
       throw new Error('No hero image available');
+    }
+    function preloadNext() {
+      if (document.hidden || !heroVisible) return;
+      const index = nextSlide(1);
+      if (index !== null) resolveHeroImage(slides[index]).catch(() => {});
     }
     function applyHeroArt(layer, slide, url) {
       layer.style.backgroundImage = 'url("' + url + '")';
@@ -1110,9 +1127,7 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     }
     async function refreshCurrentHero() {
       if (busy) return;
-      const revision = heroViewportRevision;
-      const index = slideIndex;
-      const layer = activeLayer;
+      const revision = heroViewportRevision, index = slideIndex, layer = activeLayer;
       try {
         const url = await resolveHeroImage(slides[index]);
         if (!busy && revision === heroViewportRevision && index === slideIndex && layer === activeLayer) {
@@ -1122,30 +1137,30 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
     }
     const onHeroViewportChange = () => {
       heroViewportRevision++;
+      failedSlides.clear();
       if (!mobileHero.matches) hero.classList.remove('has-portrait');
       refreshCurrentHero();
+      preloadNext();
     };
     if (mobileHero.addEventListener) mobileHero.addEventListener('change', onHeroViewportChange);
     else mobileHero.addListener(onHeroViewportChange);
+
     async function changeSlide(direction, manual = false) {
-      if (busy) return;
-      stopAuto();
-      let next = slideIndex;
-      for (let i = 0; i < slides.length - 1; i++) {
-        next = (next + direction + slides.length) % slides.length;
-        if (manual || !failedSlides.has(next)) break;
+      if (busy) {
+        if (manual) queuedDirection = direction;
+        return;
       }
-      if (next === slideIndex || (!manual && failedSlides.has(next))) { scheduleAuto(); return; }
+      stopAuto();
+      const next = nextSlide(direction, manual);
+      if (next === null) { scheduleAuto(); return; }
       busy = true;
       const viewportAtStart = heroViewportRevision;
       try {
         const imageUrl = await resolveHeroImage(slides[next]);
         failedSlides.delete(next);
-        const incoming = layers[1 - activeLayer];
-        const outgoing = layers[activeLayer];
+        const incoming = layers[1 - activeLayer], outgoing = layers[activeLayer];
         applyHeroArt(incoming, slides[next], imageUrl);
         outgoing.style.zIndex = '-3';
-        // Incoming layer fades over the previous image, below the dark overlay.
         incoming.style.zIndex = '-2';
         incoming.classList.add('is-visible');
         heroTitle.textContent = slides[next].title;
@@ -1154,33 +1169,42 @@ footer.altrak-premium-footer .altrak-premium-official:hover{color:#fff;text-deco
         slideIndex = next;
         counter.textContent = String(slideIndex + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
         if (manual) status.textContent = 'Slide ' + (slideIndex + 1) + ' of ' + slides.length + ': ' + slides[next].title;
-        await new Promise(resolve => setTimeout(resolve, motion.matches ? 0 : 570));
+        await new Promise(resolve => setTimeout(resolve, motion.matches ? 0 : FADE_DURATION));
         outgoing.classList.remove('is-visible');
-        outgoing.style.zIndex = '-3';
         activeLayer = 1 - activeLayer;
-      } catch (error) {
-        failedSlides.add(next);
-        if (manual) status.textContent = 'This slide could not be loaded. Please try another slide.';
-      } finally { busy = false; if (viewportAtStart !== heroViewportRevision) refreshCurrentHero(); scheduleAuto(); }
+      } catch {
+        // A temporary network failure must not permanently disable this slide or autoplay.
+        failedSlides.set(next, Date.now() + RETRY_DELAY);
+        if (manual) status.textContent = 'This slide could not be loaded. Please try again.';
+      } finally {
+        busy = false;
+        if (viewportAtStart !== heroViewportRevision) refreshCurrentHero();
+        const queued = queuedDirection;
+        queuedDirection = null;
+        if (queued !== null) changeSlide(queued, true);
+        else { preloadNext(); scheduleAuto(); }
+      }
     }
     document.getElementById('slide-prev').addEventListener('click', () => changeSlide(-1, true));
     document.getElementById('slide-next').addEventListener('click', () => changeSlide(1, true));
-    toggle.addEventListener('click', () => { userPaused = !userPaused; updateToggle(); scheduleAuto(); });
-    hero.addEventListener('mouseenter', () => { hovering = true; stopAuto(); });
-    hero.addEventListener('mouseleave', () => { hovering = false; scheduleAuto(); });
-    hero.addEventListener('focusin', () => { focusWithin = true; stopAuto(); });
-    hero.addEventListener('focusout', event => { if (!hero.contains(event.relatedTarget)) { focusWithin = false; scheduleAuto(); } });
-    document.addEventListener('visibilitychange', scheduleAuto);
-    const onMotion = event => { if (event.matches) userPaused = true; updateToggle(); scheduleAuto(); };
+    // Do not suspend autoplay on hover or after clicking the navigation arrows.
+    document.addEventListener('visibilitychange', () => { preloadNext(); scheduleAuto(); });
+    const onMotion = () => scheduleAuto();
     if (motion.addEventListener) motion.addEventListener('change', onMotion); else motion.addListener(onMotion);
     if ('IntersectionObserver' in window) {
-      const heroObserver = new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; scheduleAuto(); }, { threshold: .1 });
+      const heroObserver = new IntersectionObserver(entries => {
+        const visible = entries[0].isIntersecting;
+        if (heroVisible !== visible) {
+          heroVisible = visible;
+          preloadNext();
+          scheduleAuto();
+        }
+      }, { threshold: .1 });
       heroObserver.observe(hero);
     }
     controls.hidden = false;
-    updateToggle();
-    // The first approved image is preloaded; use the local fallback only if loading fails.
     refreshCurrentHero();
+    preloadNext();
     scheduleAuto();
 
     /* 03 — CONTACT & INQUIRY LINKS */
