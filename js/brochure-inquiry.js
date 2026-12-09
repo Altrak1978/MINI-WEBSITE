@@ -17,7 +17,7 @@ if(currentPage!=="inquiry.html"){
  const model=(url.searchParams.get("inquiry")||"").trim();a.href=makeUrl(currentPage,model?"Product Inquiry":"General Inquiry",model)}
  document.querySelectorAll("a[href]").forEach(upgrade);
  document.addEventListener("click",e=>{const a=e.target.closest?.("a");if(a)upgrade(a)},true);
- if(!hasDownload){
+ if(!hasDownload&&!document.querySelector('.bi-brand-cta')){
  const cta=document.createElement("section");cta.className="bi-brand-cta";cta.setAttribute("aria-label","Request a brochure");
  const text=document.createElement("div");const title=document.createElement("h2");title.textContent="Product Brochure";const desc=document.createElement("p");desc.textContent="Request more information about "+brand+" products from our team.";text.append(title,desc);
  const a=document.createElement("a");a.className="bi-cta-button";a.href=makeUrl(currentPage,"Product Inquiry","Brochure request — "+brand);a.textContent="Request Brochure ↓";cta.append(text,a);footer.before(cta);
